@@ -2,11 +2,11 @@
   "slug": "drift-canyon",
   "title": "Drift Canyon",
   "version": "1.0.0",
-  "packagedAt": "2027-01-01T18:49:57.066Z",
+  "packagedAt": "2027-01-01T18:53:35.713Z",
   "releaseDir": "releases/drift-canyon-v1.0.0",
   "bundleZip": "releases/drift-canyon-v1.0.0/drift-canyon-v1.0.0-bundle.zip",
-  "zipBytes": 355406,
-  "uncompressedBytes": 1546210,
+  "zipBytes": 355447,
+  "uncompressedBytes": 1546300,
   "thumbnails": [
     {
       "file": "thumbnails/thumb-16x9.png",
