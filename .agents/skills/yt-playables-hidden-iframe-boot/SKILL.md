@@ -4,27 +4,27 @@ description: >-
   Use when a Phaser 3 YouTube Playables game hangs on boot, times out waiting
   for firstFrameReady() inside Google's YouTube Playables Test Suite, or fails
   hidden-iframe-first-frame-no-deadlock with a 0x0 canvas.
-version: 1.0.0
+version: 1.1.0
 author: skill-librarian
-tags: youtube-playables, phaser, iframe, boot, firstFrameReady, raf, deadlock, certification
+tags: youtube-playables, phaser, iframe, boot, firstFrameReady, raf, deadlock, handshake, certification
 ---
 
 # Hidden-Iframe Boot & Zero-Deadlock `firstFrameReady()` Pattern
 
 ## Root Cause / Core Principle
-Google's live YouTube Playables host and Test Suite (`SDK 1.20261214.0100`) mount the game `<iframe>` with `display: none` until the game invokes `ytgame.game.firstFrameReady()`. In Chromium, a `display: none` iframe:
-1. **Suspends `requestAnimationFrame` (`rAF`)** completely, so Phaser's boot loop never ticks and `BootScene.create()` never executes.
-2. **Reports `0x0` layout dimensions** (`clientWidth === 0`, `clientHeight === 0`), breaking WebGL/Canvas initialization if Phaser mounts before the host unhides the iframe.
+Google's live YouTube Playables host and Test Suite (`SDK 1.20261214.0100`) mount the game `<iframe>` with `display: none` until the game invokes `ytgame.game.firstFrameReady()`. Two interacting failure modes happen in production:
+1. **Hidden-iframe `rAF` deadlock:** In Chromium, a `display: none` iframe completely **suspends `requestAnimationFrame` (`rAF`)** (so Phaser's boot loop never ticks) and reports **`0x0` layout dimensions** (`clientWidth === 0`, `clientHeight === 0`), breaking WebGL/Canvas initialization if Phaser mounts before the host unhides the iframe.
+2. **Early `firstFrameReady()` handshake race:** Calling `ytgame.game.firstFrameReady()` too early (e.g., synchronously on script evaluation or inside `setTimeout(..., 0)` before `window.load` settles) can fire 1–5 ms *before* the parent Test Suite finishes its `Loaded SDK version` handshake, causing Google's Test Suite to drop or ignore the `firstFrameReady` event and fail **`firstFrameReady called before gameReady`** even though `firstFrameReady()` ran first in JS.
 
-Therefore, any game that waits for Phaser's `BootScene.create()` or an `rAF` callback to call `firstFrameReady()` **deadlocks permanently**.
+Therefore, games must: (a) never wait for `rAF` or Phaser `BootScene.create()` to call `firstFrameReady()`, AND (b) wait for `window.load` + a brief `80ms` grace timer before invoking `bridge.notifyFirstFrameReady()` and mounting Phaser.
 
 ## Concrete Fix / Pattern
 
 ### 1. Render a Zero-External-URL `#boot-splash` in `index.html`
 Render a lightweight inline-CSS / inline-SVG `#boot-splash` overlay (`pointer-events: none; position: fixed; inset: 0; z-index: 20;`) right beside `#game-root` in `index.html` (already baked into `templates/phaser-yt-playable/index.html`) so a real visual first frame exists in the DOM the instant the iframe unhides.
 
-### 2. Fire `firstFrameReady()` via `setTimeout(..., 0)` & Wait for Non-Zero Dimensions in `src/main.ts`
-Start `bridge.initialize()` immediately, schedule `bridge.notifyFirstFrameReady()` on `setTimeout(..., 0)` (never gated on `rAF`), and await `#game-root` non-zero dimensions via `ResizeObserver` + polling fallback + timeout cap before instantiating Phaser:
+### 2. Wait for `window.load` + `80ms` Handshake Window, Fire `firstFrameReady()`, Then Await Non-Zero Container in `src/main.ts`
+Start `bridge.initialize()` immediately, wait for `document.readyState === 'complete'` (or `window.addEventListener('load', ..., { once: true })`), fire `bridge.notifyFirstFrameReady()` after an `80ms` non-rAF `setTimeout`, and await `#game-root` non-zero dimensions via `ResizeObserver` + polling fallback + timeout cap before instantiating Phaser:
 
 ```ts
 function waitForNonZeroContainer(el: HTMLElement | null, maxWaitMs = 600): Promise<void> {
@@ -61,7 +61,7 @@ function waitForNonZeroContainer(el: HTMLElement | null, maxWaitMs = 600): Promi
   });
 }
 
-async function bootstrap(): Promise<void> {
+function bootstrap(): void {
   const bridge = new YTGameBridge<SaveData>({ /* ... */ });
 
   // 1. Start getLanguage() + loadData() immediately without waiting on rAF.
@@ -70,14 +70,26 @@ async function bootstrap(): Promise<void> {
     return { save: bridge.save, locale: bridge.currentLocale };
   });
 
-  // 2. Unblock Google's `display: none` iframe immediately (NEVER gate on rAF).
-  window.setTimeout(() => bridge.notifyFirstFrameReady(), 0);
-
   const services = { bridge, audio, i18n, initPromise };
 
-  // 3. Wait until host unhides the iframe (#game-root > 0x0) before creating Phaser WebGL/Canvas.
-  await waitForNonZeroContainer(document.getElementById('game-root'), 600);
-  new PlayablesPhaserGame(config); // pass `services` in preBoot; BootScene awaits `services.initPromise`
+  const bootPhaser = (): void => {
+    // 2. Emit firstFrameReady outside rAF after an 80ms grace window so YouTube's
+    // parent-frame SDK handshake ("Loaded SDK version") completes first, while still
+    // unblocking display:none iframes immediately.
+    window.setTimeout(() => {
+      bridge.notifyFirstFrameReady();
+      // 3. Wait until host unhides the iframe (#game-root > 0x0) before creating Phaser WebGL/Canvas.
+      void waitForNonZeroContainer(document.getElementById('game-root'), 600).then(() => {
+        new PlayablesPhaserGame(config); // pass `services` in preBoot; BootScene awaits `services.initPromise`
+      });
+    }, 80);
+  };
+
+  if (document.readyState === 'complete') {
+    bootPhaser();
+  } else {
+    window.addEventListener('load', bootPhaser, { once: true });
+  }
 }
 ```
 
@@ -92,6 +104,7 @@ this.bridge.notifyGameReady();
 
 ## Common Mistakes
 - Calling `firstFrameReady()` only inside `BootScene.create()`, `preload()`, or `requestAnimationFrame(...)` -> permanent hang inside Google's `display: none` Test Suite iframe.
+- Calling `firstFrameReady()` synchronously or inside `setTimeout(..., 0)` before `window.load` -> can fire 1–5 ms before the Test Suite finishes its `Loaded SDK version` parent-frame handshake, causing `firstFrameReady called before gameReady` to fail intermittently on fast CDNs/caches.
 - Instantiating `new Phaser.Game(config)` immediately before `#game-root` has non-zero dimensions -> Phaser creates a `0x0` WebGL/Canvas framebuffer or throws framebuffer errors on reveal.
 - Relying solely on `ResizeObserver` without a `setTimeout` polling + `maxWaitMs` fallback -> can stall in headless or unusual iframe reveal sequences.
 - Forgetting to remove `#boot-splash` before `notifyGameReady()` -> obscures the live Phaser title screen or fails certification splash-removal checks.
@@ -103,7 +116,7 @@ Run the studio certification harness (which simulates Google's `display: none` i
 npm run certify -- <game-slug>
 ```
 Confirm `status: "PASS"` with `0` MUST failures and verify the `hidden-iframe-first-frame-no-deadlock` check passes with:
-- `firstFrameReady` firing while the iframe is still `display: none`
-- `gameReady` completing cleanly after iframe reveal
+- `firstFrameReady` firing while the iframe is still `display: none` (after `window.load` + `80ms` handshake window)
+- `gameReady` completing cleanly after iframe reveal (`< 5s`)
 - non-zero `canvas` dimensions matching the viewport
 - `splashRemoved=true`

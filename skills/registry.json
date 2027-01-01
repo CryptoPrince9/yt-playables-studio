@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "updatedAt": "2027-01-01T14:30:46.963Z",
+  "updatedAt": "2027-01-01T18:57:00.365Z",
   "count": 9,
   "skills": [
     {
@@ -51,7 +51,7 @@
     {
       "name": "yt-playables-hidden-iframe-boot",
       "description": "Use when a Phaser 3 YouTube Playables game hangs on boot, times out waiting for firstFrameReady() inside Google's YouTube Playables Test Suite, or fails hidden-iframe-first-frame-no-deadlock with a 0x0 canvas.",
-      "version": "1.0.0",
+      "version": "1.1.0",
       "author": "skill-librarian",
       "tags": [
         "youtube-playables",
@@ -61,9 +61,10 @@
         "firstFrameReady",
         "raf",
         "deadlock",
+        "handshake",
         "certification"
       ],
-      "wordCount": 627,
+      "wordCount": 810,
       "path": ".agents/skills/yt-playables-hidden-iframe-boot/SKILL.md"
     },
     {
