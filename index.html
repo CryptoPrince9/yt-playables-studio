@@ -3,33 +3,58 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>YT Playables Studio — Live Demos</title>
+  <title>YT Playables Studio — Portfolio</title>
   <style>
-    body { margin: 0; font-family: system-ui, -apple-system, sans-serif; background: #070b18; color: #f4f7ff; display: grid; place-items: center; min-height: 100vh; padding: 24px; }
-    .card { max-width: 680px; width: 100%; background: #0e1730; border: 1px solid #2d4678; border-radius: 18px; overflow: hidden; box-shadow: 0 24px 64px rgba(0,0,0,.55); }
+    body { margin: 0; font-family: system-ui, -apple-system, sans-serif; background: #09101d; color: #f4f7ff; padding: 36px 20px; }
+    header { max-width: 1120px; margin: 0 auto 28px; }
+    header h1 { margin: 0 0 8px; font-size: 32px; }
+    header p { margin: 0; color: #9fb3d8; }
+    .grid { max-width: 1120px; margin: 0 auto; display: grid; grid-template-columns: repeat(auto-fit, minmax(320px, 1fr)); gap: 24px; }
+    .card { background: #101b33; border: 1px solid #2b4475; border-radius: 18px; overflow: hidden; display: flex; flex-direction: column; box-shadow: 0 20px 52px rgba(0,0,0,.45); }
     .hero { width: 100%; display: block; aspect-ratio: 16/9; object-fit: cover; }
-    .body { padding: 24px 28px 28px; }
-    h1 { margin: 0 0 8px; font-size: 28px; }
-    p { margin: 0 0 20px; color: #9fb3d8; line-height: 1.55; }
-    .actions { display: flex; flex-wrap: wrap; gap: 12px; }
-    a.btn { text-decoration: none; font-weight: 700; padding: 12px 20px; border-radius: 10px; }
+    .body { padding: 22px 24px 24px; display: flex; flex-direction: column; flex: 1; }
+    .tag { display: inline-block; font-size: 12px; font-weight: 700; padding: 4px 10px; border-radius: 999px; margin-bottom: 10px; width: fit-content; }
+    .tag-arcade { background: rgba(44,246,255,.15); color: #2cf6ff; }
+    .tag-sim { background: rgba(246,185,38,.18); color: #ffd45a; }
+    h2 { margin: 0 0 8px; font-size: 24px; }
+    p { margin: 0 0 18px; color: #a7b8d8; line-height: 1.5; flex: 1; }
+    .actions { display: flex; flex-wrap: wrap; gap: 10px; }
+    a.btn { text-decoration: none; font-weight: 700; padding: 11px 16px; border-radius: 10px; font-size: 14px; }
     .primary { background: #2cf6ff; color: #070b18; }
+    .primary-warm { background: #f6b926; color: #1f2e2e; }
     .secondary { background: #18274d; color: #f4f7ff; border: 1px solid #35548f; }
-    .meta { margin-top: 18px; font-size: 13px; color: #7e95be; }
   </style>
 </head>
 <body>
-  <main class="card">
-    <img class="hero" src="./assets/prism-orbit-16x9.png" alt="Prism Orbit key art" />
-    <div class="body">
-      <h1>Prism Orbit (v1.0.0)</h1>
-      <p>Dual-ring orbital arcade-evolution game engineered for YouTube Playables. Certified 26/26 against YouTube Playables SDK v1, responsive 9:16 to 21:9, zero external network calls, 367 KiB zipped.</p>
-      <div class="actions">
-        <a class="btn primary" href="./prism-orbit/">Play Live Demo</a>
-        <a class="btn secondary" href="https://github.com/CryptoPrince9/yt-playables-studio/releases/tag/prism-orbit-v1.0.0">Download Release Kit (ZIP + Thumbnails)</a>
+  <header>
+    <h1>YT Playables Studio — Certified Portfolio</h1>
+    <p>Original HTML5 YouTube Playables built with 100% open-source tooling (Phaser 3, TypeScript, Vite, Web Audio API) and certified against YouTube Playables SDK v1.</p>
+  </header>
+  <main class="grid">
+    <article class="card">
+      <img class="hero" src="./assets/prism-orbit-16x9.png" alt="Prism Orbit key art" />
+      <div class="body">
+        <span class="tag tag-arcade">ARCADE-ACTION · v1.0.0</span>
+        <h2>Prism Orbit</h2>
+        <p>Dual-ring orbital slingshot arcade-evolution across 12 sectors, 2 bosses, 5 Prism Forge upgrades, and Endless Prestige. 6/6 MUST verified in Google Playables Test Suite (0.39s load, 368 KiB ZIP).</p>
+        <div class="actions">
+          <a class="btn primary" href="./prism-orbit/">Play Live</a>
+          <a class="btn secondary" href="https://github.com/CryptoPrince9/yt-playables-studio/releases/tag/prism-orbit-v1.0.0">Release Kit</a>
+        </div>
       </div>
-      <div class="meta">Direct Playables Test Suite URL: <code>https://cryptoprince9.github.io/yt-playables-studio/prism-orbit/</code></div>
-    </div>
+    </article>
+    <article class="card">
+      <img class="hero" src="./assets/bloom-spire-16x9.png" alt="Bloom Spire key art" />
+      <div class="body">
+        <span class="tag tag-sim">COZY HEX MERGE SIM · v1.0.0</span>
+        <h2>Bloom Spire</h2>
+        <p>Sunlit 19-hex botanical merge-evolution tycoon with drifting Golden Sunbeams (2x/4x Solar Blooms), 6-neighbor Cross-Pollination, 10 botanical tiers, 6 rising Glasshouse Wings, and Endless Sky-Garden Prestige. 352 KiB ZIP, 27/27 certified.</p>
+        <div class="actions">
+          <a class="btn primary-warm" href="./bloom-spire/">Play Live</a>
+          <a class="btn secondary" href="https://github.com/CryptoPrince9/yt-playables-studio/releases/tag/bloom-spire-v1.0.0">Release Kit</a>
+        </div>
+      </div>
+    </article>
   </main>
 </body>
 </html>
