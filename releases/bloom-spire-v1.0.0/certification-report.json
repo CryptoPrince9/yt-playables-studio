@@ -1,13 +1,13 @@
 {
   "gameSlug": "bloom-spire",
-  "certifiedAt": "2027-01-01T18:32:40.050Z",
+  "certifiedAt": "2027-01-01T19:19:48.675Z",
   "status": "PASS",
   "summary": {
     "totalChecks": 27,
     "passed": 27,
     "mustFailures": 0,
     "shouldWarnings": 0,
-    "totalBundleBytes": 1560469,
+    "totalBundleBytes": 1561058,
     "totalFiles": 3
   },
   "mustFailures": [],
@@ -31,21 +31,21 @@
       "severity": "MUST",
       "passed": true,
       "detail": "1.49 MiB total (MUST < 250 MiB)",
-      "metric": 1560469
+      "metric": 1561058
     },
     {
       "id": "initial-bundle-target",
       "severity": "SHOULD",
       "passed": true,
       "detail": "1.49 MiB total (SHOULD < 15 MiB; studio target < 5 MiB)",
-      "metric": 1560469
+      "metric": 1561058
     },
     {
       "id": "initial-bundle-hard-cap",
       "severity": "MUST",
       "passed": true,
       "detail": "1.49 MiB total (MUST < 30 MiB initial load)",
-      "metric": 1560469
+      "metric": 1561058
     },
     {
       "id": "single-file-max",
@@ -94,22 +94,22 @@
       "id": "first-frame-ready",
       "severity": "MUST",
       "passed": true,
-      "detail": "firstFrameReady() called at 1661 ms",
-      "metric": 1661
+      "detail": "firstFrameReady() called at 1748 ms",
+      "metric": 1748
     },
     {
       "id": "game-ready-signal",
       "severity": "MUST",
       "passed": true,
-      "detail": "gameReady() called at 2927 ms (wall 3167 ms)",
-      "metric": 2927
+      "detail": "gameReady() called at 4798 ms (wall 5125 ms)",
+      "metric": 4798
     },
     {
       "id": "load-time-under-5s",
       "severity": "SHOULD",
       "passed": true,
-      "detail": "Load-to-interactive: 2927 ms (SHOULD < 5000 ms)",
-      "metric": 2927
+      "detail": "Load-to-interactive: 4798 ms (SHOULD < 5000 ms)",
+      "metric": 4798
     },
     {
       "id": "pause-resume-registered",
@@ -210,19 +210,19 @@
       "id": "js-heap-under-512mb",
       "severity": "MUST",
       "passed": true,
-      "detail": "Used JS heap: 15.2 MB (MUST < 512 MB)",
-      "metric": 15.2
+      "detail": "Used JS heap: 12.3 MB (MUST < 512 MB)",
+      "metric": 12.3
     },
     {
       "id": "hidden-iframe-first-frame-no-deadlock",
       "severity": "MUST",
       "passed": true,
-      "detail": "Hidden iframe unblocked cleanly: firstFrameReady=291 ms (while display:none), gameReady=965 ms, canvas=390x844, splashRemoved=true",
+      "detail": "Hidden iframe unblocked cleanly: firstFrameReady=441 ms (while display:none), gameReady=2129 ms, canvas=390x844, splashRemoved=true",
       "metric": {
         "firstFrameWhileHidden": true,
-        "firstFrameMs": 291,
+        "firstFrameMs": 441,
         "gameReadyAfterUnhide": true,
-        "gameReadyMs": 965,
+        "gameReadyMs": 2129,
         "canvasW": 390,
         "canvasH": 844,
         "splashRemoved": true,
@@ -237,9 +237,9 @@
     "/home/antigravity/yt-playables-studio/games/bloom-spire/artifacts/screenshots/verify-ultrawide-21x9.png"
   ],
   "telemetry": {
-    "bootTimestampMs": 1519.5,
-    "firstFrameMs": 292,
-    "gameReadyMs": 1558,
+    "bootTimestampMs": 1807.4000000003725,
+    "firstFrameMs": 120,
+    "gameReadyMs": 3170,
     "paused": false,
     "audioEnabled": true,
     "locale": "en-US",

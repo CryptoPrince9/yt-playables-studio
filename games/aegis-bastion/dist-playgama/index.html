@@ -1,0 +1,105 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <script src="https://bridge.playgama.com/v2/stable/playgama-bridge.js"></script>
+    <script>window.bridge || document.write('<script src="./playgama-bridge.js"><\/script>');</script>
+
+    <meta charset="UTF-8" />
+    <meta
+      name="viewport"
+      content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover"
+    />
+    <title>Aegis Bastion</title>
+    <style>
+      *, *::before, *::after {
+        box-sizing: border-box;
+        margin: 0;
+        padding: 0;
+      }
+      html, body {
+        width: 100%;
+        height: 100%;
+        overflow: hidden;
+        background: #142034;
+        touch-action: none;
+        user-select: none;
+        -webkit-user-select: none;
+        -webkit-tap-highlight-color: transparent;
+        font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      }
+      #game-root {
+        width: 100vw;
+        height: 100vh;
+        height: 100dvh;
+        position: relative;
+        overflow: hidden;
+      }
+      #game-root canvas {
+        display: block;
+        width: 100% !important;
+        height: 100% !important;
+      }
+      #boot-splash {
+        position: fixed;
+        inset: 0;
+        z-index: 20;
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        justify-content: center;
+        gap: 16px;
+        background: linear-gradient(180deg, #132036 0%, #1d3659 55%, #12233b 100%);
+        color: #f8f2e4;
+        pointer-events: none;
+      }
+      #boot-splash .splash-emblem {
+        width: clamp(92px, 22vmin, 138px);
+        height: clamp(92px, 22vmin, 138px);
+        filter: drop-shadow(0 8px 20px rgba(0, 0, 0, 0.45));
+        animation: bastion-pulse 1.9s ease-in-out infinite;
+      }
+      #boot-splash .splash-title {
+        font-size: clamp(24px, 6.2vmin, 42px);
+        font-weight: 900;
+        letter-spacing: 0.14em;
+        color: #f8f2e4;
+        text-align: center;
+        padding: 0 16px;
+      }
+      #boot-splash .splash-bar-track {
+        width: clamp(160px, 44vmin, 240px);
+        height: 7px;
+        border-radius: 999px;
+        background: rgba(12, 20, 34, 0.55);
+        border: 1px solid rgba(245, 197, 66, 0.6);
+        overflow: hidden;
+      }
+      #boot-splash .splash-bar-fill {
+        width: 45%;
+        height: 100%;
+        border-radius: 999px;
+        background: linear-gradient(90deg, #4ce8ff, #f5c542, #ff6b35);
+        animation: bastion-load 1.05s ease-in-out infinite;
+      }
+      #boot-splash .splash-label {
+        font-size: 12px;
+        font-weight: 800;
+        letter-spacing: 0.22em;
+        color: #f5c542;
+      }
+      @keyframes bastion-pulse {
+        0%, 100% { transform: scale(1); }
+        50% { transform: scale(1.06); }
+      }
+      @keyframes bastion-load {
+        0% { transform: translateX(-110%); }
+        100% { transform: translateX(240%); }
+      }
+    </style>
+    <script type="module" crossorigin src="./assets/app-BWk1Xafn.js"></script>
+    <link rel="modulepreload" crossorigin href="./assets/chunk-engine-phaser-DIUF0PZB.js">
+  </head>
+  <body>
+    <div id="game-root" role="application" aria-label="Aegis Bastion"></div>
+  </body>
+</html>

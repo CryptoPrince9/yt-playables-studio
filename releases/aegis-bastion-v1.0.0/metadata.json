@@ -1,0 +1,63 @@
+{
+  "schemaVersion": 1,
+  "slug": "aegis-bastion",
+  "version": "1.0.0",
+  "defaultLanguage": "en",
+  "genre": "Strategy",
+  "subGenre": "Tower Defense",
+  "monetizationSettings": {
+    "preRollAds": true,
+    "interstitialAds": true,
+    "rewardedAds": true,
+    "rewardIds": [
+      "bastion_fortify_revive",
+      "bastion_war_chest_2x",
+      "bastion_supply_drop"
+    ],
+    "inAppPurchases": false,
+    "thirdPartyAdSdks": false
+  },
+  "localizations": {
+    "en": {
+      "title": "Aegis Bastion",
+      "shortDescription": "Build linked elemental clockwork turrets and unleash the Aegis Pulse in tactical tower defense!",
+      "description": "Defend the alpine sky-citadel in Aegis Bastion, a fast tactical tower defense game built for instant play. Place Ballista Spires, Frost Obelisks, and Solar Mortars on rampart sockets—pairing different elements side-by-side ignites glowing Resonance Conduits for massive fire-rate and critical bonuses. Charge the active Aegis Pulse to blast waves back, call early waves for bonus gold, upgrade 5 persistent Citadel Armory tracks, conquer 10 siege chapters with giant bosses, and push your rank in Endless Siege Prestige."
+    },
+    "es": {
+      "title": "Aegis Bastion",
+      "shortDescription": "Construye torretas elementales conectadas y desata el Pulso Égida en este juego táctico de defensa.",
+      "description": "Defiende la ciudadela alpina en Aegis Bastion. Coloca Balistas, Obeliscos de Escarcha y Morteros Solares: al combinar elementos distintos junto a otros, activarás Conductos de Resonancia para multiplicar tu velocidad de disparo. Desata el Pulso Égida, supera 10 capítulos con jefes colosales y domina el Asedio Infinito."
+    },
+    "pt": {
+      "title": "Aegis Bastion",
+      "shortDescription": "Conecte torres elementais e dispare o Pulso Égide nesta defesa de torre tática!",
+      "description": "Defenda a cidadela alpina em Aegis Bastion. Posicione Balistas, Obeliscos Gélidos e Morteiros Solares: elementos diferentes lado a lado criam Condutos de Ressonância poderosos. Carregue o Pulso Égide, melhore o Arsenal da Cidadela e conquiste 10 capítulos e o modo Cerco Infinito."
+    },
+    "fr": {
+      "title": "Aegis Bastion",
+      "shortDescription": "Reliez des tourelles élémentaires et déclenchez l'Impulsion Égide dans ce tower defense tactique !",
+      "description": "Défendez la citadelle alpine dans Aegis Bastion. Placez Balistes, Obélisques de Givre et Mortiers Solaires : deux éléments différents côte à côte forment des Conduits de Résonance dévastateurs. Déclenchez l'Impulsion Égide, améliorez l'Armurerie et conquérez 10 chapitres et le Siège Infini."
+    },
+    "de": {
+      "title": "Aegis Bastion",
+      "shortDescription": "Verbinde elementare Geschütztürme und entfessle den Ägis-Impuls in taktischer Tower Defense!",
+      "description": "Verteidige die alpine Himmelszitadelle in Aegis Bastion. Platziere Ballisten, Frostobelisken und Sonnenmörser: Unterschiedliche Nachbar-Elemente entfachen Resonanzleitungen mit enormen Kampfboni. Lade den Ägis-Impuls auf, verbessere das Arsenal und meistere 10 Kapitel plus Endlos-Belagerung."
+    },
+    "ja": {
+      "title": "Aegis Bastion",
+      "shortDescription": "属性タワーを共鳴リンクさせ、イージス・パルスで天空城塞を守る戦略タワーディフェンス！",
+      "description": "天空の城塞を守るタクティカル・タワーディフェンス。バリスタ、フロスト・オベリスク、ソーラー・モーターを配置し、異なる属性を隣接させると共鳴コンジットが発動！イージス・パルスで敵を一掃し、10の章とエンドレス包囲戦を制覇しよう。"
+    },
+    "ko": {
+      "title": "Aegis Bastion",
+      "shortDescription": "속성 포탑을 공명 연결하고 이지스 펄스로 천공 성채를 수호하는 전략 타워 디펜스!",
+      "description": "천공 성채를 지키는 전략 타워 디펜스 Aegis Bastion. 발리스타, 서리 오벨리스크, 태양 박격포를 배치하고 서로 다른 속성을 인접시키면 공명 도관이 활성화됩니다. 이지스 펄스로 적을 밀쳐내고 10개 챕터와 무한 공성전에 도전하세요."
+    }
+  },
+  "complianceAssertions": {
+    "noLogosOrBrandingInThumbnailsOrText": true,
+    "noExternalLinksOrSharingPrompts": true,
+    "advertiserFriendlyContent": true,
+    "originalIpAndAssets": true
+  }
+}

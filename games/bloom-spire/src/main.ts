@@ -82,13 +82,7 @@ function bootstrap(): void {
   const initPromise = bridge.initialize();
   const services: GameServices = { bridge, audio, i18n, initPromise };
 
-  // Signal firstFrameReady outside rAF so YouTube unhides display:none iframes immediately
-  window.setTimeout(() => {
-    bridge.notifyFirstFrameReady();
-  }, 0);
-
-  const mountEl = document.getElementById('game-root');
-  void waitForNonZeroContainer(mountEl, 600).then(() => {
+  const mountPhaser = (): void => {
     const config: Phaser.Types.Core.GameConfig = {
       type: Phaser.AUTO,
       parent: 'game-root',
@@ -128,7 +122,27 @@ function bootstrap(): void {
     };
 
     new PlayablesPhaserGame(config);
-  });
+  };
+
+  if (bridge.isMultiPlatformTarget) {
+    void initPromise.then(() =>
+      waitForNonZeroContainer(document.getElementById('game-root'), 600).then(mountPhaser)
+    );
+    return;
+  }
+
+  const bootYouTube = (): void => {
+    window.setTimeout(() => {
+      bridge.notifyFirstFrameReady();
+      void waitForNonZeroContainer(document.getElementById('game-root'), 600).then(mountPhaser);
+    }, 80);
+  };
+
+  if (document.readyState === 'complete') {
+    bootYouTube();
+  } else {
+    window.addEventListener('load', bootYouTube, { once: true });
+  }
 }
 
 bootstrap();

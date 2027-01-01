@@ -103,57 +103,72 @@ async function bootstrap(): Promise<void> {
     return { save: bridge.save as PrismSaveData, locale: bridge.currentLocale };
   });
 
-  // Notify firstFrameReady immediately once DOM #boot-splash exists — NEVER gate on rAF!
-  // This lets Google's YouTube Playables host unhide a `display: none` iframe cleanly.
-  window.setTimeout(() => {
-    bridge.notifyFirstFrameReady();
-  }, 0);
-
   const services: GameServices = { bridge, audio, i18n, initPromise };
 
-  // Wait for host iframe to unhide (#game-root > 0x0) before creating WebGL/Canvas context
-  const mountEl = document.getElementById('game-root');
-  await waitForNonZeroContainer(mountEl, 600);
+  const mountPhaser = (): void => {
+    const config: Phaser.Types.Core.GameConfig = {
+      type: Phaser.AUTO,
+      parent: 'game-root',
+      backgroundColor: '#070914',
+      antialias: true,
+      roundPixels: false,
+      disableContextMenu: true,
+      autoFocus: true,
+      audio: {
+        noAudio: true,
+      },
+      scale: {
+        mode: Phaser.Scale.RESIZE,
+        autoCenter: Phaser.Scale.NO_CENTER,
+        width: '100%',
+        height: '100%',
+      },
+      input: {
+        activePointers: 3,
+        keyboard: {
+          // Explicitly capture gameplay keys only — NEVER capture Escape
+          capture: [
+            Phaser.Input.Keyboard.KeyCodes.SPACE,
+            Phaser.Input.Keyboard.KeyCodes.UP,
+            Phaser.Input.Keyboard.KeyCodes.DOWN,
+            Phaser.Input.Keyboard.KeyCodes.LEFT,
+            Phaser.Input.Keyboard.KeyCodes.RIGHT,
+          ],
+        },
+      },
+      scene: [BootScene, GameScene],
+      callbacks: {
+        preBoot: (game) => {
+          game.registry.set('services', services);
+        },
+      },
+    };
 
-  const config: Phaser.Types.Core.GameConfig = {
-    type: Phaser.AUTO,
-    parent: 'game-root',
-    backgroundColor: '#070914',
-    antialias: true,
-    roundPixels: false,
-    disableContextMenu: true,
-    autoFocus: true,
-    audio: {
-      noAudio: true,
-    },
-    scale: {
-      mode: Phaser.Scale.RESIZE,
-      autoCenter: Phaser.Scale.NO_CENTER,
-      width: '100%',
-      height: '100%',
-    },
-    input: {
-      activePointers: 3,
-      keyboard: {
-        // Explicitly capture gameplay keys only — NEVER capture Escape
-        capture: [
-          Phaser.Input.Keyboard.KeyCodes.SPACE,
-          Phaser.Input.Keyboard.KeyCodes.UP,
-          Phaser.Input.Keyboard.KeyCodes.DOWN,
-          Phaser.Input.Keyboard.KeyCodes.LEFT,
-          Phaser.Input.Keyboard.KeyCodes.RIGHT,
-        ],
-      },
-    },
-    scene: [BootScene, GameScene],
-    callbacks: {
-      preBoot: (game) => {
-        game.registry.set('services', services);
-      },
-    },
+    new PlayablesPhaserGame(config);
   };
 
-  new PlayablesPhaserGame(config);
+  if (bridge.isMultiPlatformTarget) {
+    // Multi-platform Bridge mandatory Plain JS/TS startup order:
+    // complete bridge.initialize() + language + storage before mounting canvas.
+    await initPromise;
+    await waitForNonZeroContainer(document.getElementById('game-root'), 600);
+    mountPhaser();
+    return;
+  }
+
+  // YouTube Playables v1.1.0 boot: wait for window.load + 80ms handshake guard, then unblock display:none iframe
+  const bootYouTube = (): void => {
+    window.setTimeout(() => {
+      bridge.notifyFirstFrameReady();
+      void waitForNonZeroContainer(document.getElementById('game-root'), 600).then(mountPhaser);
+    }, 80);
+  };
+
+  if (document.readyState === 'complete') {
+    bootYouTube();
+  } else {
+    window.addEventListener('load', bootYouTube, { once: true });
+  }
 }
 
 void bootstrap();

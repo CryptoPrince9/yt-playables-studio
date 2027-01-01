@@ -1,0 +1,37 @@
+{
+  "advertisement": {
+    "minimumDelayBetweenInterstitial": 60,
+    "interstitial": {
+      "disable": false,
+      "placementFallback": "stage_transition",
+      "placements": [
+        {
+          "id": "stage_transition"
+        },
+        {
+          "id": "run_end"
+        }
+      ]
+    },
+    "rewarded": {
+      "disable": false,
+      "placements": [
+        {
+          "id": "revive_phase_shield_v1"
+        },
+        {
+          "id": "double_prism_dust_v1"
+        },
+        {
+          "id": "overdrive_start_boost_v1"
+        }
+      ]
+    }
+  },
+  "leaderboards": [
+    {
+      "id": "main",
+      "isMain": true
+    }
+  ]
+}

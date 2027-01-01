@@ -1,0 +1,22 @@
+{
+  "schemaVersion": 1,
+  "gameSlug": "aegis-bastion",
+  "cleanRoomCompliance": true,
+  "referencePatternsAnalyzed": [
+    "Classic single-screen lane tower defense (fast readability, no camera panning on mobile portrait)",
+    "Synergy-driven tactical placement (rewarding diverse turret combinations rather than single-tower spam)",
+    "Active cooldown ability loop (eliminating passive wave-watching downtime)"
+  ],
+  "painPointsSolved": [
+    "Tiny unreadable map scrolling on 9:16 mobile portrait -> Solved with a clean, full-bleed S-curve rampart grid that dynamically scales and rotates/fits across 9:16 portrait, 1:1 square, 16:9 desktop, and 21:9 ultrawide with zero black bars and zero scrolling.",
+    "Passive boredom during waves -> Solved with an active Aegis Pulse shockwave meter (0-100%) charged by kills + instant Call Next Wave early gold bonus + 1x/2x speed toggle.",
+    "Monotonous single-turret spam -> Solved with Resonance Conduits: adjacent turrets of DIFFERENT elements forge luminous golden-cyan links granting +25% fire rate & +20% crit each."
+  ],
+  "originalMechanics": [
+    "3 shape+color distinct turrets: Ballista Spire (Gold Triangle / Pierce), Frost Obelisk (Ice Cyan Diamond / Slow + Brittle +45% dmg amp), Solar Mortar (Ember Hexagon / AoE Splash + Burn).",
+    "Resonance Conduits: live geometric energy lines connecting neighboring turrets of contrasting elements.",
+    "Aegis Pulse: tap/Space radial bastion shockwave pushing enemies back, stunning 1.6s, and raining bonus gold.",
+    "10 Chapters + 4 Boss Sieges + 5 Persistent Citadel Armory Upgrades + Endless Siege Prestige."
+  ],
+  "originalityVerification": "100% original procedural Phaser 3 geometry, Web Audio brass/chime/mortar soundscape, original alpine clockwork theme, zero third-party or reference assets."
+}

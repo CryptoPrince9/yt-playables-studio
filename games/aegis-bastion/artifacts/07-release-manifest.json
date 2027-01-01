@@ -1,0 +1,29 @@
+{
+  "slug": "aegis-bastion",
+  "title": "Aegis Bastion",
+  "version": "1.0.0",
+  "packagedAt": "2027-01-01T19:23:08.272Z",
+  "releaseDir": "releases/aegis-bastion-v1.0.0",
+  "bundleZip": "releases/aegis-bastion-v1.0.0/aegis-bastion-v1.0.0-bundle.zip",
+  "zipBytes": 360714,
+  "uncompressedBytes": 1560749,
+  "thumbnails": [
+    {
+      "file": "thumbnails/thumb-16x9.png",
+      "bytes": 787255
+    },
+    {
+      "file": "thumbnails/thumb-1x1.png",
+      "bytes": 491059
+    },
+    {
+      "file": "thumbnails/thumb-4x5.png",
+      "bytes": 482937
+    },
+    {
+      "file": "thumbnails/thumb-9x16.png",
+      "bytes": 764042
+    }
+  ],
+  "certificationStatus": "PASS"
+}

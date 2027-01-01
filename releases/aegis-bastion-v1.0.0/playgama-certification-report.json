@@ -1,0 +1,93 @@
+{
+  "slug": "aegis-bastion",
+  "target": "playgama",
+  "timestamp": "2027-01-01T19:23:24.538Z",
+  "status": "PASS",
+  "summary": {
+    "totalChecks": 16,
+    "passed": 16,
+    "failed": 0
+  },
+  "checks": [
+    {
+      "id": "pg-index-exists",
+      "pass": true,
+      "detail": "/home/antigravity/yt-playables-studio/games/aegis-bastion/dist-playgama/index.html"
+    },
+    {
+      "id": "pg-runtime-fallback-exists",
+      "pass": true,
+      "detail": "/home/antigravity/yt-playables-studio/games/aegis-bastion/dist-playgama/playgama-bridge.js"
+    },
+    {
+      "id": "pg-config-valid",
+      "pass": true,
+      "detail": "interstitial=true, rewarded=true, mainLeaderboard=true"
+    },
+    {
+      "id": "pg-sdk-first-blocking-script",
+      "pass": true,
+      "detail": "src=\"https://bridge.playgama.com/v2/stable/playgama-bridge.js\""
+    },
+    {
+      "id": "pg-no-hardcoded-youtube-sdk",
+      "pass": true,
+      "detail": "YouTube SDK tag stripped"
+    },
+    {
+      "id": "pg-no-preinit-splash",
+      "pass": true,
+      "detail": "No custom pre-init loading screen"
+    },
+    {
+      "id": "yt-bundle-zero-playgama-leakage",
+      "pass": true,
+      "detail": "0 references to playgama in dist/"
+    },
+    {
+      "id": "pg-live-initialized",
+      "pass": true,
+      "detail": "platform=mock"
+    },
+    {
+      "id": "pg-live-loading-progress-100",
+      "pass": true,
+      "detail": "progress=[25,55,80,85,90,100]"
+    },
+    {
+      "id": "pg-live-game-ready-after-init",
+      "pass": true,
+      "detail": "messages=[game_ready]"
+    },
+    {
+      "id": "pg-live-storage-api-only",
+      "pass": true,
+      "detail": "storageGets=1, directLocalSets=0"
+    },
+    {
+      "id": "pg-live-canvas-rendered",
+      "pass": true,
+      "detail": "1280x720"
+    },
+    {
+      "id": "pg-live-pause-resume-events",
+      "pass": true,
+      "detail": "listeners=1, {\"pausedOn\":true,\"pausedOff\":false}"
+    },
+    {
+      "id": "pg-live-audio-mute-events",
+      "pass": true,
+      "detail": "listeners=1, {\"audioMuted\":true,\"audioRestored\":true}"
+    },
+    {
+      "id": "pg-live-portrait-responsive",
+      "pass": true,
+      "detail": "390x844"
+    },
+    {
+      "id": "pg-live-zero-errors",
+      "pass": true,
+      "detail": "consoleErrors=0, pageErrors=0"
+    }
+  ]
+}

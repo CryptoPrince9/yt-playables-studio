@@ -1,0 +1,40 @@
+{
+  "advertisement": {
+    "minimumDelayBetweenInterstitial": 60,
+    "interstitial": {
+      "disable": false,
+      "placementFallback": "stage_transition",
+      "placements": [
+        {
+          "id": "stage_transition"
+        },
+        {
+          "id": "run_end"
+        }
+      ]
+    },
+    "rewarded": {
+      "disable": false,
+      "placements": [
+        {
+          "id": "double_shipment_tokens_v1"
+        },
+        {
+          "id": "sunburst_rush_boost_v1"
+        },
+        {
+          "id": "mystery_bloom_crate_v1"
+        },
+        {
+          "id": "garden_tidy_boost_v1"
+        }
+      ]
+    }
+  },
+  "leaderboards": [
+    {
+      "id": "main",
+      "isMain": true
+    }
+  ]
+}

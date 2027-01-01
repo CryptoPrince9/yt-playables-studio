@@ -1,0 +1,144 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Aegis Bastion Key Art</title>
+    <style>
+      * { box-sizing: border-box; margin: 0; padding: 0; }
+      html, body {
+        width: 100%;
+        height: 100%;
+        overflow: hidden;
+        background: #101b2e;
+      }
+      svg {
+        display: block;
+        width: 100vw;
+        height: 100vh;
+      }
+    </style>
+  </head>
+  <body>
+    <!-- Strictly zero text, zero logos, zero UI chrome — pure scenic key art -->
+    <svg viewBox="0 0 1280 720" preserveAspectRatio="xMidYMid slice" xmlns="http://www.w3.org/2000/svg">
+      <defs>
+        <linearGradient id="sky" x1="0" y1="0" x2="0" y2="1">
+          <stop offset="0%" stop-color="#0f1d36" />
+          <stop offset="52%" stop-color="#1e3c68" />
+          <stop offset="100%" stop-color="#2c5985" />
+        </linearGradient>
+        <radialGradient id="aegisGlow" cx="76%" cy="54%" r="44%">
+          <stop offset="0%" stop-color="#ffe787" stop-opacity="0.72" />
+          <stop offset="45%" stop-color="#4ce8ff" stop-opacity="0.28" />
+          <stop offset="100%" stop-color="#12213b" stop-opacity="0" />
+        </radialGradient>
+        <linearGradient id="terrace" x1="0" y1="0" x2="1" y2="1">
+          <stop offset="0%" stop-color="#3d8c64" />
+          <stop offset="100%" stop-color="#21553c" />
+        </linearGradient>
+        <linearGradient id="road" x1="0" y1="0" x2="1" y2="0">
+          <stop offset="0%" stop-color="#e9dcc1" />
+          <stop offset="100%" stop-color="#cbb892" />
+        </linearGradient>
+        <filter id="glow" x="-30%" y="-30%" width="160%" height="160%">
+          <feGaussianBlur stdDeviation="8" result="blur" />
+          <feMerge>
+            <feMergeNode in="blur" />
+            <feMergeNode in="SourceGraphic" />
+          </feMerge>
+        </filter>
+      </defs>
+
+      <!-- Alpine Twilight Sky -->
+      <rect width="1280" height="720" fill="url(#sky)" />
+      <!-- Distant Snow Peaks -->
+      <polygon points="0,420 190,150 390,420" fill="#172d4f" />
+      <polygon points="190,150 140,224 195,210 232,235" fill="#d8e9ff" opacity="0.55" />
+      <polygon points="280,460 540,120 820,460" fill="#1a345a" />
+      <polygon points="540,120 482,202 536,184 592,212" fill="#e5f2ff" opacity="0.58" />
+      <polygon points="740,460 1030,110 1280,430" fill="#162b4a" />
+      <polygon points="1030,110 966,198 1028,176 1094,208" fill="#e5f2ff" opacity="0.6" />
+
+      <!-- Glowing Aegis Atmosphere -->
+      <rect width="1280" height="720" fill="url(#aegisGlow)" />
+
+      <!-- Terraced Emerald Bastion Plateau -->
+      <path d="M-40,320 Q360,240 680,275 T1320,300 L1320,760 L-40,760 Z" fill="url(#terrace)" stroke="#5cb88a" stroke-width="4" />
+      <path d="M-40,560 Q480,480 960,540 T1320,510 L1320,760 L-40,760 Z" fill="#1b4632" opacity="0.55" />
+
+      <!-- Winding Sandstone Rampart Road -->
+      <path d="M-30,455 C190,455 240,610 470,585 C690,560 660,360 960,385 L1060,385"
+            fill="none" stroke="#6c593c" stroke-width="92" stroke-linecap="round" />
+      <path d="M-30,455 C190,455 240,610 470,585 C690,560 660,360 960,385 L1060,385"
+            fill="none" stroke="url(#road)" stroke-width="76" stroke-linecap="round" />
+
+      <!-- Expanding Golden Aegis Pulse Shockwave -->
+      <circle cx="980" cy="385" r="245" fill="none" stroke="#ffe57f" stroke-width="10" opacity="0.55" filter="url(#glow)" />
+      <circle cx="980" cy="385" r="165" fill="none" stroke="#4ce8ff" stroke-width="6" opacity="0.45" />
+
+      <!-- Resonance Conduit Energy Beams linking the 3 Elemental Turrets -->
+      <g filter="url(#glow)">
+        <line x1="365" y1="365" x2="620" y2="270" stroke="#7bf4ff" stroke-width="10" stroke-linecap="round" />
+        <line x1="620" y1="270" x2="695" y2="540" stroke="#ffd25a" stroke-width="10" stroke-linecap="round" />
+        <line x1="365" y1="365" x2="695" y2="540" stroke="#ff954d" stroke-width="8" stroke-linecap="round" opacity="0.85" />
+      </g>
+
+      <!-- Turret 1: Frost Obelisk (Cyan Diamond) -->
+      <g transform="translate(365,365)">
+        <circle r="54" fill="#1b2b45" stroke="#d9b25f" stroke-width="8" />
+        <circle r="40" fill="#223e61" />
+        <polygon points="0,-46 34,0 0,46 -34,0" fill="#4ce8ff" stroke="#ecfdff" stroke-width="5" filter="url(#glow)" />
+        <polygon points="0,-24 16,0 0,24 -16,0" fill="#ffffff" opacity="0.85" />
+      </g>
+
+      <!-- Turret 2: Ballista Spire (Gold Triangle) -->
+      <g transform="translate(620,270)">
+        <circle r="56" fill="#1b2b45" stroke="#f5c542" stroke-width="8" />
+        <circle r="42" fill="#2a3548" />
+        <polygon points="0,-48 42,32 -42,32" fill="#f5c542" stroke="#fff7d6" stroke-width="5" filter="url(#glow)" />
+        <line x1="-26" y1="12" x2="26" y2="12" stroke="#6b4410" stroke-width="6" stroke-linecap="round" />
+        <polygon points="0,-60 12,-34 -12,-34" fill="#fff7d6" />
+      </g>
+
+      <!-- Turret 3: Solar Mortar (Ember Hexagon) -->
+      <g transform="translate(695,540)">
+        <circle r="56" fill="#1b2b45" stroke="#f5c542" stroke-width="8" />
+        <polygon points="0,-44 38,-22 38,22 0,44 -38,22 -38,-22" fill="#ff6b35" stroke="#ffe0c2" stroke-width="5" filter="url(#glow)" />
+        <circle r="20" fill="#3a160c" stroke="#ffd25a" stroke-width="5" />
+        <circle r="9" fill="#ffe787" />
+      </g>
+
+      <!-- Aegis Crystal Citadel Keep -->
+      <g transform="translate(980,385)">
+        <polygon points="0,-105 92,-46 80,68 0,115 -80,68 -92,-46" fill="#162846" stroke="#f5c542" stroke-width="10" stroke-linejoin="round" />
+        <polygon points="0,-78 66,-34 58,48 0,84 -58,48 -66,-34" fill="#23487a" stroke="#4ce8ff" stroke-width="6" stroke-linejoin="round" />
+        <polygon points="0,-54 34,0 0,54 -34,0" fill="#f5c542" stroke="#fff9e2" stroke-width="5" filter="url(#glow)" />
+        <polygon points="0,-28 16,0 0,28 -16,0" fill="#ffffff" />
+      </g>
+
+      <!-- Approaching Clockwork Siege Boss & Minions -->
+      <g transform="translate(230,510)">
+        <circle r="44" fill="#ff4238" stroke="#ffe26a" stroke-width="6" />
+        <polygon points="0,-52 14,-28 -14,-28" fill="#ffe26a" />
+        <polygon points="-32,-20 -12,-6 -24,14" fill="#3a0a0d" />
+        <polygon points="32,-20 12,-6 24,14" fill="#3a0a0d" />
+        <circle cx="-14" cy="-6" r="7" fill="#fff3b0" />
+        <circle cx="14" cy="-6" r="7" fill="#fff3b0" />
+      </g>
+      <g transform="translate(115,468)">
+        <rect x="-24" y="-24" width="48" height="48" rx="10" fill="#a674ff" stroke="#f3e8ff" stroke-width="5" />
+        <circle cx="-8" cy="-4" r="5" fill="#fff" />
+        <circle cx="8" cy="-4" r="5" fill="#fff" />
+      </g>
+      <g transform="translate(475,582)">
+        <polygon points="28,0 -20,-22 -20,22" fill="#ffd15c" stroke="#3b2609" stroke-width="5" />
+      </g>
+
+      <!-- Mid-air Glowing Bolts & Mortar Shell -->
+      <line x1="600" y1="295" x2="485" y2="550" stroke="#fff7d6" stroke-width="7" stroke-linecap="round" filter="url(#glow)" />
+      <circle cx="490" cy="430" r="16" fill="#ff6b35" stroke="#fff4b8" stroke-width="5" filter="url(#glow)" />
+      <circle cx="325" cy="440" r="13" fill="#4ce8ff" stroke="#ffffff" stroke-width="4" filter="url(#glow)" />
+    </svg>
+  </body>
+</html>

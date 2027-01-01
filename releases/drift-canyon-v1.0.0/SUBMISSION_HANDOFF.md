@@ -1,7 +1,7 @@
 # Submission Handoff Kit — Drift Canyon (v1.0.0)
 
 **Automated Pre-Certification Status:** `PASS` (27/27 checks passed, 0 MUST failures)
-**Bundle Archive:** `drift-canyon-v1.0.0-bundle.zip` (347.1 KiB zipped / 1510.1 KiB uncompressed)
+**Bundle Archive:** `drift-canyon-v1.0.0-bundle.zip` (347.3 KiB zipped / 1510.6 KiB uncompressed)
 
 ---
 

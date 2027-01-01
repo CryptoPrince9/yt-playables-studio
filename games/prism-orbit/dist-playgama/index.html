@@ -1,0 +1,105 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <script src="https://bridge.playgama.com/v2/stable/playgama-bridge.js"></script>
+    <script>window.bridge || document.write('<script src="./playgama-bridge.js"><\/script>');</script>
+
+    <meta charset="UTF-8" />
+    <meta
+      name="viewport"
+      content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover"
+    />
+    <title>Prism Orbit</title>
+    <style>
+      *, *::before, *::after {
+        box-sizing: border-box;
+        margin: 0;
+        padding: 0;
+      }
+      html, body {
+        width: 100%;
+        height: 100%;
+        overflow: hidden;
+        background: #070b18;
+        touch-action: none;
+        user-select: none;
+        -webkit-user-select: none;
+        -webkit-tap-highlight-color: transparent;
+        font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      }
+      #game-root {
+        width: 100vw;
+        height: 100vh;
+        height: 100dvh;
+        position: relative;
+        overflow: hidden;
+      }
+      #game-root canvas {
+        display: block;
+        width: 100% !important;
+        height: 100% !important;
+      }
+      #boot-splash {
+        position: fixed;
+        inset: 0;
+        z-index: 20;
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        justify-content: center;
+        gap: 18px;
+        background: radial-gradient(circle at 50% 44%, #101935 0%, #070b18 72%);
+        color: #f4f7ff;
+        pointer-events: none;
+      }
+      #boot-splash .splash-emblem {
+        width: clamp(92px, 24vmin, 140px);
+        height: clamp(92px, 24vmin, 140px);
+        filter: drop-shadow(0 0 18px rgba(44, 246, 255, 0.45));
+        animation: splash-pulse 2.2s ease-in-out infinite;
+      }
+      #boot-splash .splash-title {
+        font-size: clamp(24px, 6.4vmin, 42px);
+        font-weight: 800;
+        letter-spacing: 0.16em;
+        color: #f4f7ff;
+        text-shadow: 0 2px 16px rgba(44, 246, 255, 0.35);
+      }
+      #boot-splash .splash-bar-track {
+        width: clamp(160px, 44vmin, 240px);
+        height: 6px;
+        border-radius: 999px;
+        background: rgba(45, 70, 120, 0.45);
+        border: 1px solid rgba(44, 246, 255, 0.35);
+        overflow: hidden;
+      }
+      #boot-splash .splash-bar-fill {
+        width: 45%;
+        height: 100%;
+        border-radius: 999px;
+        background: linear-gradient(90deg, #2cf6ff, #ffe066, #ffb830);
+        animation: splash-load 1.15s ease-in-out infinite;
+      }
+      #boot-splash .splash-label {
+        font-size: 12px;
+        font-weight: 700;
+        letter-spacing: 0.22em;
+        color: #2cf6ff;
+        opacity: 0.9;
+      }
+      @keyframes splash-pulse {
+        0%, 100% { transform: scale(1); }
+        50% { transform: scale(1.05); }
+      }
+      @keyframes splash-load {
+        0% { transform: translateX(-110%); }
+        100% { transform: translateX(240%); }
+      }
+    </style>
+    <script type="module" crossorigin src="./assets/app-DY8nJp5k.js"></script>
+    <link rel="modulepreload" crossorigin href="./assets/chunk-engine-phaser-DIUF0PZB.js">
+  </head>
+  <body>
+    <div id="game-root" role="application" aria-label="Prism Orbit"></div>
+  </body>
+</html>

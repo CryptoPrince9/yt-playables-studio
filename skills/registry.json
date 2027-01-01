@@ -1,8 +1,26 @@
 {
   "schemaVersion": 1,
-  "updatedAt": "2027-01-01T18:57:00.365Z",
-  "count": 9,
+  "updatedAt": "2027-01-01T19:24:28.799Z",
+  "count": 10,
   "skills": [
+    {
+      "name": "dual-target-playgama-youtube",
+      "description": "Use when exporting a YouTube Playables Phaser 3 game for multi-platform web distribution with Playgama Bridge v2 (Playgama, CrazyGames, Poki, MSN, Yandex) while preserving 100% zero-leakage YouTube Playables SDK v1 sandbox purity.",
+      "version": "1.0.0",
+      "author": "skill-librarian",
+      "tags": [
+        "playgama",
+        "youtube-playables",
+        "multi-platform",
+        "dual-target",
+        "vite",
+        "tree-shaking",
+        "monetization",
+        "certification"
+      ],
+      "wordCount": 522,
+      "path": ".agents/skills/dual-target-playgama-youtube/SKILL.md"
+    },
     {
       "name": "phaser-yt-visibility-isolation",
       "description": "Use when bootstrapping a Phaser 3 YouTube Playables game or fixing PAGE_VISIBILITY_API_USED, ESC_PREVENT_DEFAULT, or competing Phaser WebAudioSoundManager pause/mute bugs during YouTube Playables certification.",

@@ -2,11 +2,11 @@
   "slug": "bloom-spire",
   "title": "Bloom Spire",
   "version": "1.0.0",
-  "packagedAt": "2027-01-01T18:32:46.173Z",
+  "packagedAt": "2027-01-01T19:19:49.322Z",
   "releaseDir": "releases/bloom-spire-v1.0.0",
   "bundleZip": "releases/bloom-spire-v1.0.0/bloom-spire-v1.0.0-bundle.zip",
-  "zipBytes": 360230,
-  "uncompressedBytes": 1560469,
+  "zipBytes": 360437,
+  "uncompressedBytes": 1561058,
   "thumbnails": [
     {
       "file": "thumbnails/thumb-16x9.png",

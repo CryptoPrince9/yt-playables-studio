@@ -1,13 +1,13 @@
 {
   "gameSlug": "drift-canyon",
-  "certifiedAt": "2027-01-01T18:53:35.278Z",
+  "certifiedAt": "2027-01-01T19:20:54.664Z",
   "status": "PASS",
   "summary": {
     "totalChecks": 27,
     "passed": 27,
     "mustFailures": 0,
     "shouldWarnings": 0,
-    "totalBundleBytes": 1546300,
+    "totalBundleBytes": 1546809,
     "totalFiles": 3
   },
   "mustFailures": [],
@@ -30,22 +30,22 @@
       "id": "total-bundle-size",
       "severity": "MUST",
       "passed": true,
-      "detail": "1.47 MiB total (MUST < 250 MiB)",
-      "metric": 1546300
+      "detail": "1.48 MiB total (MUST < 250 MiB)",
+      "metric": 1546809
     },
     {
       "id": "initial-bundle-target",
       "severity": "SHOULD",
       "passed": true,
-      "detail": "1.47 MiB total (SHOULD < 15 MiB; studio target < 5 MiB)",
-      "metric": 1546300
+      "detail": "1.48 MiB total (SHOULD < 15 MiB; studio target < 5 MiB)",
+      "metric": 1546809
     },
     {
       "id": "initial-bundle-hard-cap",
       "severity": "MUST",
       "passed": true,
-      "detail": "1.47 MiB total (MUST < 30 MiB initial load)",
-      "metric": 1546300
+      "detail": "1.48 MiB total (MUST < 30 MiB initial load)",
+      "metric": 1546809
     },
     {
       "id": "single-file-max",
@@ -94,22 +94,22 @@
       "id": "first-frame-ready",
       "severity": "MUST",
       "passed": true,
-      "detail": "firstFrameReady() called at 1503 ms",
-      "metric": 1503
+      "detail": "firstFrameReady() called at 1843 ms",
+      "metric": 1843
     },
     {
       "id": "game-ready-signal",
       "severity": "MUST",
       "passed": true,
-      "detail": "gameReady() called at 2538 ms (wall 2800 ms)",
-      "metric": 2538
+      "detail": "gameReady() called at 4034 ms (wall 4338 ms)",
+      "metric": 4034
     },
     {
       "id": "load-time-under-5s",
       "severity": "SHOULD",
       "passed": true,
-      "detail": "Load-to-interactive: 2538 ms (SHOULD < 5000 ms)",
-      "metric": 2538
+      "detail": "Load-to-interactive: 4034 ms (SHOULD < 5000 ms)",
+      "metric": 4034
     },
     {
       "id": "pause-resume-registered",
@@ -210,19 +210,19 @@
       "id": "js-heap-under-512mb",
       "severity": "MUST",
       "passed": true,
-      "detail": "Used JS heap: 12 MB (MUST < 512 MB)",
-      "metric": 12
+      "detail": "Used JS heap: 13.5 MB (MUST < 512 MB)",
+      "metric": 13.5
     },
     {
       "id": "hidden-iframe-first-frame-no-deadlock",
       "severity": "MUST",
       "passed": true,
-      "detail": "Hidden iframe unblocked cleanly: firstFrameReady=362 ms (while display:none), gameReady=829 ms, canvas=390x844, splashRemoved=true",
+      "detail": "Hidden iframe unblocked cleanly: firstFrameReady=491 ms (while display:none), gameReady=1786 ms, canvas=390x844, splashRemoved=true",
       "metric": {
         "firstFrameWhileHidden": true,
-        "firstFrameMs": 362,
+        "firstFrameMs": 491,
         "gameReadyAfterUnhide": true,
-        "gameReadyMs": 829,
+        "gameReadyMs": 1786,
         "canvasW": 390,
         "canvasH": 844,
         "splashRemoved": true,
@@ -237,9 +237,9 @@
     "/home/antigravity/yt-playables-studio/games/drift-canyon/artifacts/screenshots/verify-ultrawide-21x9.png"
   ],
   "telemetry": {
-    "bootTimestampMs": 1475.2000000011176,
-    "firstFrameMs": 121,
-    "gameReadyMs": 1156,
+    "bootTimestampMs": 1887.0999999996275,
+    "firstFrameMs": 143,
+    "gameReadyMs": 2335,
     "paused": false,
     "audioEnabled": true,
     "locale": "en-US",
@@ -253,7 +253,7 @@
     "customState": {
       "mode": "playing",
       "stage": 1,
-      "distanceM": 59,
+      "distanceM": 52,
       "coins": 0
     }
   }

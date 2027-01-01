@@ -73,6 +73,51 @@ function bootstrap(): void {
   const initPromise = bridge.initialize();
   const services: GameServices = { bridge, audio, i18n, initPromise };
 
+  const mountPhaser = (): void => {
+    const config: Phaser.Types.Core.GameConfig = {
+      type: Phaser.AUTO,
+      parent: 'game-root',
+      backgroundColor: '#c95f32',
+      antialias: true,
+      roundPixels: false,
+      disableContextMenu: true,
+      autoFocus: true,
+      audio: { noAudio: true },
+      scale: {
+        mode: Phaser.Scale.RESIZE,
+        autoCenter: Phaser.Scale.NO_CENTER,
+        width: '100%',
+        height: '100%',
+      },
+      input: {
+        activePointers: 2,
+        keyboard: {
+          capture: [
+            Phaser.Input.Keyboard.KeyCodes.SPACE,
+            Phaser.Input.Keyboard.KeyCodes.UP,
+            Phaser.Input.Keyboard.KeyCodes.DOWN,
+            Phaser.Input.Keyboard.KeyCodes.LEFT,
+            Phaser.Input.Keyboard.KeyCodes.RIGHT,
+          ],
+        },
+      },
+      scene: [BootScene, GameScene],
+      callbacks: {
+        preBoot: (game) => {
+          game.registry.set('services', services);
+        },
+      },
+    };
+    new PlayablesPhaserGame(config);
+  };
+
+  if (bridge.isMultiPlatformTarget) {
+    void initPromise.then(() =>
+      waitForNonZeroContainer(document.getElementById('game-root'), 600).then(mountPhaser)
+    );
+    return;
+  }
+
   const bootPhaser = () => {
     // Emit firstFrameReady outside rAF after a brief 80ms grace window so YouTube's
     // parent-frame SDK handshake ("Loaded SDK version") completes first, while still
@@ -80,43 +125,7 @@ function bootstrap(): void {
     window.setTimeout(() => {
       bridge.notifyFirstFrameReady();
       const mountEl = document.getElementById('game-root');
-      void waitForNonZeroContainer(mountEl, 600).then(() => {
-        const config: Phaser.Types.Core.GameConfig = {
-          type: Phaser.AUTO,
-          parent: 'game-root',
-          backgroundColor: '#c95f32',
-          antialias: true,
-          roundPixels: false,
-          disableContextMenu: true,
-          autoFocus: true,
-          audio: { noAudio: true },
-          scale: {
-            mode: Phaser.Scale.RESIZE,
-            autoCenter: Phaser.Scale.NO_CENTER,
-            width: '100%',
-            height: '100%',
-          },
-          input: {
-            activePointers: 2,
-            keyboard: {
-              capture: [
-                Phaser.Input.Keyboard.KeyCodes.SPACE,
-                Phaser.Input.Keyboard.KeyCodes.UP,
-                Phaser.Input.Keyboard.KeyCodes.DOWN,
-                Phaser.Input.Keyboard.KeyCodes.LEFT,
-                Phaser.Input.Keyboard.KeyCodes.RIGHT,
-              ],
-            },
-          },
-          scene: [BootScene, GameScene],
-          callbacks: {
-            preBoot: (game) => {
-              game.registry.set('services', services);
-            },
-          },
-        };
-        new PlayablesPhaserGame(config);
-      });
+      void waitForNonZeroContainer(mountEl, 600).then(mountPhaser);
     }, 80);
   };
 

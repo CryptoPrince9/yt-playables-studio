@@ -1,0 +1,37 @@
+{
+  "advertisement": {
+    "minimumDelayBetweenInterstitial": 60,
+    "interstitial": {
+      "disable": false,
+      "placementFallback": "stage_transition",
+      "placements": [
+        {
+          "id": "stage_transition"
+        },
+        {
+          "id": "run_end"
+        }
+      ]
+    },
+    "rewarded": {
+      "disable": false,
+      "placements": [
+        {
+          "id": "bastion_fortify_revive"
+        },
+        {
+          "id": "bastion_war_chest_2x"
+        },
+        {
+          "id": "bastion_supply_drop"
+        }
+      ]
+    }
+  },
+  "leaderboards": [
+    {
+      "id": "main",
+      "isMain": true
+    }
+  ]
+}

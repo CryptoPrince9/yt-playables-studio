@@ -1,0 +1,22 @@
+{
+  "schemaVersion": 1,
+  "gameSlug": "aegis-bastion",
+  "title": "Aegis Bastion",
+  "genre": "Strategy",
+  "subGenre": "Tactical Clockwork Tower Defense",
+  "youtubePlayablesShelf": "RPG & Strategy",
+  "researchDate": "2027-01-01",
+  "marketEvidence": {
+    "youtubeCatalogGap": "As of late 2026, YouTube Playables hosts 1,654+ games (4.8B+ total plays, ~17M plays/day). Brain & Puzzle has 622 games and Arcade has 333, whereas RPG & Strategy has only 47 titles (< 2.9% of catalog) despite generating the longest per-player session durations (12–18+ min).",
+    "playgamaPortalDemand": "Tower Defense & Strategy consistently rank in Playgama's Top-10 featured categories and command the highest revenue-per-player among browser genres due to natural between-wave/chapter monetization cadence and strong rewarded-revive conversion.",
+    "portfolioSynergy": "Completes a 4-pillar genre portfolio alongside Prism Orbit (Arcade-Action), Bloom Spire (Cozy Merge Puzzle), and Drift Canyon (Racing), with zero art or mechanical overlap."
+  },
+  "targetMetrics": {
+    "targetSessionMinutes": "12-16",
+    "targetD1RetentionPct": 34,
+    "targetRewardedOptInPct": 28,
+    "targetBundleZipKiB": "< 420 KiB",
+    "targetGameReadySeconds": "< 1.0s"
+  },
+  "differentiationAngle": "Alpine cobalt & burnished brass sky-citadel tower defense with cross-elemental Resonance Conduits (automatic glowing energy links between different adjacent tower elements), an active Aegis Pulse tactical shockwave, and instant 1x/2x + early-wave call risk-reward."
+}

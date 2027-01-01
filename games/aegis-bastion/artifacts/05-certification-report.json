@@ -1,0 +1,267 @@
+{
+  "gameSlug": "aegis-bastion",
+  "certifiedAt": "2027-01-01T19:23:07.844Z",
+  "status": "PASS",
+  "summary": {
+    "totalChecks": 27,
+    "passed": 27,
+    "mustFailures": 0,
+    "shouldWarnings": 0,
+    "totalBundleBytes": 1560749,
+    "totalFiles": 3
+  },
+  "mustFailures": [],
+  "shouldWarnings": [],
+  "checks": [
+    {
+      "id": "root-index-html",
+      "severity": "MUST",
+      "passed": true,
+      "detail": "index.html present at bundle root"
+    },
+    {
+      "id": "file-count",
+      "severity": "MUST",
+      "passed": true,
+      "detail": "3 files (limit: 8000)",
+      "metric": 3
+    },
+    {
+      "id": "total-bundle-size",
+      "severity": "MUST",
+      "passed": true,
+      "detail": "1.49 MiB total (MUST < 250 MiB)",
+      "metric": 1560749
+    },
+    {
+      "id": "initial-bundle-target",
+      "severity": "SHOULD",
+      "passed": true,
+      "detail": "1.49 MiB total (SHOULD < 15 MiB; studio target < 5 MiB)",
+      "metric": 1560749
+    },
+    {
+      "id": "initial-bundle-hard-cap",
+      "severity": "MUST",
+      "passed": true,
+      "detail": "1.49 MiB total (MUST < 30 MiB initial load)",
+      "metric": 1560749
+    },
+    {
+      "id": "single-file-max",
+      "severity": "MUST",
+      "passed": true,
+      "detail": "Largest file \"assets/chunk-engine-phaser-DIUF0PZB.js\" is 1447.1 KiB (MUST < 30 MiB)",
+      "metric": 1481786
+    },
+    {
+      "id": "safe-filenames",
+      "severity": "MUST",
+      "passed": true,
+      "detail": "All filenames match [A-Za-z0-9_.-]"
+    },
+    {
+      "id": "sdk-script-present",
+      "severity": "MUST",
+      "passed": true,
+      "detail": "YouTube Playables SDK script tag found"
+    },
+    {
+      "id": "sdk-script-blocking-first",
+      "severity": "MUST",
+      "passed": true,
+      "detail": "SDK loads as first blocking <script> before any game code"
+    },
+    {
+      "id": "relative-paths-html",
+      "severity": "MUST",
+      "passed": true,
+      "detail": "No absolute paths found in index.html"
+    },
+    {
+      "id": "no-external-urls-html",
+      "severity": "MUST",
+      "passed": true,
+      "detail": "No external URLs in index.html (besides Playables SDK)"
+    },
+    {
+      "id": "static-api-hygiene",
+      "severity": "MUST",
+      "passed": true,
+      "detail": "No forbidden browser APIs (visibilitychange, navigator.language, window.open) in app code"
+    },
+    {
+      "id": "first-frame-ready",
+      "severity": "MUST",
+      "passed": true,
+      "detail": "firstFrameReady() called at 1318 ms",
+      "metric": 1318
+    },
+    {
+      "id": "game-ready-signal",
+      "severity": "MUST",
+      "passed": true,
+      "detail": "gameReady() called at 2650 ms (wall 2844 ms)",
+      "metric": 2650
+    },
+    {
+      "id": "load-time-under-5s",
+      "severity": "SHOULD",
+      "passed": true,
+      "detail": "Load-to-interactive: 2650 ms (SHOULD < 5000 ms)",
+      "metric": 2650
+    },
+    {
+      "id": "pause-resume-registered",
+      "severity": "MUST",
+      "passed": true,
+      "detail": "onPause listeners=1, onResume listeners=1"
+    },
+    {
+      "id": "audio-listener-registered",
+      "severity": "MUST",
+      "passed": true,
+      "detail": "onAudioEnabledChange listeners=1"
+    },
+    {
+      "id": "load-data-awaited",
+      "severity": "MUST",
+      "passed": true,
+      "detail": "loadData() completed=true"
+    },
+    {
+      "id": "canvas-visible",
+      "severity": "MUST",
+      "passed": true,
+      "detail": "Canvas rendered at 390x844"
+    },
+    {
+      "id": "pause-resume-behavior",
+      "severity": "MUST",
+      "passed": true,
+      "detail": "onPause set paused=true; onResume set paused=false"
+    },
+    {
+      "id": "audio-mute-compliance",
+      "severity": "MUST",
+      "passed": true,
+      "detail": "onAudioEnabledChange(false)->false, (true)->true"
+    },
+    {
+      "id": "responsive-all-aspects-no-black-bars",
+      "severity": "MUST",
+      "passed": true,
+      "detail": "portrait-9x16: 390x844 (OK) | square-1x1: 640x640 (OK) | desktop-16x9: 1280x720 (OK) | ultrawide-21x9: 1680x720 (OK)",
+      "metric": [
+        {
+          "label": "portrait-9x16",
+          "width": 390,
+          "height": 844,
+          "canvasW": 390,
+          "canvasH": 844,
+          "fullBleed": true
+        },
+        {
+          "label": "square-1x1",
+          "width": 640,
+          "height": 640,
+          "canvasW": 640,
+          "canvasH": 640,
+          "fullBleed": true
+        },
+        {
+          "label": "desktop-16x9",
+          "width": 1280,
+          "height": 720,
+          "canvasW": 1280,
+          "canvasH": 720,
+          "fullBleed": true
+        },
+        {
+          "label": "ultrawide-21x9",
+          "width": 1680,
+          "height": 720,
+          "canvasW": 1680,
+          "canvasH": 720,
+          "fullBleed": true
+        }
+      ]
+    },
+    {
+      "id": "zero-sdk-violations",
+      "severity": "MUST",
+      "passed": true,
+      "detail": "0 SDK violations across 10 SDK calls",
+      "metric": []
+    },
+    {
+      "id": "zero-external-network-calls",
+      "severity": "MUST",
+      "passed": true,
+      "detail": "0 external network calls attempted"
+    },
+    {
+      "id": "zero-runtime-errors",
+      "severity": "MUST",
+      "passed": true,
+      "detail": "0 uncaught exceptions and 0 console errors"
+    },
+    {
+      "id": "js-heap-under-512mb",
+      "severity": "MUST",
+      "passed": true,
+      "detail": "Used JS heap: 12.2 MB (MUST < 512 MB)",
+      "metric": 12.2
+    },
+    {
+      "id": "hidden-iframe-first-frame-no-deadlock",
+      "severity": "MUST",
+      "passed": true,
+      "detail": "Hidden iframe unblocked cleanly: firstFrameReady=424 ms (while display:none), gameReady=1126 ms, canvas=390x844, splashRemoved=true",
+      "metric": {
+        "firstFrameWhileHidden": true,
+        "firstFrameMs": 424,
+        "gameReadyAfterUnhide": true,
+        "gameReadyMs": 1126,
+        "canvasW": 390,
+        "canvasH": 844,
+        "splashRemoved": true,
+        "error": null
+      }
+    }
+  ],
+  "screenshots": [
+    "/home/antigravity/yt-playables-studio/games/aegis-bastion/artifacts/screenshots/verify-portrait-9x16.png",
+    "/home/antigravity/yt-playables-studio/games/aegis-bastion/artifacts/screenshots/verify-square-1x1.png",
+    "/home/antigravity/yt-playables-studio/games/aegis-bastion/artifacts/screenshots/verify-desktop-16x9.png",
+    "/home/antigravity/yt-playables-studio/games/aegis-bastion/artifacts/screenshots/verify-ultrawide-21x9.png"
+  ],
+  "telemetry": {
+    "bootTimestampMs": 1276.199999999255,
+    "firstFrameMs": 135,
+    "gameReadyMs": 1466,
+    "paused": false,
+    "audioEnabled": true,
+    "locale": "en-US",
+    "savesSucceeded": 1,
+    "scoresSent": 0,
+    "highestScoreSent": 0,
+    "interstitialRequests": 0,
+    "rewardedRequests": 0,
+    "rewardedEarned": 0,
+    "events": [
+      {
+        "name": "chapter_start",
+        "ts": 2163,
+        "params": {
+          "chapter": 1,
+          "endless": false
+        }
+      }
+    ],
+    "customState": {
+      "mode": "playing",
+      "chapter": 1
+    }
+  }
+}

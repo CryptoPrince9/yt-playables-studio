@@ -1,7 +1,7 @@
 # Submission Handoff Kit — Bloom Spire (v1.0.0)
 
 **Automated Pre-Certification Status:** `PASS` (27/27 checks passed, 0 MUST failures)
-**Bundle Archive:** `bloom-spire-v1.0.0-bundle.zip` (351.8 KiB zipped / 1523.9 KiB uncompressed)
+**Bundle Archive:** `bloom-spire-v1.0.0-bundle.zip` (352.0 KiB zipped / 1524.5 KiB uncompressed)
 
 ---
 
