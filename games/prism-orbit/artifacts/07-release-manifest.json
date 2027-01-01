@@ -1,0 +1,29 @@
+{
+  "slug": "prism-orbit",
+  "title": "Prism Orbit",
+  "version": "1.0.0",
+  "packagedAt": "2027-01-01T14:08:57.471Z",
+  "releaseDir": "releases/prism-orbit-v1.0.0",
+  "bundleZip": "releases/prism-orbit-v1.0.0/prism-orbit-v1.0.0-bundle.zip",
+  "zipBytes": 375818,
+  "uncompressedBytes": 1623143,
+  "thumbnails": [
+    {
+      "file": "thumbnails/thumb-16x9.png",
+      "bytes": 2035399
+    },
+    {
+      "file": "thumbnails/thumb-1x1.png",
+      "bytes": 1350543
+    },
+    {
+      "file": "thumbnails/thumb-4x5.png",
+      "bytes": 1325524
+    },
+    {
+      "file": "thumbnails/thumb-9x16.png",
+      "bytes": 1832025
+    }
+  ],
+  "certificationStatus": "PASS"
+}

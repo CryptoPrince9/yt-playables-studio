@@ -1,0 +1,120 @@
+{
+  "schemaVersion": "1.0.0",
+  "slug": "prism-orbit",
+  "title": "Prism Orbit",
+  "version": "1.0.0",
+  "stage": "learn",
+  "ownerAgent": "skill-librarian",
+  "generatedAt": "2027-01-01T14:12:00Z",
+  "retrospectiveMarkdown": "knowledge/retrospectives/2027-01-01-prism-orbit.md",
+  "sourceArtifacts": [
+    "games/prism-orbit/src/main.ts",
+    "games/prism-orbit/src/scenes/GameScene.ts",
+    "games/prism-orbit/artifacts/05-certification-report.json",
+    "games/prism-orbit/artifacts/06-optimization-plan.json",
+    "games/prism-orbit/artifacts/07-release-manifest.json"
+  ],
+  "releaseSummary": {
+    "certificationStatus": "PASS",
+    "checksPassed": "26/26",
+    "mustFailures": 0,
+    "shouldWarnings": 0,
+    "uncompressedBundleBytes": 1623143,
+    "uncompressedBundleMiB": 1.55,
+    "zipBundleBytes": 375818,
+    "bundleZipPath": "releases/prism-orbit-v1.0.0/prism-orbit-v1.0.0-bundle.zip",
+    "firstFrameReadyMs": 950,
+    "gameReadyMs": 1277,
+    "jsHeapMb": 18,
+    "thumbnailsCount": 4,
+    "sdkViolations": 0,
+    "externalNetworkCalls": 0,
+    "runtimeErrors": 0
+  },
+  "duplicateAudit": {
+    "queriesChecked": [
+      "visibility",
+      "phaser",
+      "monetization",
+      "qa",
+      "escape"
+    ],
+    "duplicationFound": false,
+    "notes": "Existing skills covered high-level SDK compliance and monetization blueprints, but lacked concrete Phaser 3 VisibilityHandler/audio/Escape isolation code and Stage 5/6 QA defensive guards."
+  },
+  "publishedSkills": [
+    {
+      "name": "phaser-yt-visibility-isolation",
+      "version": "1.0.0",
+      "author": "skill-librarian",
+      "path": ".agents/skills/phaser-yt-visibility-isolation/SKILL.md",
+      "summary": "PlayablesPhaserGame extends Phaser.Game start() override omitting VisibilityHandler (preventing PAGE_VISIBILITY_API_USED), audio.noAudio=true isolation for ProceduralAudioEngine, and explicit input.keyboard.capture excluding KeyCodes.ESC."
+    },
+    {
+      "name": "yt-playables-monetization-qa-guards",
+      "version": "1.0.0",
+      "author": "skill-librarian",
+      "path": ".agents/skills/yt-playables-monetization-qa-guards/SKILL.md",
+      "summary": "Post-increment runsCompleted <= 1 interstitial first-run guard, toast layering below pause scrims + bottom-margin anchoring + 390px localized DE/FR header clamping, deferred Day-1 welcome currency until Run #1 completion, and incremental bankedPlaytimeSec/counter tracking on Endless Prestige continuation."
+    }
+  ],
+  "templatePropagations": [
+    {
+      "file": "templates/phaser-yt-playable/tsconfig.json",
+      "change": "Updated compilerOptions.lib from ES2020 to ES2021 so templates/phaser-yt-playable/src/yt/I18n.ts replaceAll compiles cleanly under strict tsc for all future games.",
+      "verifiedBy": "npx tsc --noEmit -p templates/phaser-yt-playable/tsconfig.json"
+    }
+  ],
+  "keyFindings": [
+    {
+      "id": "LEARN-01",
+      "stage": "build/certify",
+      "category": "phaser-sdk-isolation",
+      "finding": "Stock Phaser.Game.start() calls VisibilityHandler(this), registering forbidden document visibilitychange listeners at runtime.",
+      "resolution": "Codified PlayablesPhaserGame subclass + audio.noAudio=true + ESC-free keyboard.capture into phaser-yt-visibility-isolation."
+    },
+    {
+      "id": "LEARN-02",
+      "stage": "certify",
+      "category": "monetization-cadence",
+      "finding": "Checking runsCompleted < 1 after finalizeRunAndShowSummary() already incremented runsCompleted causes Run #1 interstitial leaks.",
+      "resolution": "Enforced runsCompleted <= 1 and sessionRunsCompleted <= 1 in maybeRequestInterstitial() and codified in yt-playables-monetization-qa-guards."
+    },
+    {
+      "id": "LEARN-03",
+      "stage": "certify/optimize",
+      "category": "ui-layering-and-i18n",
+      "finding": "Toasts can bleed over pause scrims or collide with modal headers, and long German/French strings + 5-digit currency overflow 390px portrait headers.",
+      "resolution": "Enforced depth modal(80) < toast(85) < pauseScrim(90), bottom-anchored modal toasts, and two-step dynamic currency-then-title width clamping."
+    },
+    {
+      "id": "LEARN-04",
+      "stage": "optimize",
+      "category": "first-run-economy",
+      "finding": "Granting Day-1 welcome currency on fresh runsCompleted === 0 boot creates unnecessary launch saves and weakens the post-Run-1 shop conversion hook.",
+      "resolution": "Deferred Day-1 welcome/streak bonus atomically into Run #1 completion while preserving Day 2+ boot streaks."
+    },
+    {
+      "id": "LEARN-05",
+      "stage": "certify/optimize",
+      "category": "prestige-accounting",
+      "finding": "Continuing seamlessly from campaign victory into Endless Prestige within the same run double-credits campaign playtime and currency unless banked counters are snapshotted and reset.",
+      "resolution": "Added bankedPlaytimeSec snapshot, unbanked counter reset, deltaPlaytimeSec calculation, and live this.bridge.save.prestigeLevel reads."
+    },
+    {
+      "id": "LEARN-06",
+      "stage": "build",
+      "category": "template-tooling",
+      "finding": "Template I18n.ts calls String.prototype.replaceAll(), failing strict tsc when template tsconfig.json specifies lib ES2020.",
+      "resolution": "Upgraded templates/phaser-yt-playable/tsconfig.json lib to ES2021."
+    }
+  ],
+  "verification": {
+    "skillRegistryTotalCount": 8,
+    "commands": [
+      "npm run skill:sync",
+      "npm run test:studio",
+      "npm run studio:advance -- prism-orbit"
+    ]
+  }
+}

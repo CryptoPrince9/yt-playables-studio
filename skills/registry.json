@@ -1,8 +1,24 @@
 {
   "schemaVersion": 1,
-  "updatedAt": "2027-01-01T13:29:18.783Z",
-  "count": 6,
+  "updatedAt": "2027-01-01T14:12:43.738Z",
+  "count": 8,
   "skills": [
+    {
+      "name": "phaser-yt-visibility-isolation",
+      "description": "Use when bootstrapping a Phaser 3 YouTube Playables game or fixing PAGE_VISIBILITY_API_USED, ESC_PREVENT_DEFAULT, or competing Phaser WebAudioSoundManager pause/mute bugs during YouTube Playables certification.",
+      "version": "1.0.0",
+      "author": "skill-librarian",
+      "tags": [
+        "phaser",
+        "youtube-playables",
+        "visibilitychange",
+        "audio",
+        "keyboard",
+        "certification"
+      ],
+      "wordCount": 402,
+      "path": ".agents/skills/phaser-yt-visibility-isolation/SKILL.md"
+    },
     {
       "name": "yt-playables-autonomous-skill-learning",
       "description": "Use when any agent solves a non-obvious bug, certification failure, visual craft technique, or monetization insight that should be learned, validated, and shared across the entire studio team.",
@@ -31,6 +47,23 @@
       ],
       "wordCount": 270,
       "path": ".agents/skills/yt-playables-clean-room-teardown/SKILL.md"
+    },
+    {
+      "name": "yt-playables-monetization-qa-guards",
+      "description": "Use when implementing or auditing YouTube Playables interstitial guards, Day-1 welcome currency streaks, Endless Prestige continuation payouts, modal toast z-ordering under pause scrims, or localized narrow-viewport modal headers (390px portrait DE/FR/ES).",
+      "version": "1.0.0",
+      "author": "skill-librarian",
+      "tags": [
+        "youtube-playables",
+        "monetization",
+        "qa",
+        "liveops",
+        "i18n",
+        "retention",
+        "phaser"
+      ],
+      "wordCount": 754,
+      "path": ".agents/skills/yt-playables-monetization-qa-guards/SKILL.md"
     },
     {
       "name": "yt-playables-monetization-retention",

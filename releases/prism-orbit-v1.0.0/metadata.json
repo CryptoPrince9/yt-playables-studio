@@ -1,0 +1,63 @@
+{
+  "schemaVersion": 1,
+  "slug": "prism-orbit",
+  "version": "1.0.0",
+  "defaultLanguage": "en",
+  "genre": "Arcade-Action",
+  "subGenre": "Hybrid Orbital Survivors-Lite / Hypercasual Evolution",
+  "monetizationSettings": {
+    "preRollAds": true,
+    "interstitialAds": true,
+    "rewardedAds": true,
+    "rewardIds": [
+      "revive_phase_shield_v1",
+      "double_prism_dust_v1",
+      "overdrive_start_boost_v1"
+    ],
+    "inAppPurchases": false,
+    "thirdPartyAdSdks": false
+  },
+  "localizations": {
+    "en": {
+      "title": "Prism Orbit",
+      "shortDescription": "Snap rings, unleash shockwaves, and evolve your prism constellation across 12 sectors.",
+      "description": "Snap between dual luminous rings around a central Prism Core in this fast-paced orbital arcade-evolution game. Shift inward to unleash a Centripetal Magnet Surge that sweeps up starlight motes, or snap outward to fire a Centrifugal Shockwave that shatters Void crystals. Match Cyan Diamond and Amber Hexagon polarities or pull off razor-close grazes to ignite slicing Refractive Chord Beams. Evolve mid-run from a single Prism Shard to Hex Lattice and Hyper-Prism Crown, upgrade five persistent Prism Forge pillars, conquer 12 escalating sectors and two bosses, and ascend into Endless Prestige."
+    },
+    "es": {
+      "title": "Prism Orbit",
+      "shortDescription": "Cambia de órbita, desata ondas de choque y evoluciona tu prisma en 12 sectores.",
+      "description": "Alterna entre dos anillos luminosos alrededor del Núcleo Prisma en este frenético arcade orbital de evolución. Salta hacia adentro para activar un Pulso Magnético que atrae motas de luz, o hacia afuera para lanzar una Onda de Choque que destruye cristales del Vacío. Combina las polaridades Diamante Cian y Hexágono Ámbar o realiza roces precisos para encender Rayos Refractivos entre tus satélites. Evoluciona en cada partida hasta la Corona Hiperprisma, mejora cinco pilares permanentes en la Forja Prisma, supera 12 sectores con dos jefes y desbloquea el Prestigio Infinito."
+    },
+    "pt": {
+      "title": "Prism Orbit",
+      "shortDescription": "Alterne órbitas, dispare ondas de choque e evolua sua constelação em 12 setores.",
+      "description": "Alterne entre dois anéis luminosos ao redor do Núcleo Prisma neste arcade orbital de evolução em ritmo acelerado. Salte para dentro para liberar um Surto Magnético que puxa partículas estelares, ou para fora para disparar uma Onda de Choque que estilhaça cristais do Vazio. Combine polaridades Diamante Ciano e Hexágono Âmbar ou faça desvios rasantes para ativar Feixes Refrativos entre seus satélites. Evolua durante a partida até a Coroa Hiperprisma, aprimore cinco pilares permanentes na Forja Prisma, vença 12 setores e dois chefes e alcance o Prestígio Infinito."
+    },
+    "fr": {
+      "title": "Prism Orbit",
+      "shortDescription": "Changez d'anneau, libérez des ondes de choc et faites évoluer votre prisme sur 12 secteurs.",
+      "description": "Basculez entre deux anneaux lumineux autour du Cœur Prismatique dans ce jeu d'arcade orbital évolutif. Sautez vers l'intérieur pour déclencher une Impulsion Magnétique qui aspire les éclats de lumière, ou vers l'extérieur pour projeter une Onde de Choc brisant les cristaux du Néant. Accordez les polarités Diamant Cyan et Hexagone Ambre ou frôlez les dangers pour tracer des Rayons Réfractifs entre vos satellites. Évoluez jusqu'à la Couronne Hyper-Prisme, améliorez cinq piliers permanents dans la Forge Prismatique, terminez 12 secteurs et deux boss, puis accédez au Prestige Infini."
+    },
+    "de": {
+      "title": "Prism Orbit",
+      "shortDescription": "Wechsle Ringe, entfessle Schockwellen und entwickle dein Prisma durch 12 Sektoren.",
+      "description": "Wechsle in diesem rasanten Orbital-Arcade-Spiel zwischen zwei leuchtenden Ringen rund um den Prismakern. Ein Sprung nach innen löst einen Magnetsog aus, der Lichtpartikel einsammelt; ein Sprung nach außen entfesselt eine Schockwelle, die Leere-Kristalle zerschmettert. Stimme Cyan-Diamant- und Bernstein-Hexagon-Polaritäten ab oder streife Gefahren knapp, um schneidende Brechungsstrahlen zwischen deinen Satelliten zu zünden. Entwickle dich im Lauf bis zur Hyper-Prisma-Krone, verbessere fünf dauerhafte Prismaschmiede-Module, meistere 12 Sektoren samt zwei Bossen und steige in das Endlos-Prestige auf."
+    },
+    "ja": {
+      "title": "Prism Orbit",
+      "shortDescription": "軌道を切り替えて衝撃波を放ち、12セクターでプリズムを進化させよう。",
+      "description": "プリズムコアを巡る二重の光輪を切り替えるハイスピード軌道アクション。内側へスナップすると磁力サージで光の粒子を一気に引き寄せ、外側へスナップすると衝撃波で虚空の結晶を粉砕します。シアンダイヤとアンバー六角の極性を合わせるか、ギリギリのかすり回避で衛星間に屈折レーザーを展開。プレイ中にプリズム片からハイパープリズム冠へと段階進化し、5種類の永続強化を解放しながら12セクターと2体のボスを制覇してエンドレス・プレステージへ挑みましょう。"
+    },
+    "ko": {
+      "title": "Prism Orbit",
+      "shortDescription": "궤도를 전환해 충격파를 방출하고 12개 섹터에서 프리즘을 진화시키세요.",
+      "description": "프리즘 코어 주위의 이중 빛 궤도를 오가는 고속 궤도 아케이드 진화 게임입니다. 안쪽으로 스냅하면 자력 서지가 발동해 별빛 입자를 빨아들이고, 바깥쪽으로 스냅하면 충격파가 공허 결정을 산산조각 냅니다. 시안 다이아몬드와 앰버 육각형 극성을 맞추거나 아슬아슬하게 스쳐 지나가면 위성 사이에 굴절 광선이 점화됩니다. 한 판 안에서 프리즘 조각부터 하이퍼 프리즘 왕관까지 진화하고, 5가지 영구 프리즘 대장간 업그레이드로 12개 섹터와 보스 2종을 정복해 무한 프레스티지에 도전하세요."
+    }
+  },
+  "complianceAssertions": {
+    "noLogosOrBrandingInThumbnailsOrText": true,
+    "noExternalLinksOrSharingPrompts": true,
+    "advertiserFriendlyContent": true,
+    "originalIpAndAssets": true
+  }
+}

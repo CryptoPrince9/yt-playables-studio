@@ -1,0 +1,947 @@
+{
+  "schemaVersion": "1.0.0",
+  "slug": "prism-orbit",
+  "title": "Prism Orbit",
+  "stage": "design",
+  "ownerAgent": "game-architect",
+  "generatedAt": "2027-01-01T13:36:00Z",
+  "sourceArtifacts": [
+    "games/prism-orbit/artifacts/01-market-brief.json",
+    "games/prism-orbit/artifacts/02-teardown-blueprint.json"
+  ],
+  "genre": "Arcade-Action",
+  "subGenre": "Hybrid Orbital Survivors-Lite / Hypercasual Evolution",
+  "elevatorPitch": "Snap between luminous orbital rings to unleash shockwaves, vacuum starlight motes, chain refractive constellation beams, and evolve your prism across 12 cosmic sectors into Endless Prestige.",
+  "storeDescription": "Master dual-ring orbital physics in Prism Orbit, a vibrant arcade-evolution action game built for instant play. Tap, click, or press Space to snap between concentric rings around your Prism Core—snapping inward unleashes a Centripetal Magnet Surge to sweep up harmonic Light Motes, while snapping outward triggers a Centrifugal Shockwave that shatters incoming Void crystals. Match Cyan Diamond and Amber Hexagon polarities or pull off razor-close grazes to ignite slicing Refractive Chord Beams across your growing orbital constellation. Evolve from a single Prism Shard to Twin Refraction, Tri-Orbit Delta, Hex Lattice, and Hyper-Prism Crown mid-run, forge permanent upgrades between runs, conquer 12 escalating sectors and two crystalline bosses, and ascend into Endless Prestige.",
+  "designTargets": {
+    "ftueHookSeconds": 3,
+    "firstEvolutionSecondsRun1": 4.8,
+    "targetRunLengthSec": [55, 95],
+    "targetAvgSessionMinutes": 11.5,
+    "targetRunsPerSession": 8,
+    "guaranteedRun1UpgradeAffordability": true,
+    "initialBundleMiBMax": 3.0,
+    "peakJsHeapMiBMax": 256,
+    "targetFps": 60
+  },
+  "coreLoop": {
+    "summary": "action -> feedback -> escalation -> payout -> upgrade",
+    "stages": {
+      "action": "Single-verb Ring Snap (Tap / Left-Click / Space) toggles satellite constellation between Inner and Outer concentric orbital rings while simultaneously firing a directional Slingshot Pulse (Inward = Centripetal Magnet Surge; Outward = Centrifugal Shockwave) and toggling Spectral Polarity (Inner = Cyan Diamond; Outer = Amber Hexagon). Optional Left/Right or pointer-angle bias applies gentle angular phase-drift for high-skill precision.",
+      "feedback": "Immediate 115ms elastic ring snap with radial squash-and-stretch, curved Bezier mote vacuum arcs, 35-75ms hit-stop frames, glowing Refractive Chord Beams connecting satellites through the Prism Core, 24px Graze sparks, pentatonic Web Audio chimes (with full visual parity for muted play), and visible geometric morph bursts at every Evolution Tier.",
+      "escalation": "Combo multiplier climbs x1 -> x16 via rapid pickups, grazes, and shatters; 5 mid-run Evolution Tiers physically transform satellite geometry and chord slicing area; 12 structured Sectors introduce a fresh threat, environmental node, or polarized Boss Ring every 2-3 sectors.",
+      "payout": "Every run converts collected Light Motes, Void shatters, Graze bonuses, Boss lock breaks, and Sector clears into persistent Prism Dust plus a non-negative integer High Score synced to platform leaderboards (`ytgame.engagement.sendScore`). Post-run UI highlights concrete distance to the next Prism Forge upgrade or personal best.",
+      "upgrade": "Between runs (15-25s), players invest Prism Dust across 5 persistent Prism Forge pillars (Magnet Radius, Shockwave Force, Prism Yield, Shield Core, Starting Phase) stored in cloud save (`ytgame.game.saveData`), immediately unlocking stronger orbital physics and faster mid-run evolutions for the next launch."
+    },
+    "arenaGeometryConstants": {
+      "viewportMode": "Phaser.Scale.RESIZE",
+      "supportedAspectRange": "9:32 to 32:9",
+      "safeTopInsetPx": 56,
+      "safeBottomInsetPx": 24,
+      "safeSideInsetPx": 16,
+      "minDimFormula": "Math.min(viewportWidth - safeSideInsetPx * 2, viewportHeight - safeTopInsetPx - safeBottomInsetPx)",
+      "outerRingRadiusRatio": 0.36,
+      "innerRingRadiusRatio": 0.2016,
+      "innerToOuterRatio": 0.56,
+      "coreRadiusRatio": 0.0684,
+      "spawnPerimeterRadiusRatio": 0.54,
+      "despawnPerimeterRadiusRatio": 0.66,
+      "referenceOuterRadiusPx": 220
+    },
+    "kinematicsAndInputConstants": {
+      "outerRingBaseAngularSpeedRadPerSec": 1.65,
+      "innerRingBaseAngularSpeedRadPerSec": 2.15,
+      "sectorAngularSpeedStepRadPerSec": 0.045,
+      "maxBaseAngularSpeedRadPerSec": 2.75,
+      "prestigeAngularSpeedBonusPerAscension": 0.08,
+      "phaseDriftMaxDeltaRadPerSec": 1.15,
+      "phaseDriftAcceleration": 8.5,
+      "phaseDriftDamping": 7.0,
+      "ringSnapDurationMs": 115,
+      "ringSnapCooldownMs": 120,
+      "ringSnapInputBufferMs": 90,
+      "ringSnapEase": "Back.easeOut",
+      "ringSnapStretchScale": { "radial": 1.24, "tangential": 0.82 }
+    },
+    "slingshotPulseMath": {
+      "outwardCentrifugalShockwave": {
+        "trigger": "InnerRing -> OuterRing snap",
+        "durationMs": 280,
+        "baseRadiusRatioOfOuterRing": 0.26,
+        "arcSpreadDeg": 95,
+        "baseDamage": 1.0,
+        "baseKnockbackPxAtRef": 84,
+        "shattersFragileVoidCrystals": true,
+        "breaksMismatchedShields": true,
+        "hitStopMs": 35,
+        "upgradeScalingFormula": {
+          "radiusRatio": "0.26 * (1 + 0.12 * shockwaveForceLvl)",
+          "damage": "1.0 + 0.25 * shockwaveForceLvl",
+          "knockbackPxAtRef": "84 * (1 + 0.15 * shockwaveForceLvl)"
+        }
+      },
+      "inwardCentripetalMagnetSurge": {
+        "trigger": "OuterRing -> InnerRing snap",
+        "durationMs": 320,
+        "passivePickupRadiusRatioOfOuterRing": 0.075,
+        "baseMagnetRadiusRatioOfOuterRing": 0.24,
+        "surgeRadiusMultiplier": 2.4,
+        "bezierPullSpeedStartPxPerSec": 540,
+        "bezierPullSpeedAccelPxPerSec2": 1450,
+        "upgradeScalingFormula": {
+          "baseMagnetRadiusRatio": "0.24 * (1 + 0.14 * magnetRadiusLvl)",
+          "activeSurgeRadiusRatio": "baseMagnetRadiusRatio * 2.4",
+          "pullSpeedMultiplier": "1 + 0.08 * magnetRadiusLvl"
+        }
+      }
+    },
+    "polarityGrazeAndChordMath": {
+      "polarityMapping": {
+        "innerRing": {
+          "id": "cyan_diamond",
+          "hex": "#2CF6FF",
+          "shape": "acute_diamond",
+          "absorbs": "cyan_diamond_nodes_and_bolts",
+          "shattersOnOutwardPulse": "amber_hex_shields"
+        },
+        "outerRing": {
+          "id": "amber_hex",
+          "hex": "#FFB830",
+          "shape": "bold_hexagon",
+          "absorbs": "amber_hex_nodes_and_bolts",
+          "shattersOnOutwardPulse": "cyan_diamond_shields"
+        },
+        "universalMote": {
+          "id": "prismatic_mote",
+          "hex": "#FFF6D6",
+          "shape": "four_point_star"
+        },
+        "voidHazard": {
+          "id": "void_crimson",
+          "hex": "#FF3B6B",
+          "shape": "jagged_crimson_spike"
+        }
+      },
+      "collisionAndForgiveness": {
+        "facetVisualRadiusRatioOfOuterRing": 0.052,
+        "hurtboxScaleOfVisual": 0.72,
+        "grazeHaloRatioOfOuterRing": 0.11,
+        "grazeHaloClampPx": [20, 32],
+        "grazePerHazardCooldownMs": 420,
+        "hazardTelegraphDurationMs": [850, 1200],
+        "coreShieldBaseCharges": 1,
+        "shieldBreakInvulnMs": 1100,
+        "shieldBreakPurgeRadiusRatioOfOuterRing": 0.55,
+        "lethalSlowMoDurationMs": 350,
+        "lethalSlowMoTimeScale": 0.22
+      },
+      "refractiveChordBeam": {
+        "minEvolutionTier": 2,
+        "triggers": ["polarity_match_absorb", "graze_snap", "solar_anchor_pickup"],
+        "internalCooldownMs": 320,
+        "baseDurationMs": 450,
+        "tierDurationBonusMs": [0, 0, 70, 150, 230],
+        "baseBeamWidthPxAtRef": 14,
+        "solarAnchorBeamWidthPxAtRef": 24,
+        "damagePerSweep": 2.5,
+        "bossLockDamage": 1.0,
+        "hitStopMultiKillMs": 48
+      }
+    },
+    "scoringComboAndDustMath": {
+      "comboDecayBaseSec": 3.8,
+      "comboDecayMinSecAtSector10Plus": 2.9,
+      "comboMultiplierFormula": "Math.min(16, 1 + Math.floor(comboCount / 4))",
+      "comboGains": {
+        "lightMote": 1,
+        "supernovaMote": 2,
+        "grazeSnap": 2,
+        "polarityAbsorb": 2,
+        "voidShatter": 1,
+        "bossLockBreak": 6
+      },
+      "overdriveMeterMax": 100,
+      "overdriveGains": {
+        "lightMote": 2.0,
+        "supernovaMote": 6.5,
+        "grazeSnap": 9.0,
+        "polarityAbsorb": 11.0,
+        "harmonicGatePass": 16.0,
+        "solarAnchor": 35.0,
+        "voidShatter": 4.0,
+        "prismYieldOverdriveBonusPerLvl": 0.05
+      },
+      "baseScoreValues": {
+        "lightMote": 10,
+        "supernovaMote": 45,
+        "grazeSnap": 35,
+        "polarityAbsorb": 40,
+        "voidDrifterShatter": 60,
+        "voidSplitterShatter": 110,
+        "counterHunterShatter": 160,
+        "harmonicGatePass": 150,
+        "bossLockBreak": 600,
+        "bossDefeat": 2500,
+        "sectorClearFormula": "400 * sectorNumber"
+      },
+      "finalScoreFormula": "Math.floor(accumulatedScore * (1 + 0.15 * prestigeLevel))",
+      "prismDustPayouts": {
+        "motesPerDust": 4,
+        "supernovaMoteDust": 3,
+        "voidDrifterDust": 3,
+        "voidSplitterDust": 5,
+        "counterHunterDust": 7,
+        "bossLockBreakDust": 40,
+        "bossDefeatBonusDust": { "sector6": 120, "sector12": 260 },
+        "sectorClearDustFormula": "20 + 8 * sectorNumber",
+        "firstRunTier2MilestoneBonusDust": 15,
+        "prismYieldMultiplierFormula": "1 + 0.18 * prismYieldLvl",
+        "prestigeDustMultiplierFormula": "1 + 0.25 * prestigeLevel",
+        "totalRunDustFormula": "Math.floor(rawRunDust * prismYieldMultiplier * prestigeDustMultiplier)"
+      },
+      "sessionEconomyPacingCheck": {
+        "run1ExpectedDurationSec": 55,
+        "run1ExpectedRawDust": 72,
+        "cheapestLevel1UpgradeCost": 40,
+        "run1GuaranteedAffordableUpgrades": ["magnet_radius", "shockwave_force", "prism_yield"],
+        "campaignMinute9To12CumulativeDustEstimate": 3450,
+        "fullMaxOutDustSink": 15855
+      }
+    },
+    "ftueScriptedFirst5Seconds": {
+      "zeroTextTutorial": true,
+      "t0_8s": "Spawn 8 universal Prismatic Light Motes in a luminous arc along Inner Ring (8 * 8 EvoXP = 64 XP) + pulsing inward chevron micro-cue ('TAP / SPACE').",
+      "t2_2s": "Inward snap fires Centripetal Magnet Surge sweeping all 8 motes along glowing arcs with rising pentatonic chimes -> Evo Halo jumps to 85%.",
+      "t3_5s": "Spawn 1 slow telegraphed fragile Void Crystal on Inner Ring + 4 Outer Ring motes -> Outward snap triggers Centrifugal Shockwave shatter (+20 EvoXP, 35ms hit-stop) -> crosses 75 EvoXP threshold at ~4.5s, triggering immediate Tier 2 Twin Refraction evolution celebration!"
+    }
+  },
+  "evolutionTiers": [
+    {
+      "tier": 1,
+      "id": "prism_shard",
+      "name": "Prism Shard",
+      "evoXpRequired": 0,
+      "expectedUnlockSecRun1": 0,
+      "satelliteCount": 1,
+      "angularSpacingDeg": 360,
+      "chordGeometry": "none",
+      "visualForm": "Single faceted luminous kite-prism with crisp refractive wake trail.",
+      "gameplayEffect": {
+        "shockwaveRadiusMult": 1.0,
+        "magnetRadiusMult": 1.0,
+        "scoreMultiplierBonus": 0.0,
+        "specialPassive": "Teaches core Ring Snap, Centripetal Magnet Surge, and Centrifugal Shockwave cleanly."
+      }
+    },
+    {
+      "tier": 2,
+      "id": "twin_refraction",
+      "name": "Twin Refraction",
+      "evoXpRequired": 75,
+      "expectedUnlockSecRun1": 4.8,
+      "satelliteCount": 2,
+      "angularSpacingDeg": 180,
+      "chordGeometry": "diameter_line_through_core",
+      "visualForm": "Two opposing mirrored prism facets linked by a humming refractive filament through the central Prism Core.",
+      "gameplayEffect": {
+        "shockwaveRadiusMult": 1.12,
+        "magnetRadiusMult": 1.1,
+        "scoreMultiplierBonus": 0.15,
+        "specialPassive": "Unlocks Diameter Refractive Chord Beam on Polarity Absorb or Graze Snap, slicing Void threats along the full orbital diameter."
+      }
+    },
+    {
+      "tier": 3,
+      "id": "tri_orbit_delta",
+      "name": "Tri-Orbit Delta",
+      "evoXpRequired": 320,
+      "expectedUnlockSecRun1": 26,
+      "satelliteCount": 3,
+      "angularSpacingDeg": 120,
+      "chordGeometry": "equilateral_triangle_and_spokes",
+      "visualForm": "Three equilateral crystalline prism nodes pulsing with triangular harmonic refraction walls.",
+      "gameplayEffect": {
+        "shockwaveRadiusMult": 1.24,
+        "magnetRadiusMult": 1.22,
+        "scoreMultiplierBonus": 0.35,
+        "specialPassive": "Refractive Chord Beams sweep an entire triangular prism field through the core, clearing Void Splitter swarms in one snap."
+      }
+    },
+    {
+      "tier": 4,
+      "id": "hex_lattice",
+      "name": "Hex Lattice",
+      "evoXpRequired": 780,
+      "expectedUnlockSecRun1": 58,
+      "satelliteCount": 6,
+      "angularSpacingDeg": 60,
+      "chordGeometry": "hexagonal_web_and_outer_halo",
+      "visualForm": "Six interlocked harmonic micro-facets encircled by a shimmering refractive outer resonance ring.",
+      "gameplayEffect": {
+        "shockwaveRadiusMult": 1.38,
+        "magnetRadiusMult": 1.35,
+        "scoreMultiplierBonus": 0.65,
+        "specialPassive": "All 24px Graze Snaps transmute nearby Void shards into golden Supernova Motes worth 3x Prism Dust and +6.5 Overdrive."
+      }
+    },
+    {
+      "tier": 5,
+      "id": "hyper_prism_crown",
+      "name": "Hyper-Prism Crown",
+      "evoXpRequired": null,
+      "triggerCondition": "overdriveMeter >= 100 (auto-activates seamlessly with 0.25s celebratory golden flash)",
+      "durationSec": 10.0,
+      "postExitBehavior": "Returns cleanly to current permanent mid-run tier (Tier 3 or 4), resets overdriveMeter to 0, grants 1.5s exit invulnerability shimmer so Overdrive can be recharged repeatedly.",
+      "satelliteCount": 8,
+      "angularSpacingDeg": 45,
+      "chordGeometry": "dual_ring_solar_crown_360",
+      "visualForm": "Radiant White-Gold Solar Crown merging both Inner and Outer rings with 8 synchronized refraction rays and a lush major-9th harmonic arpeggio.",
+      "gameplayEffect": {
+        "shockwaveRadiusMult": 1.75,
+        "magnetRadiusMult": 1.85,
+        "scoreMultiplierBonus": 1.5,
+        "invulnerable": true,
+        "specialPassive": "Automatic contact conversion turns all non-boss Void hazards into streaming Supernova Motes and deals rapid continuous damage to Boss Armor Locks."
+      }
+    }
+  ],
+  "evoXpValues": {
+    "lightMote": 8,
+    "supernovaMote": 22,
+    "voidCrystalShatter": 20,
+    "voidSplitterShatter": 30,
+    "counterHunterShatter": 40,
+    "polarityAbsorb": 14,
+    "grazeSnap": 12,
+    "harmonicGatePass": 28
+  },
+  "progressionMilestones": [
+    {
+      "sector": 1,
+      "name": "Prism Awakening",
+      "phase": "Onboarding & First Evolution",
+      "durationSec": 24,
+      "isMechanicMilestone": true,
+      "newMechanicId": "dual_ring_slingshot",
+      "newMechanicSummary": "Dual-Ring Snap toggles Inner/Outer orbits with Centripetal Magnet Surge (inward) and Centrifugal Shockwave (outward) against slow Void Drifters.",
+      "backdropTintHex": "#070914",
+      "enemyPool": ["void_crystal_slow", "void_drifter"],
+      "spawnIntervalMs": 1450,
+      "angularSpeedBonusRad": 0.0,
+      "hazardSpeedMult": 1.0,
+      "clearDustBonus": 28,
+      "clearScoreBonus": 400
+    },
+    {
+      "sector": 2,
+      "name": "Chromatic Split",
+      "phase": "Polarity Reveal",
+      "durationSec": 26,
+      "isMechanicMilestone": true,
+      "newMechanicId": "spectral_polarity_chords",
+      "newMechanicSummary": "Introduces Cyan Diamond (Inner) and Amber Hexagon (Outer) Resonance Nodes & Polarized Shields — matching absorbs power and ignites Refractive Chord Beams.",
+      "backdropTintHex": "#080C1C",
+      "enemyPool": ["void_drifter", "polarized_node_cyan", "polarized_node_amber", "polarized_barrier"],
+      "spawnIntervalMs": 1320,
+      "angularSpeedBonusRad": 0.045,
+      "hazardSpeedMult": 1.06,
+      "clearDustBonus": 36,
+      "clearScoreBonus": 800
+    },
+    {
+      "sector": 3,
+      "name": "Fracture Drift",
+      "phase": "Swarm Escalation",
+      "durationSec": 28,
+      "isMechanicMilestone": true,
+      "newMechanicId": "void_splitters",
+      "newMechanicSummary": "Introduces Void Splitters that divide into paired dual-ring micro-shards on timeout unless shattered cleanly by Outward Shockwave or Refractive Chord Beams.",
+      "backdropTintHex": "#0B0E22",
+      "enemyPool": ["void_drifter", "polarized_barrier", "void_splitter"],
+      "spawnIntervalMs": 1220,
+      "angularSpeedBonusRad": 0.09,
+      "hazardSpeedMult": 1.12,
+      "clearDustBonus": 44,
+      "clearScoreBonus": 1200
+    },
+    {
+      "sector": 4,
+      "name": "Meridian Sweep",
+      "phase": "Spatial Rhythm",
+      "durationSec": 30,
+      "isMechanicMilestone": true,
+      "newMechanicId": "radial_sweep_lasers",
+      "newMechanicSummary": "Introduces telegraphed Rotating Radial Sweep Beams (1.1s high-contrast sightlines) rewarding rhythmic ring weaves and optional angular phase-drift.",
+      "backdropTintHex": "#0E1028",
+      "enemyPool": ["void_drifter", "void_splitter", "radial_sweep_laser"],
+      "spawnIntervalMs": 1150,
+      "angularSpeedBonusRad": 0.135,
+      "hazardSpeedMult": 1.18,
+      "clearDustBonus": 52,
+      "clearScoreBonus": 1600
+    },
+    {
+      "sector": 5,
+      "name": "Harmonic Concourse",
+      "phase": "Risk-Reward Mastery",
+      "durationSec": 30,
+      "isMechanicMilestone": true,
+      "newMechanicId": "harmonic_gate_arches",
+      "newMechanicSummary": "Introduces Timed Harmonic Gate Arches spanning the Inner Ring — threading through grants +16 Overdrive charge and burst mote ribbons while dodging Sweep Lasers.",
+      "backdropTintHex": "#12122E",
+      "enemyPool": ["polarized_barrier", "void_splitter", "radial_sweep_laser", "harmonic_gate_arch"],
+      "spawnIntervalMs": 1080,
+      "angularSpeedBonusRad": 0.18,
+      "hazardSpeedMult": 1.24,
+      "clearDustBonus": 60,
+      "clearScoreBonus": 2000
+    },
+    {
+      "sector": 6,
+      "name": "The Refracted Monolith",
+      "phase": "Mid-Campaign Boss Climax",
+      "durationSec": 40,
+      "isBossSector": true,
+      "isMechanicMilestone": true,
+      "newMechanicId": "boss_refracted_monolith",
+      "newMechanicSummary": "First Resonance Boss: Three concentric polarized armor locks orbit the arena perimeter; matching polarity snaps & Chord Beams shatter each lock in dramatic 75ms hit-stop bursts.",
+      "bossSpec": {
+        "bossId": "refracted_monolith",
+        "armorLocks": 3,
+        "hitsPerLock": 3,
+        "lockPolarities": ["cyan_diamond", "amber_hex", "cyan_diamond"],
+        "attackCycle": ["telegraphed_twin_spokes", "polarized_mote_barrage", "ring_compression_wave"],
+        "defeatDustBonus": 120,
+        "defeatScoreBonus": 2500
+      },
+      "backdropTintHex": "#171133",
+      "enemyPool": ["boss_refracted_monolith", "polarized_node_cyan", "polarized_node_amber"],
+      "spawnIntervalMs": 1020,
+      "angularSpeedBonusRad": 0.225,
+      "hazardSpeedMult": 1.28,
+      "clearDustBonus": 68,
+      "clearScoreBonus": 2400
+    },
+    {
+      "sector": 7,
+      "name": "Singularity Lens",
+      "phase": "Orbital Curvature",
+      "durationSec": 32,
+      "isMechanicMilestone": true,
+      "newMechanicId": "orbital_gravity_wells",
+      "newMechanicSummary": "Introduces Orbital Gravity Wells that bend Light Mote streams into rich curved spirals and amplify Centripetal Magnet Surge pull speed by +30%.",
+      "backdropTintHex": "#111636",
+      "enemyPool": ["void_splitter", "polarized_barrier", "gravity_well", "harmonic_gate_arch"],
+      "spawnIntervalMs": 980,
+      "angularSpeedBonusRad": 0.27,
+      "hazardSpeedMult": 1.34,
+      "clearDustBonus": 76,
+      "clearScoreBonus": 2800
+    },
+    {
+      "sector": 8,
+      "name": "Retrograde Swarm",
+      "phase": "Counter-Orbit Tension",
+      "durationSec": 32,
+      "isMechanicMilestone": true,
+      "newMechanicId": "counter_orbit_hunters",
+      "newMechanicSummary": "Introduces Counter-Orbit Hunters that glide opposite the player's rotation along telegraphed lane previews, creating electrifying high-speed Graze Snap windows.",
+      "backdropTintHex": "#0E1A38",
+      "enemyPool": ["void_splitter", "gravity_well", "counter_orbit_hunter", "radial_sweep_laser"],
+      "spawnIntervalMs": 930,
+      "angularSpeedBonusRad": 0.315,
+      "hazardSpeedMult": 1.4,
+      "clearDustBonus": 84,
+      "clearScoreBonus": 3200
+    },
+    {
+      "sector": 9,
+      "name": "Eclipse Shockwave",
+      "phase": "Rhythmic Ring Cadence",
+      "durationSec": 34,
+      "isMechanicMilestone": true,
+      "newMechanicId": "eclipse_pulse_rings",
+      "newMechanicSummary": "Introduces Concentric Expanding Eclipse Pulse Rings radiating from the core (0.95s telegraph) demanding crisp In-Out-In cadence alongside Counter-Orbit Hunters.",
+      "backdropTintHex": "#181236",
+      "enemyPool": ["counter_orbit_hunter", "polarized_barrier", "eclipse_pulse_ring", "harmonic_gate_arch"],
+      "spawnIntervalMs": 890,
+      "angularSpeedBonusRad": 0.36,
+      "hazardSpeedMult": 1.46,
+      "clearDustBonus": 92,
+      "clearScoreBonus": 3600
+    },
+    {
+      "sector": 10,
+      "name": "Helios Beacon",
+      "phase": "Power Fantasy Peak",
+      "durationSec": 34,
+      "isMechanicMilestone": true,
+      "newMechanicId": "solar_anchor_nodes",
+      "newMechanicSummary": "Introduces Golden Solar Anchor Nodes — sweeping one widens Refractive Chord Beams by 1.7x for 8s and injects +35 Overdrive charge for rapid Hyper-Prism Crown chains.",
+      "backdropTintHex": "#1C1430",
+      "enemyPool": ["void_splitter", "counter_orbit_hunter", "eclipse_pulse_ring", "solar_anchor_node"],
+      "spawnIntervalMs": 850,
+      "angularSpeedBonusRad": 0.405,
+      "hazardSpeedMult": 1.52,
+      "clearDustBonus": 100,
+      "clearScoreBonus": 4000
+    },
+    {
+      "sector": 11,
+      "name": "Obsidian Gauntlet",
+      "phase": "Pre-Finale Crucible",
+      "durationSec": 36,
+      "isMechanicMilestone": false,
+      "newMechanicId": "hybrid_eclipse_formations",
+      "newMechanicSummary": "High-tempo synthesis combining Gravity Wells, Counter-Orbit Hunters, Dual-Polarity Barriers, Eclipse Pulse Rings, and Solar Anchors to test full Hex Lattice mastery.",
+      "backdropTintHex": "#1E102C",
+      "enemyPool": ["void_splitter", "radial_sweep_laser", "gravity_well", "counter_orbit_hunter", "eclipse_pulse_ring", "solar_anchor_node"],
+      "spawnIntervalMs": 810,
+      "angularSpeedBonusRad": 0.45,
+      "hazardSpeedMult": 1.58,
+      "clearDustBonus": 108,
+      "clearScoreBonus": 4400
+    },
+    {
+      "sector": 12,
+      "name": "The Obsidian Eclipse",
+      "phase": "Final Boss & Campaign Finale",
+      "durationSec": 48,
+      "isBossSector": true,
+      "isMechanicMilestone": true,
+      "newMechanicId": "boss_obsidian_eclipse",
+      "newMechanicSummary": "Multi-phase crystalline Final Boss combining rotating sweep beams, alternating dual-polarity armor locks, and expanding pulse rings. Defeating it triggers Campaign Completion and unlocks Endless Prestige.",
+      "bossSpec": {
+        "bossId": "obsidian_eclipse",
+        "phases": 3,
+        "armorLocksPerPhase": 2,
+        "hitsPerLock": 3,
+        "phaseMechanics": [
+          "Phase 1: Twin Alternating Polarity Locks + Telegraphed Radial Sweep Beams",
+          "Phase 2: Counter-Orbit Hunter Escort + Expanding Eclipse Pulse Rings + Solar Anchor Spawns",
+          "Phase 3: Rapid Dual-Ring Polarity Convergence + Core Overload Finale (guaranteed Solar Anchor burst)"
+        ],
+        "defeatDustBonus": 260,
+        "defeatScoreBonus": 5000
+      },
+      "backdropTintHex": "#200E2E",
+      "enemyPool": ["boss_obsidian_eclipse", "counter_orbit_hunter", "solar_anchor_node", "eclipse_pulse_ring"],
+      "spawnIntervalMs": 780,
+      "angularSpeedBonusRad": 0.495,
+      "hazardSpeedMult": 1.64,
+      "clearDustBonus": 116,
+      "clearScoreBonus": 4800
+    }
+  ],
+  "completionHandling": {
+    "satisfiesPlatformContentCompletion": true,
+    "trigger": "Defeating Sector 12 Final Boss ('The Obsidian Eclipse')",
+    "celebrationSequence": {
+      "visuals": "Hazards dissolve into a 360-degree prismatic supernova burst; central Prism Core blooms into a radiant golden Constellation Crown with floating starlight ribbons.",
+      "audio": "Grand ascending harmonic major-9th chord fanfare (skipped silently if ytgame.system.isAudioEnabled() === false).",
+      "stateUpdates": [
+        "Set save.campaignCompleted = true",
+        "Set save.highestSector = Math.max(save.highestSector, 12)",
+        "Append 's12_victory' to save.unlockedMilestones",
+        "Persist immediately via ytgame.game.saveData()",
+        "Submit score via ytgame.engagement.sendScore({ value: save.bestScore })"
+      ],
+      "victoryModal": {
+        "headline": "CONSTELLATION COMPLETE",
+        "subhead": "Sector 12 Conquered — Endless Prestige Unlocked!",
+        "displays": ["Final Score & New Best Badge", "Total Prism Dust Earned", "Campaign Time & Max Combo", "Prestige Crown Tier Badge"],
+        "primaryAction": {
+          "label": "Enter Endless Prestige",
+          "effect": "Increments prestigeLevel (on first completion sets prestigeLevel = Math.max(1, prestigeLevel)), keeps current run momentum or launches Ascension I loop (Sector 13+) with permanent golden orbital halo and scaling score/Dust multipliers."
+        },
+        "secondaryAction": {
+          "label": "Return to Prism Forge",
+          "effect": "Banks all Prism Dust, returns to Prism Forge with Endless Prestige toggle permanently unlocked for future launches."
+        }
+      }
+    },
+    "endlessPrestigeLoop": {
+      "sectorNumbering": "Sector 13+ cycles through escalated remix waves of Sectors 4-12 with a Prestige Boss every 6 sectors (Sectors 18, 24, 30...).",
+      "scalingPerAscension": {
+        "hazardSpeedMultiplierDelta": "+0.12",
+        "spawnRateMultiplier": "0.93^ascension (floored at 520ms)",
+        "dustMultiplierDelta": "+0.25",
+        "scoreMultiplierDelta": "+0.15",
+        "cosmeticUnlock": "Permanent Roman Numeral Prestige Crown (I, II, III...) and prismatic core trail intensity upgrade persisted in cloud save."
+      }
+    }
+  },
+  "metaUpgrades": [
+    {
+      "id": "magnet_radius",
+      "saveKey": "magnetRadius",
+      "name": "Magnet Radius",
+      "iconGlyph": "concentric_magnet_arc",
+      "maxLevel": 8,
+      "costCurve": [40, 85, 150, 240, 360, 520, 720, 980],
+      "totalCostToMax": 3095,
+      "effectPerLevel": "+14% passive pickup & Centripetal Magnet Surge pull radius; +8% Bezier mote vacuum velocity.",
+      "exactFormula": {
+        "baseMagnetRadiusRatio": "0.24 * (1 + 0.14 * level)",
+        "inwardSurgeRadiusRatio": "baseMagnetRadiusRatio * 2.4",
+        "pullSpeedMult": "1 + 0.08 * level"
+      },
+      "gameplayFeelImpact": "Makes inward ring snaps dramatically clear whole screens of Light Motes, accelerating mid-run Evolution Tiers and x12-x16 combo chains."
+    },
+    {
+      "id": "shockwave_force",
+      "saveKey": "shockwaveForce",
+      "name": "Shockwave Force",
+      "iconGlyph": "outward_prism_burst",
+      "maxLevel": 8,
+      "costCurve": [45, 95, 170, 270, 410, 590, 820, 1100],
+      "totalCostToMax": 3500,
+      "effectPerLevel": "+12% Centrifugal Shockwave blast radius, +15% knockback impulse, +0.25 shatter damage (1.0 -> 3.0).",
+      "exactFormula": {
+        "shockwaveRadiusRatio": "0.26 * (1 + 0.12 * level)",
+        "shockwaveDamage": "1.0 + 0.25 * level",
+        "knockbackPxAtRef": "84 * (1 + 0.15 * level)"
+      },
+      "gameplayFeelImpact": "Turns outward ring snaps into explosive defensive/offensive blasts capable of shattering Void Splitters before division and chunking Boss Armor Locks."
+    },
+    {
+      "id": "prism_yield",
+      "saveKey": "prismYield",
+      "name": "Prism Yield",
+      "iconGlyph": "faceted_prism_gem",
+      "maxLevel": 8,
+      "costCurve": [45, 100, 185, 300, 460, 660, 920, 1250],
+      "totalCostToMax": 3920,
+      "effectPerLevel": "+18% Prism Dust earned from all sources (up to 2.44x) and +5% Hyper-Prism Overdrive meter gain.",
+      "exactFormula": {
+        "dustMultiplier": "1 + 0.18 * level",
+        "overdriveGainMult": "1 + 0.05 * level"
+      },
+      "gameplayFeelImpact": "Accelerates the Prism Forge upgrade flywheel across runs and feeds more frequent Hyper-Prism Crown Overdrive bursts."
+    },
+    {
+      "id": "shield_core",
+      "saveKey": "shieldCore",
+      "name": "Shield Core",
+      "iconGlyph": "hex_aegis_core",
+      "maxLevel": 6,
+      "costCurve": [60, 140, 260, 440, 680, 1000],
+      "totalCostToMax": 2580,
+      "effectPerLevel": "Expands Core Shield capacity (1 -> 4 charges at levels 0/2/4/6), lowers auto-recharge cooldown (none -> 45s -> 26s), and extends post-hit invulnerability (+100ms/lvl).",
+      "exactFormula": {
+        "maxShieldChargesTable": [1, 1, 2, 2, 3, 3, 4],
+        "autoRechargeSecTable": [0, 45, 42, 36, 33, 29, 26],
+        "shieldBreakInvulnMs": "1100 + 100 * level"
+      },
+      "gameplayFeelImpact": "Reduces harsh mid-run frustration in dense Sector 6-12 boss arenas and encourages daring high-combo graze weaving."
+    },
+    {
+      "id": "starting_phase",
+      "saveKey": "startingPhase",
+      "name": "Starting Phase",
+      "iconGlyph": "constellation_delta",
+      "maxLevel": 5,
+      "costCurve": [110, 240, 450, 760, 1200],
+      "totalCostToMax": 2760,
+      "effectPerLevel": "Starts each run further evolved along the Constellation curve with pre-charged Overdrive energy.",
+      "exactFormula": {
+        "levelTable": [
+          { "level": 0, "startTier": 1, "startEvoXp": 0, "startOverdrive": 0 },
+          { "level": 1, "startTier": 1, "startEvoXp": 30, "startOverdrive": 10 },
+          { "level": 2, "startTier": 2, "startEvoXp": 75, "startOverdrive": 15 },
+          { "level": 3, "startTier": 2, "startEvoXp": 195, "startOverdrive": 20 },
+          { "level": 4, "startTier": 3, "startEvoXp": 320, "startOverdrive": 25 },
+          { "level": 5, "startTier": 3, "startEvoXp": 550, "startOverdrive": 35 }
+        ]
+      },
+      "gameplayFeelImpact": "Provides the signature hypercasual-evolution prestige thrill—veteran players launch immediately into Twin Refraction or Tri-Orbit Delta slicing action."
+    }
+  ],
+  "dailyReturnBonus": {
+    "enabled": true,
+    "storage": "Stored purely inside cloud save dailyStreak { count, lastClaimDayUtc } using local UTC date string (zero external clock API calls).",
+    "rewardsByDay": [60, 90, 125, 165, 210, 275, 360],
+    "loopBehavior": "Auto-grants cleanly on first run or Forge open each UTC day with a non-blocking celebratory toast; cycles back to Day 1 after Day 7 while preserving cumulative return momentum."
+  },
+  "saveSchema": {
+    "schemaVersion": 1,
+    "maxSerializedBytesBudget": 10240,
+    "estimatedTypicalSerializedBytes": 540,
+    "estimatedWorstCaseSerializedBytes": 1300,
+    "youtubeExitFlushCapBytes": 65536,
+    "sdkComplianceContract": {
+      "mustAwaitLoadDataBeforeSaveData": true,
+      "forbidLocalStorageInPlayablesEnv": true,
+      "utf16Sanitization": "sanitizeUtf16 via String.prototype.toWellFormed() fallback in YTGameBridge.ts",
+      "bestScoreLeaderboardSync": "Whenever runScore > save.bestScore, update save.bestScore = Math.floor(runScore), await saveProgress(), and call ytgame.engagement.sendScore({ value: save.bestScore }) with a strictly non-negative safe integer.",
+      "saveTriggers": [
+        "Run end summary (Dust + stats + high score)",
+        "Prism Forge upgrade purchase",
+        "Sector 6 / Sector 12 boss & campaign completion",
+        "Rewarded ad bonus grant (2x Dust)",
+        "ytgame.system.onPause callback (automatic flush)"
+      ]
+    },
+    "defaultPayload": {
+      "version": 1,
+      "bestScore": 0,
+      "prismDust": 0,
+      "lifetimeDust": 0,
+      "runsCompleted": 0,
+      "highestSector": 1,
+      "campaignCompleted": false,
+      "prestigeLevel": 0,
+      "upgrades": {
+        "magnetRadius": 0,
+        "shockwaveForce": 0,
+        "prismYield": 0,
+        "shieldCore": 0,
+        "startingPhase": 0
+      },
+      "unlockedMilestones": [],
+      "dailyStreak": {
+        "count": 0,
+        "lastClaimDayUtc": ""
+      },
+      "settings": {
+        "reducedMotion": false,
+        "highContrastLines": false
+      },
+      "stats": {
+        "totalPlaytimeSec": 0,
+        "totalShatters": 0,
+        "bestCombo": 0,
+        "highestEvoTier": 1
+      }
+    },
+    "fieldConstraints": {
+      "version": "integer >= 1; drives deterministic migrateSave(raw) upgrades without losing player progress",
+      "bestScore": "integer [0, Number.MAX_SAFE_INTEGER]; authoritative source for ytgame.engagement.sendScore({ value })",
+      "prismDust": "integer >= 0",
+      "lifetimeDust": "integer >= 0",
+      "runsCompleted": "integer >= 0",
+      "highestSector": "integer [1, 999]",
+      "campaignCompleted": "boolean",
+      "prestigeLevel": "integer [0, 99]",
+      "upgrades": "fixed 5-key object; each integer clamped to [0, pillar.maxLevel]",
+      "unlockedMilestones": "string[] deduplicated, max 32 short ASCII IDs (<= 24 chars each)",
+      "dailyStreak.count": "integer [0, 7]",
+      "dailyStreak.lastClaimDayUtc": "empty string or YYYY-MM-DD (10 chars)",
+      "settings": "visual accessibility toggles only; NEVER stores audio mute override (audio strictly governed by ytgame.system.isAudioEnabled())",
+      "stats": "4 non-negative integers"
+    },
+    "migrationPolicy": "If raw.version is missing or < 1, merge cleanly over defaultPayload, clamp all numeric fields to valid finite non-negative integers, clamp upgrades to maxLevel, cap unlockedMilestones to 32 entries, and stamp version = 1."
+  },
+  "monetization": {
+    "model": "100% Built-In YouTube Playables Ads (automatic pre-roll + compliant interstitial + strictly opt-in rewarded). Zero IAP, zero 3rd-party ad networks, zero external links.",
+    "interstitialPolicy": {
+      "naturalTransitionsOnly": true,
+      "cooldownSec": 90,
+      "interstitialCooldownSec": 90,
+      "skipFirstRun": true,
+      "minRunDurationSec": 30,
+      "postRewardedGraceSec": 45,
+      "eligibleTransitions": [
+        "Post-run summary -> launching next run (only when sessionRunsCompleted >= 1, save.runsCompleted >= 1, lastRunDurationSec >= 30, >= 90s since last interstitial, and >= 45s since any completed rewarded ad)",
+        "Returning to Prism Forge after Sector 12 Campaign Completion (subject to same 90s cooldown)"
+      ],
+      "forbiddenTransitions": [
+        "During active orbital gameplay",
+        "Immediately after Run #1",
+        "After a quick accidental death (< 30s run)",
+        "Between identical UI menus or pause/resume cycles",
+        "Back-to-back with a rewarded ad completion"
+      ],
+      "audioAndLoopHandling": "YTGameBridge freezes gameplay loop and mutes WebAudio during ad playback via ytgame.system.onPause/onResume."
+    },
+    "rewardedPlacements": [
+      {
+        "placementKey": "phase_revive",
+        "rewardId": "revive_phase_shield_v1",
+        "strictlyOptIn": true,
+        "neverGatesProgression": true,
+        "uiLocation": "Mid-run Lethal Impact Overlay (appears cleanly after 0.35s slow-mo shatter)",
+        "buttonLabel": "Phase Revive (Watch Ad)",
+        "eligibilityRule": "Offered max ONCE per run ONLY if player has meaningful run investment: (currentSector >= 2 || runBestCombo >= 8 || (save.bestScore > 0 && runScore >= save.bestScore * 0.8)).",
+        "rewardValue": "Restores run at current Evolution Tier & Sector, grants +1 Core Shield charge, fires a full-arena Prismatic Purge clearing immediate Void hazards, and grants 2.5s invulnerability shimmer.",
+        "unblockedAlternative": {
+          "buttonLabel": "End Run",
+          "equalVisualProminence": true,
+          "delaySec": 0,
+          "behavior": "Immediately ends run and proceeds to Post-Run Summary & Prism Forge with 100% of earned score and Prism Dust preserved."
+        },
+        "onAdDismissedOrFailed": "If ytgame.ads.requestRewardedAd('revive_phase_shield_v1') returns false or rejects, display brief neutral notice ('Ad unavailable') and keep 'End Run' active without penalizing earned score or Dust."
+      },
+      {
+        "placementKey": "double_prism_dust",
+        "rewardId": "double_prism_dust_v1",
+        "strictlyOptIn": true,
+        "neverGatesProgression": true,
+        "uiLocation": "Post-Run Summary Card (before entering Prism Forge)",
+        "buttonLabel": "2x Prism Dust (Watch Ad)",
+        "eligibilityRule": "Offered max ONCE per run when base runDustEarned >= 40 (badge dynamically emphasizes when 2x unlocks an immediate Prism Forge upgrade).",
+        "rewardValue": "Doubles runDustEarned (+100% bonus Prism Dust), immediately credits save.prismDust & save.lifetimeDust, plays celebratory Dust cascade, and flushes cloud save.",
+        "unblockedAlternative": {
+          "buttonLabel": "Claim Dust",
+          "equalVisualProminence": true,
+          "delaySec": 0,
+          "behavior": "Immediately awards 100% of earned base Prism Dust and transitions directly into the Prism Forge."
+        },
+        "onAdDismissedOrFailed": "If requestRewardedAd('double_prism_dust_v1') returns false or rejects, player immediately retains 100% of base earned Prism Dust and can proceed seamlessly via 'Claim Dust'."
+      },
+      {
+        "placementKey": "overdrive_start_boost",
+        "rewardId": "overdrive_start_boost_v1",
+        "strictlyOptIn": true,
+        "neverGatesProgression": true,
+        "uiLocation": "Prism Forge Pre-Run Launch Bar",
+        "buttonLabel": "Overdrive Launch (Watch Ad)",
+        "eligibilityRule": "Available optionally between runs after Run #1 (save.runsCompleted >= 1), max once per run.",
+        "rewardValue": "Launches the next run directly at Tier 2 Twin Refraction (or +1 tier capped at Tier 3 if Starting Phase already provides Tier 2) with 50% Hyper-Prism Overdrive meter pre-charged and +25% score bonus for the first 30 seconds.",
+        "unblockedAlternative": {
+          "buttonLabel": "Launch Orbit",
+          "equalVisualProminence": true,
+          "delaySec": 0,
+          "behavior": "Immediately launches a full, unrestricted run with all owned Prism Forge upgrades active and zero ads."
+        },
+        "onAdDismissedOrFailed": "If requestRewardedAd('overdrive_start_boost_v1') returns false or rejects, displays brief neutral notice and leaves 'Launch Orbit' ready for instant standard play."
+      }
+    ]
+  },
+  "accessibility": {
+    "wcagContrast": "AA",
+    "playableWithoutSound": true,
+    "verifiedColorPairs": [
+      { "foreground": "#FFF6D6", "background": "#070914", "contrastRatio": 18.4, "usage": "Primary HUD scores, titles, universal Prismatic Motes" },
+      { "foreground": "#2CF6FF", "background": "#070914", "contrastRatio": 14.6, "usage": "Cyan Diamond Inner-Ring Polarity & primary focus outlines" },
+      { "foreground": "#FFB830", "background": "#070914", "contrastRatio": 11.8, "usage": "Amber Hexagon Outer-Ring Polarity & Prism Dust currency" },
+      { "foreground": "#FF3B6B", "background": "#070914", "contrastRatio": 5.6, "usage": "Void Jagged Spike Hazards (paired with bright #FFD6E0 inner edge)" },
+      { "foreground": "#070914", "background": "#2CF6FF", "contrastRatio": 14.6, "usage": "Primary CTA button text ('PLAY' / 'LAUNCH ORBIT')" },
+      { "foreground": "#070914", "background": "#FFB830", "contrastRatio": 11.8, "usage": "Rewarded & Upgrade CTA button text" }
+    ],
+    "colorblindDualCoding": {
+      "enabled": true,
+      "mapping": [
+        "Inner Polarity = Cyan (#2CF6FF) + Acute Diamond silhouette + hollow inner ring highlight",
+        "Outer Polarity = Amber (#FFB830) + Bold Hexagon silhouette + double-stroke outer ring highlight",
+        "Universal Light Mote = White-Gold (#FFF6D6) + 4-Point Star silhouette",
+        "Lethal Void Hazard = Crimson (#FF3B6B) + Jagged 6-Spiked Silhouette + dashed telegraph warning line"
+      ]
+    },
+    "mutedPlayParity": [
+      "All combo climbs animate an expanding core halo and crisp multiplier popups (x2..x16).",
+      "All grazes emit bright white-gold arc lightning between hazard and facet with 'GRAZE' micro-pop.",
+      "All hazards display 0.85s-1.2s animated high-contrast warning sightlines before activation.",
+      "Audio engine strictly obeys ytgame.system.isAudioEnabled() and onAudioEnabledChange; zero redundant in-game mute toggle that could conflict with YouTube's master mute control."
+    ],
+    "inputAndErgonomics": {
+      "minInteractiveTargetCssPx": 48,
+      "safeTopInsetPx": 56,
+      "singleInputCompletable": true,
+      "noRapidMashingRequired": true,
+      "noOrientationLock": true,
+      "escapeKeyRule": "Closes in-game pause/settings overlay without EVER calling event.preventDefault() on Escape."
+    },
+    "agiTags": [
+      "Playable Without Sound",
+      "Clear Text",
+      "High Contrast Visuals",
+      "Color Alternatives",
+      "Reduced Motion Option",
+      "Pause Anytime",
+      "Playable With Single Input",
+      "Multiple Input Methods"
+    ]
+  },
+  "storeLocalizations": {
+    "en": {
+      "title": "Prism Orbit",
+      "shortDescription": "Snap rings, unleash shockwaves, and evolve your prism constellation across 12 sectors.",
+      "description": "Snap between dual luminous rings around a central Prism Core in this fast-paced orbital arcade-evolution game. Shift inward to unleash a Centripetal Magnet Surge that sweeps up starlight motes, or snap outward to fire a Centrifugal Shockwave that shatters Void crystals. Match Cyan Diamond and Amber Hexagon polarities or pull off razor-close grazes to ignite slicing Refractive Chord Beams. Evolve mid-run from a single Prism Shard to Hex Lattice and Hyper-Prism Crown, upgrade five persistent Prism Forge pillars, conquer 12 escalating sectors and two bosses, and ascend into Endless Prestige."
+    },
+    "es": {
+      "title": "Prism Orbit",
+      "shortDescription": "Cambia de órbita, desata ondas de choque y evoluciona tu prisma en 12 sectores.",
+      "description": "Alterna entre dos anillos luminosos alrededor del Núcleo Prisma en este frenético arcade orbital de evolución. Salta hacia adentro para activar un Pulso Magnético que atrae motas de luz, o hacia afuera para lanzar una Onda de Choque que destruye cristales del Vacío. Combina las polaridades Diamante Cian y Hexágono Ámbar o realiza roces precisos para encender Rayos Refractivos entre tus satélites. Evoluciona en cada partida hasta la Corona Hiperprisma, mejora cinco pilares permanentes en la Forja Prisma, supera 12 sectores con dos jefes y desbloquea el Prestigio Infinito."
+    },
+    "pt": {
+      "title": "Prism Orbit",
+      "shortDescription": "Alterne órbitas, dispare ondas de choque e evolua sua constelação em 12 setores.",
+      "description": "Alterne entre dois anéis luminosos ao redor do Núcleo Prisma neste arcade orbital de evolução em ritmo acelerado. Salte para dentro para liberar um Surto Magnético que puxa partículas estelares, ou para fora para disparar uma Onda de Choque que estilhaça cristais do Vazio. Combine polaridades Diamante Ciano e Hexágono Âmbar ou faça desvios rasantes para ativar Feixes Refrativos entre seus satélites. Evolua durante a partida até a Coroa Hiperprisma, aprimore cinco pilares permanentes na Forja Prisma, vença 12 setores e dois chefes e alcance o Prestígio Infinito."
+    },
+    "fr": {
+      "title": "Prism Orbit",
+      "shortDescription": "Changez d'anneau, libérez des ondes de choc et faites évoluer votre prisme sur 12 secteurs.",
+      "description": "Basculez entre deux anneaux lumineux autour du Cœur Prismatique dans ce jeu d'arcade orbital évolutif. Sautez vers l'intérieur pour déclencher une Impulsion Magnétique qui aspire les éclats de lumière, ou vers l'extérieur pour projeter une Onde de Choc brisant les cristaux du Néant. Accordez les polarités Diamant Cyan et Hexagone Ambre ou frôlez les dangers pour tracer des Rayons Réfractifs entre vos satellites. Évoluez jusqu'à la Couronne Hyper-Prisme, améliorez cinq piliers permanents dans la Forge Prismatique, terminez 12 secteurs et deux boss, puis accédez au Prestige Infini."
+    },
+    "de": {
+      "title": "Prism Orbit",
+      "shortDescription": "Wechsle Ringe, entfessle Schockwellen und entwickle dein Prisma durch 12 Sektoren.",
+      "description": "Wechsle in diesem rasanten Orbital-Arcade-Spiel zwischen zwei leuchtenden Ringen rund um den Prismakern. Ein Sprung nach innen löst einen Magnetsog aus, der Lichtpartikel einsammelt; ein Sprung nach außen entfesselt eine Schockwelle, die Leere-Kristalle zerschmettert. Stimme Cyan-Diamant- und Bernstein-Hexagon-Polaritäten ab oder streife Gefahren knapp, um schneidende Brechungsstrahlen zwischen deinen Satelliten zu zünden. Entwickle dich im Lauf bis zur Hyper-Prisma-Krone, verbessere fünf dauerhafte Prismaschmiede-Module, meistere 12 Sektoren samt zwei Bossen und steige in das Endlos-Prestige auf."
+    },
+    "ja": {
+      "title": "Prism Orbit",
+      "shortDescription": "軌道を切り替えて衝撃波を放ち、12セクターでプリズムを進化させよう。",
+      "description": "プリズムコアを巡る二重の光輪を切り替えるハイスピード軌道アクション。内側へスナップすると磁力サージで光の粒子を一気に引き寄せ、外側へスナップすると衝撃波で虚空の結晶を粉砕します。シアンダイヤとアンバー六角の極性を合わせるか、ギリギリのかすり回避で衛星間に屈折レーザーを展開。プレイ中にプリズム片からハイパープリズム冠へと段階進化し、5種類の永続強化を解放しながら12セクターと2体のボスを制覇してエンドレス・プレステージへ挑みましょう。"
+    },
+    "ko": {
+      "title": "Prism Orbit",
+      "shortDescription": "궤도를 전환해 충격파를 방출하고 12개 섹터에서 프리즘을 진화시키세요.",
+      "description": "프리즘 코어 주위의 이중 빛 궤도를 오가는 고속 궤도 아케이드 진화 게임입니다. 안쪽으로 스냅하면 자력 서지가 발동해 별빛 입자를 빨아들이고, 바깥쪽으로 스냅하면 충격파가 공허 결정을 산산조각 냅니다. 시안 다이아몬드와 앰버 육각형 극성을 맞추거나 아슬아슬하게 스쳐 지나가면 위성 사이에 굴절 광선이 점화됩니다. 한 판 안에서 프리즘 조각부터 하이퍼 프리즘 왕관까지 진화하고, 5가지 영구 프리즘 대장간 업그레이드로 12개 섹터와 보스 2종을 정복해 무한 프레스티지에 도전하세요."
+    }
+  },
+  "inGameLocalizationKeys": {
+    "source": "Resolve BCP-47 base language via ytgame.system.getLanguage() (fallback 'en'); NEVER read navigator.language.",
+    "supportedLocales": ["en", "es", "pt", "fr", "de", "ja", "ko"],
+    "coreUiStrings": {
+      "en": { "play": "PLAY", "launch": "LAUNCH ORBIT", "forge": "PRISM FORGE", "sector": "SECTOR", "best": "BEST", "dust": "DUST", "reviveAd": "PHASE REVIVE (AD)", "endRun": "END RUN", "doubleDustAd": "2X DUST (AD)", "claimDust": "CLAIM DUST", "overdriveAd": "OVERDRIVE LAUNCH (AD)", "complete": "CONSTELLATION COMPLETE", "enterPrestige": "ENDLESS PRESTIGE", "paused": "PAUSED", "resume": "RESUME" },
+      "es": { "play": "JUGAR", "launch": "LANZAR ÓRBITA", "forge": "FORJA PRISMA", "sector": "SECTOR", "best": "RÉCORD", "dust": "POLVO", "reviveAd": "REVIVIR (ANUNCIO)", "endRun": "TERMINAR", "doubleDustAd": "2X POLVO (ANUNCIO)", "claimDust": "RECOGER", "overdriveAd": "IMPULSO (ANUNCIO)", "complete": "CONSTELACIÓN COMPLETA", "enterPrestige": "PRESTIGIO INFINITO", "paused": "PAUSA", "resume": "REANUDAR" },
+      "pt": { "play": "JOGAR", "launch": "LANÇAR ÓRBITA", "forge": "FORJA PRISMA", "sector": "SETOR", "best": "RECORDE", "dust": "PÓ", "reviveAd": "REVIVER (ANÚNCIO)", "endRun": "ENCERRAR", "doubleDustAd": "2X PÓ (ANÚNCIO)", "claimDust": "COLETAR", "overdriveAd": "SOBRECARGA (ANÚNCIO)", "complete": "CONSTELAÇÃO COMPLETA", "enterPrestige": "PRESTÍGIO INFINITO", "paused": "PAUSADO", "resume": "CONTINUAR" },
+      "fr": { "play": "JOUER", "launch": "LANCER L'ORBITE", "forge": "FORGE PRISMA", "sector": "SECTEUR", "best": "RECORD", "dust": "POUSSIÈRE", "reviveAd": "REVIVRE (PUB)", "endRun": "TERMINER", "doubleDustAd": "2X POUSSIÈRE (PUB)", "claimDust": "RÉCUPÉRER", "overdriveAd": "SURCHARGE (PUB)", "complete": "CONSTELLATION COMPLÈTE", "enterPrestige": "PRESTIGE INFINI", "paused": "PAUSE", "resume": "REPRENDRE" },
+      "de": { "play": "SPIELEN", "launch": "ORBIT STARTEN", "forge": "PRISMASCHMIEDE", "sector": "SEKTOR", "best": "BESTWERT", "dust": "STAUB", "reviveAd": "WIEDERBELEBEN (WERBUNG)", "endRun": "BEENDEN", "doubleDustAd": "2X STAUB (WERBUNG)", "claimDust": "EINSAMMELN", "overdriveAd": "ÜBERLADUNG (WERBUNG)", "complete": "KONSTELLATION VOLLENDET", "enterPrestige": "ENDLOS-PRESTIGE", "paused": "PAUSE", "resume": "WEITER" },
+      "ja": { "play": "プレイ", "launch": "軌道発進", "forge": "プリズム鍛造", "sector": "セクター", "best": "ベスト", "dust": "ダスト", "reviveAd": "フェーズ復活 (広告)", "endRun": "終了する", "doubleDustAd": "ダスト2倍 (広告)", "claimDust": "受け取る", "overdriveAd": "オーバードライブ発進 (広告)", "complete": "星座コンプリート", "enterPrestige": "エンドレス・プレステージ", "paused": "一時停止", "resume": "再開" },
+      "ko": { "play": "플레이", "launch": "궤도 발사", "forge": "프리즘 대장간", "sector": "섹터", "best": "최고 기록", "dust": "더스트", "reviveAd": "페이즈 부활 (광고)", "endRun": "종료", "doubleDustAd": "더스트 2배 (광고)", "claimDust": "받기", "overdriveAd": "오버드라이브 출격 (광고)", "complete": "별자리 완성", "enterPrestige": "무한 프레스티지", "paused": "일시정지", "resume": "계속하기" }
+    }
+  },
+  "engineeringHandoff": {
+    "nextStage": "build",
+    "ownerAgents": ["gameplay-engineer", "asset-audio-director"],
+    "sdkBridgeIntegration": {
+      "bridgePath": "src/yt/YTGameBridge.ts",
+      "bootOrder": [
+        "1. index.html loads <script src=\"https://www.youtube.com/game_api/v1\"></script> as first blocking script.",
+        "2. Phaser BootScene draws initial live obsidian Prism Core frame -> calls bridge.notifyFirstFrameReady().",
+        "3. Await bridge.initialize() (loads ytgame.system.getLanguage() + ytgame.game.loadData() before any saveData()).",
+        "4. Show interactive live orbital attract playfield with bold PLAY button -> call bridge.notifyGameReady() (< 2,500ms target)."
+      ],
+      "pauseAndAudio": [
+        "Subscribe bridge.onPause() to freeze physics, timers, input, WebAudio gain=0, and trigger saveProgress().",
+        "Subscribe bridge.onResume() to restore audio gain (only if bridge.isAudioEnabled) and show/resume smoothly.",
+        "Never attach visibilitychange listeners or inspect document.hidden."
+      ],
+      "coreTelemetryEvents": [
+        "run_start",
+        "tier_evolved",
+        "sector_clear",
+        "boss_defeated",
+        "campaign_complete",
+        "prestige_entered",
+        "upgrade_purchased",
+        "run_end"
+      ]
+    },
+    "proceduralAssetAndPerfBudget": {
+      "textures": "Generate crisp faceted prism sprites, diamond/hexagon polarity badges, spiked Void crystals, and soft additive glow rings procedurally via Phaser Graphics -> generateTexture() at boot.",
+      "audio": "Synthesize pentatonic crystal chimes, magnet whoosh, outward shockwave thump, graze spark, boss lock shatter, and major-9th evolution arpeggios via pure Web Audio API oscillators + biquad filters.",
+      "objectPoolingCaps": {
+        "lightMotes": 120,
+        "hazards": 64,
+        "particles": 180,
+        "floatingTexts": 24
+      },
+      "zeroExternalNetworkCalls": true,
+      "relativeAssetBase": "./",
+      "strictSafeFilenamesRegex": "^[A-Za-z0-9_.-]+$"
+    }
+  }
+}

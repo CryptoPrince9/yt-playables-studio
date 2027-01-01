@@ -1,0 +1,27 @@
+{
+  "slug": "prism-orbit",
+  "dataSource": "SIMULATED_CALIBRATION_TEMPLATE",
+  "sourceTemplate": "games/prism-orbit/analytics/sample-month-1-template.csv",
+  "disclaimer": "Simulated Month-1 calibration template used to smoke-test tools/ingest-analytics.mjs prior to launch; replace with actual monthly YouTube Playables / AdSense CSV exports post-launch.",
+  "analyzedAt": "2027-01-01T14:04:52.170Z",
+  "rowsAnalyzed": 4,
+  "kpis": {
+    "totalSessions": 91000,
+    "totalPlayHours": 12915.83,
+    "avgSessionMin": 8.52,
+    "totalInterstitials": 181200,
+    "totalRewarded": 38405,
+    "rewardedPerSession": 0.42,
+    "totalRevenueUsd": 1216.55,
+    "effectiveCpmUsd": 5.54,
+    "progressTo100kHoursPct": 12.92
+  },
+  "recommendations": [
+    {
+      "priority": "P1",
+      "area": "monetization-eligibility-velocity",
+      "finding": "Channel game logged 12915.8 play hours (12.92% of 100,000-hour non-YPP eligibility threshold).",
+      "action": "Add daily return streak rewards in cloud save, deepen endless/prestige loop, and cross-promote sibling studio Playables via ytgame.engagement.openYTContent."
+    }
+  ]
+}

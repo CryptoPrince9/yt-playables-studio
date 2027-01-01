@@ -1,0 +1,228 @@
+{
+  "schemaVersion": "1.0.0",
+  "slug": "prism-orbit",
+  "title": "Prism Orbit",
+  "stage": "research",
+  "ownerAgent": "market-researcher",
+  "generatedAt": "2027-01-01T13:32:00Z",
+  "targetGenre": "Arcade-Action",
+  "subGenre": "Hybrid Orbital Survivors-Lite / Hypercasual Evolution",
+  "whyNow": {
+    "summary": "YouTube Playables runs on an ads-only, 55% net revenue share model where both algorithmic feed discovery and AdSense revenue scale directly with average session playtime and opt-in rewarded ad engagement. Hybrid Arcade-Action + Hypercasual Evolution games solve the two biggest failure modes on Playables: slow onboarding (fixed by sub-3s arcade immediacy) and shallow 90-second churn (fixed by persistent evolution meta-progression driving 10+ minute sessions).",
+    "verifiedPlatformDrivers": [
+      "Monetization is 100% built-in YouTube Ads (automatic pre-roll, natural-transition interstitial, strictly opt-in rewarded) at 55% net ad revenue share paid via AdSense ($100 payout threshold); no IAP or YouTube Premium share is currently live.",
+      "Playables Monetization eligibility requires Expanded YPP with >=1 live Playable OR 500 channel subscribers + 100,000 rolling 365-day Playables play hours: raising average session duration from 2 minutes to 10+ minutes cuts the sessions needed to reach 100,000 play hours by 5x (from 3.0M sessions down to <=600K sessions).",
+      "2026-2027 YouTube Playables top-performing categories are Hypercasual Simulation/Evolution, Arcade .io/Survivors-Lite, Action Runners, and Physics/Merge Puzzles; text-heavy RPGs, dense strategy games, and generic copycat match-3/quiz reskins underperform or face rejection.",
+      "Strict sandbox rules (zero external network calls, <30 MiB hard initial load, <15 MiB recommended, full 9:32 to 32:9 responsive support, no orientation lock) reward lean, procedural vector/WebAudio HTML5 architectures over bloated ported mobile apps."
+    ],
+    "marketWhitespace": "The Playables catalog is heavily crowded with traditional match-3/bubble clones, static quiz apps, and single-screen hypercasual toys that burn out inside 2 minutes. There is clear white space for a visually iconic, tactile radial arcade-evolution game with instant optical clarity, multi-tier geometric satellite evolution, and a 10+ minute progression arc that feels bespoke to YouTube's zero-install instant feed."
+  },
+  "targetAudience": {
+    "ageRange": "13-44 primary (IARC 3+/E for Everyone safe, broad all-ages appeal across teen, young adult, and casual adult YouTube viewers)",
+    "primarySegments": [
+      {
+        "segment": "Short-Break Mobile Feed Browsers",
+        "shareEstimatePct": 62,
+        "behavior": "Discover Playables organically inside the YouTube mobile app Home/Shorts/Playables shelf while commuting or winding down; expect sub-3s fun with one thumb in portrait orientation, then get pulled into 'one more evolution upgrade' loops lasting 8-15 minutes."
+      },
+      {
+        "segment": "Desktop Background & Study-Break Players",
+        "shareEstimatePct": 30,
+        "behavior": "Open YouTube Playables on desktop browsers (16:9 / ultrawide) between videos or work blocks; prefer crisp mouse/keyboard responsiveness, full-canvas playfields without ugly black sidebars, and longer 12-20 minute progression sessions."
+      },
+      {
+        "segment": "Tablet & Cross-Device Returners",
+        "shareEstimatePct": 8,
+        "behavior": "Play across mobile and desktop using YouTube account cloud save (`ytgame.game.saveData()`), valuing seamless persistent progression, high-score chasing, and prestige tiers."
+      }
+    ],
+    "deviceMix": {
+      "mobilePortraitPct": 65,
+      "mobileLandscapePct": 5,
+      "desktopWebPct": 30,
+      "ergonomicImperative": "Radial orbital gameplay centered on a luminous Prism Core scales natively from 9:16 mobile portrait to 1:1 square and 16:9/21:9 desktop without black bars, aspect-ratio distortion, or layout compromise. One-thumb touch drag/tap on mobile maps 1:1 to cursor/click or Space/Arrow/WASD controls on desktop."
+    },
+    "geoCpmRationale": {
+      "strategy": "Tier-1 CPM optimization combined with zero-language-barrier global scale",
+      "tier1FocusGeos": [
+        "United States",
+        "United Kingdom",
+        "Canada",
+        "Australia",
+        "Germany",
+        "Japan",
+        "South Korea",
+        "France"
+      ],
+      "tier1FitRationale": "Tier-1 markets deliver substantially higher YouTube video/display ad eCPMs (commonly 4x-8x higher than Tier-3 markets in web video ad benchmarks) and have high desktop + high-end mobile penetration. Clean geometric cosmic aesthetics, crisp tactile feedback, and depth-without-text-walls appeal strongly to US/EU/JP/KR arcade audiences without cultural friction.",
+      "globalScaleGeos": [
+        "Brazil",
+        "Mexico",
+        "Spain",
+        "India",
+        "Indonesia"
+      ],
+      "globalScaleRationale": "Iconographic, language-minimal gameplay with localized metadata (EN/ES/PT/FR/DE/JA/KO via `ytgame.system.getLanguage()`) captures massive organic Playables play-hour volume from Latin America and APAC to accelerate channel play-hour velocity and algorithmic shelf ranking while Tier-1 impressions drive the bulk of net AdSense revenue."
+    },
+    "accessibilityAndPlayContext": {
+      "soundOffReality": "A high share of mobile YouTube Playables sessions start muted or in public settings; gameplay must be 100% readable via visual telegraphing, shape+color coding (colorblind-safe), hit-stop, and screen pulse while respecting `ytgame.system.isAudioEnabled()`.",
+      "contrastStandard": "WCAG AA minimum contrast across HUD and active orbital gameplay entities (high-luminance prismatic foreground shapes over deep cosmic obsidian backdrop)."
+    }
+  },
+  "opportunityHypothesis": {
+    "coreConcept": "Prism Orbit is a luminous hybrid Arcade-Action / Hypercasual Evolution game where players steer an orbiting energy ring around a central Prism Core—absorbing harmonic light motes, deflecting/shattering incoming Void formations through orbital polarity shifts, and visibly evolving their orbital constellation across geometric tiers (Shard -> Tri-Orbit -> Hex Lattice -> Solar Crown -> Hyper-Prism) both within runs and persistently across sessions.",
+    "organicClickThroughHook": "High-contrast refractive geometry (cyan/magenta/amber light arcs swirling around a faceted prism against deep obsidian space) creates an unmistakable, logo-free thumbnail silhouette across YouTube's 16:9, 1:1, 9:16, and 4:5 Playables shelves. Players grasp the kinetic fantasy at a single glance without reading a single word.",
+    "firstFiveSecondsHook": "Frame 1 opens directly on a live, gently rotating Prism Core with an inviting orbital ring and a single bold Play cue (zero text tutorial walls). Within 2 seconds of starting, the player shifts orbit radius/angle to sweep a cluster of magnetic light motes, triggering pitch-escalating harmonic chimes, glowing particle arcs, and their first micro-evolution burst before second 5.",
+    "tenMinutePlaytimeEngine": {
+      "dualLoopStructure": "Fast 60-90 second high-adrenaline orbital runs paired with a 15-25 second persistent Prism Forge upgrade loop between runs.",
+      "noveltyCadence": "Introduces a visually legible new threat or evolution mechanic every 2-3 tiers/sectors (e.g., Splitter Asteroids, Polarity Beams, Gravity Wells, Resonance Boss Rings, Supernova Overdrive) plus an explicit Sector completion celebration that unlocks an endless Prestige Constellation loop.",
+      "nearMissRetention": "Visual evolution progress bars ('18 shards to Hex-Orbit Evo!') and narrow orbital dodges create compelling 'one more run' momentum that naturally stretches average sessions to 8-12 runs (10-14+ minutes) and drives D1/D7 cloud-save returns."
+    },
+    "monetizationFlywheel": "Longer 10+ minute sessions multiply compliant ad inventory without annoying new users: automatic pre-roll on launch, zero interstitial after Run #1, natural-transition interstitials on a strict >=90s cooldown between subsequent runs, and 3 high-value strictly opt-in rewarded placements (Once-per-run Phase Revive on strong combos, 2x Prism Dust post-run multiplier on milestone hauls, and optional Next-Run Resonance Overdrive boost)—every prompt paired with an equally visible, zero-friction Continue path.",
+    "originalityAndAntiCloneEdge": "Synthesizes the visceral flow of survivors-lite/orbital dodging with visible geometric satellite evolution rather than cloning Vampire Survivors, Agar.io, Slither.io, or match-3 grids. 100% original IP, original refractive visual identity, and bespoke orbital-phase mechanics pass YouTube Playables originality review cleanly."
+  },
+  "monetizationEconomics": {
+    "platformModelFacts": {
+      "revenueSharePct": 55,
+      "revenueBasis": "Net YouTube ad revenue via AdSense",
+      "payoutThresholdUsd": 100,
+      "supportedAdFormats": [
+        "Pre-roll (automatic by YouTube)",
+        "Interstitial (`ytgame.ads.requestInterstitialAd()`, natural transitions only)",
+        "Rewarded (`ytgame.ads.requestRewardedAd(rewardId)`, strictly opt-in, never progression-gating)"
+      ],
+      "iapSupported": false,
+      "thirdPartyAdsAllowed": false
+    },
+    "directionalSessionYieldModel": {
+      "disclaimer": "Studio directional planning model (not official YouTube RPM figures) illustrating why 10+ min sessions dramatically outperform 2-min hypercasual runs under ads-only 55% rev share.",
+      "shallowRunBaseline2Min": {
+        "avgSessionMinutes": 2.0,
+        "preRollImpressions": 1.0,
+        "compliantInterstitials": 0.0,
+        "rewardedCompletions": 0.15,
+        "totalAdEventsPerSession": 1.15,
+        "sessionsNeededFor100kPlayHours": 3000000
+      },
+      "prismOrbitTarget10Min": {
+        "avgSessionMinutes": 10.5,
+        "runsPerSession": 7.5,
+        "preRollImpressions": 1.0,
+        "compliantInterstitials": 3.5,
+        "rewardedCompletions": 2.2,
+        "totalAdEventsPerSession": 6.7,
+        "yieldMultiplierVs2Min": "5.8x more compliant ad events per session (weighted higher toward premium rewarded completions)",
+        "sessionsNeededFor100kPlayHours": 571429
+      },
+      "blendedScenarioIllustrativeRpm": {
+        "tier1HeavyNetPer1kSessionsUsd": "18.00 - 38.00 (modeled assuming blended $5-$10 gross eCPM across pre-roll/interstitial/rewarded x 6.7 ad events x 55% net share)",
+        "globalBlendedNetPer1kSessionsUsd": "7.50 - 16.50 (modeled assuming blended $2-$4.50 gross eCPM x 6.7 ad events x 55% net share)"
+      }
+    }
+  },
+  "competitiveLandscape": {
+    "provenPlayablesWinners": [
+      {
+        "archetype": "Hypercasual Evolution / Upgrade Simulators",
+        "strengths": "Strong 10-15 min sessions via visible form upgrades and frequent dopamine milestones.",
+        "commonWeakness": "Often slow to start, cluttered with mobile-port UI chrome, or reliant on IAP-tuned grind curves that feel flat when stripped of IAP."
+      },
+      {
+        "archetype": "Arcade .io / Survivors-Lite Arenas",
+        "strengths": "Instant kinetic readability, universal mouse+touch control, exciting power-scaling fantasies.",
+        "commonWeakness": "Many HTML5 entries are obvious clones with generic flat circles, high mobile frame drops during swarm spikes, and weak inter-run meta-progression."
+      },
+      {
+        "archetype": "One-Button Orbital / Dodger Arcades",
+        "strengths": "Sub-2s learnability, zero-text visual clarity, effortless portrait+desktop responsiveness.",
+        "commonWeakness": "Too shallow—players churn after 90-180 seconds once they see the entire mechanic set."
+      }
+    ],
+    "saturatedZonesToAvoid": [
+      "Copycat Match-3 / Merge-2048 / Block-Blast reskins (high clone rejection risk and saturated Playables shelf)",
+      "Text-heavy RPGs, deckbuilders, and complex strategy sims (high 0-15s bounce rate in YouTube's casual feed)",
+      "Rhythm/music timing games (broken by muted mobile play and audio latency variance across WebViews)",
+      "AI-slop bitmap asset flips (explicitly flagged by YouTube Playables quality review and bloat bundle size)"
+    ],
+    "prismOrbitPositioning": "Bridges the sub-3s arcade immediacy of radial orbital action with the 10+ minute sticky progression of hypercasual evolution, built on an ultra-lean procedural Phaser 3 + WebAudio stack with zero external dependencies."
+  },
+  "risksAndMitigations": [
+    {
+      "risk": "YouTube Playables Clone / Low-Effort Quality Rejection",
+      "severity": "High",
+      "mitigation": "Enforce clean-room originality in Stage 2: 100% original IP ('Prism Orbit'), bespoke procedural crystalline/refraction aesthetics (no generic flat asset-flip sprites or AI-slop textures), and >=2 concrete structural mechanical twists (e.g., dual-radius orbital phase switching + harmonic prism evolution rings) differentiating cleanly from existing arcade/survivors titles."
+    },
+    {
+      "risk": "Early 0-30s Drop-Off (Bounce Before First Evolution Hook)",
+      "severity": "High",
+      "mitigation": "Eliminate text tutorials and multi-screen menus. Load under 2.5s (<3 MiB initial bundle), fire `firstFrameReady()` immediately, show interactive live orbital motion on load, award the first tactile shard sweep and mini-evolution within 5 seconds, and guarantee a satisfying first run of 45-75 seconds with an immediate affordable meta-upgrade afterward."
+    },
+    {
+      "risk": "Interstitial Ad Fatigue Destroying Session Depth & Recommendation Rank",
+      "severity": "High",
+      "mitigation": "Hard-code `skipFirstRun: true` and minimum 90-second interstitial cooldown (`cooldownSec >= 90`) strictly at natural post-run/post-sector transitions. Never gate upgrades or sector unlocks behind rewarded ads; always display an equally prominent standard Continue option alongside opt-in rewarded triggers."
+    },
+    {
+      "risk": "Mobile Portrait vs Desktop Ultrawide Layout & Control Friction",
+      "severity": "Medium",
+      "mitigation": "Design around a centered radial orbital arena using Phaser `Scale.RESIZE` across 9:32 to 32:9 viewports with responsive HUD anchoring (zero orientation locks, zero black/blurred sidebars). Ensure one-thumb touch control feels as snappy as desktop mouse + keyboard (`Space`/`Arrow`/`WASD`, with non-prevented `Esc` modal close)."
+    },
+    {
+      "risk": "Mid-Tier Mobile Frame Drops or Bundle Bloat",
+      "severity": "Medium",
+      "mitigation": "Use procedural Canvas/SVG textures generated at boot and procedural Web Audio synth so initial bundle stays <3 MiB (well below 15 MiB recommended / 30 MiB hard cap), pool particles/projectiles to prevent GC spikes, target steady 60 FPS, and keep peak JS heap well under 256 MiB (512 MiB cap)."
+    },
+    {
+      "risk": "Muted / Colorblind Accessibility Failures",
+      "severity": "Medium",
+      "mitigation": "Differentiate all spectral motes, hazards, and polarity states by BOTH distinct geometric shape silhouettes AND high-contrast WCAG AA palettes, reinforce every hit/combo visually so the game is 100% playable muted, and strictly mirror `ytgame.system.isAudioEnabled()` and `onAudioEnabledChange`."
+    },
+    {
+      "risk": "Progression Exhaustion / Content Completion Certification Failure",
+      "severity": "Low-Medium",
+      "mitigation": "Design a multi-sector evolution campaign (new mechanic every 2-3 sectors) culminating in an explicit celebratory completion screen (satisfying YouTube's content-completion requirement) that seamlessly transitions into an Endless Prestige Constellation loop persisted in `ytgame.game.saveData()`."
+    }
+  ],
+  "recommendedBenchmarks": {
+    "ftueSecondsMax": 5,
+    "ftueStretchTargetSeconds": 3,
+    "avgSessionLengthMinTarget": 10,
+    "avgSessionLengthStretchMin": 12,
+    "initialBundleMiBMax": 3.0,
+    "totalBundleMiBMax": 5.0,
+    "savePayloadKiBMax": 16,
+    "targetFps": 60,
+    "peakJsHeapMiBMax": 256,
+    "interstitialCooldownSecMin": 90,
+    "skipFirstRunInterstitial": true,
+    "minRewardedPlacements": 3,
+    "targetRewardedOptInRate": 0.35,
+    "targetD1RetentionPct": 28,
+    "targetD7RetentionPct": 10,
+    "supportedAspectRatioRange": "9:32 to 32:9 (verified at 9:16, 1:1, 16:9, 21:9)",
+    "requiredLocalizations": [
+      "en",
+      "es",
+      "pt",
+      "fr",
+      "de",
+      "ja",
+      "ko"
+    ]
+  },
+  "handoffToStage2": {
+    "nextAgent": "game-deconstructor",
+    "focusArchetypesForCleanRoomTeardown": [
+      "Radial orbital reflex dodgers (sub-3s single-input readability & lane-switching tension)",
+      "Survivors-lite / .io growth arenas (magnetic pickup arcs, escalating visual power fantasy, 60-90s momentum spikes)",
+      "Hypercasual evolution & upgrade loops (visible morphological tiers, short-horizon upgrade affordability after Run #1, multi-tier novelty cadence)",
+      "Arcade score-chaser / near-miss combo systems (pitch-escalating combo feedback, graze bonuses, high-intent revive psychology)"
+    ],
+    "mandatoryStage2Outputs": [
+      "At least 2 concrete structural mechanical twists establishing unambiguous original IP (`clonesExistingIp: false`)",
+      "Concrete 0-5s interactive FTUE choreography with zero text paragraphs",
+      "Unified mobile portrait touch + desktop mouse/keyboard input mapping",
+      "Novelty pacing blueprint introducing a new enemy/hazard/evolution mechanic every 2-3 tiers to sustain 10+ minute sessions"
+    ]
+  }
+}

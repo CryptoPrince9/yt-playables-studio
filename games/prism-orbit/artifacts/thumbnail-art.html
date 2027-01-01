@@ -1,0 +1,1087 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <style>
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+    html, body {
+      width: 100%;
+      height: 100%;
+      overflow: hidden;
+      background: #050814;
+    }
+    #canvas-wrap {
+      position: fixed;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      background:
+        radial-gradient(ellipse 85% 75% at 50% 50%, #111c40 0%, #070b18 58%, #03050c 100%);
+    }
+    #art {
+      display: block;
+      width: 100%;
+      height: 100%;
+    }
+
+    /* Aspect-specific atmospheric framing */
+    html[data-aspect="16:9"] #canvas-wrap {
+      background:
+        radial-gradient(ellipse 72% 88% at 50% 50%, #121f48 0%, #070b18 62%, #03050c 100%);
+    }
+    html[data-aspect="1:1"] #canvas-wrap {
+      background:
+        radial-gradient(circle at 50% 50%, #14224f 0%, #070b18 64%, #03050c 100%);
+    }
+    html[data-aspect="9:16"] #canvas-wrap {
+      background:
+        radial-gradient(ellipse 95% 65% at 50% 47%, #14224f 0%, #070b18 60%, #03050c 100%);
+    }
+    html[data-aspect="4:5"] #canvas-wrap {
+      background:
+        radial-gradient(ellipse 90% 76% at 50% 49%, #13214c 0%, #070b18 62%, #03050c 100%);
+    }
+
+    .layer-wide { opacity: 1; }
+    .layer-vertical { opacity: 0; }
+
+    html[data-aspect="16:9"] .layer-wide { opacity: 1; }
+    html[data-aspect="16:9"] .layer-vertical { opacity: 0; }
+
+    html[data-aspect="1:1"] .layer-wide { opacity: 0.3; }
+    html[data-aspect="1:1"] .layer-vertical { opacity: 0; }
+
+    html[data-aspect="9:16"] .layer-wide { opacity: 0.22; }
+    html[data-aspect="9:16"] .layer-vertical { opacity: 1; }
+
+    html[data-aspect="4:5"] .layer-wide { opacity: 0.32; }
+    html[data-aspect="4:5"] .layer-vertical { opacity: 0.92; }
+  </style>
+</head>
+<body>
+  <div id="canvas-wrap">
+    <svg id="art" viewBox="-960 -540 1920 1080" preserveAspectRatio="xMidYMid slice">
+      <defs>
+        <!-- Deep cosmic nebulae -->
+        <radialGradient id="bg-core-nebula" cx="50%" cy="50%" r="55%">
+          <stop offset="0%" stop-color="#22387A" stop-opacity="0.74" />
+          <stop offset="38%" stop-color="#141E4A" stop-opacity="0.48" />
+          <stop offset="72%" stop-color="#090E24" stop-opacity="0.2" />
+          <stop offset="100%" stop-color="#040712" stop-opacity="0" />
+        </radialGradient>
+        <radialGradient id="nebula-violet" cx="50%" cy="50%" r="50%">
+          <stop offset="0%" stop-color="#9B5CFF" stop-opacity="0.44" />
+          <stop offset="48%" stop-color="#5327A8" stop-opacity="0.18" />
+          <stop offset="100%" stop-color="#1A0B3D" stop-opacity="0" />
+        </radialGradient>
+        <radialGradient id="nebula-cyan" cx="50%" cy="50%" r="50%">
+          <stop offset="0%" stop-color="#2CF6FF" stop-opacity="0.34" />
+          <stop offset="50%" stop-color="#0E6C9E" stop-opacity="0.13" />
+          <stop offset="100%" stop-color="#070B18" stop-opacity="0" />
+        </radialGradient>
+        <radialGradient id="nebula-amber" cx="50%" cy="50%" r="50%">
+          <stop offset="0%" stop-color="#FFB830" stop-opacity="0.36" />
+          <stop offset="50%" stop-color="#A8520A" stop-opacity="0.14" />
+          <stop offset="100%" stop-color="#070B18" stop-opacity="0" />
+        </radialGradient>
+        <radialGradient id="nebula-crimson" cx="50%" cy="50%" r="50%">
+          <stop offset="0%" stop-color="#FF4D6D" stop-opacity="0.34" />
+          <stop offset="55%" stop-color="#8A1035" stop-opacity="0.12" />
+          <stop offset="100%" stop-color="#070B18" stop-opacity="0" />
+        </radialGradient>
+
+        <!-- Silky radial optical blooms (zero hard disc edges) -->
+        <radialGradient id="bloom-cyan" cx="50%" cy="50%" r="50%">
+          <stop offset="0%" stop-color="#E4FEFF" stop-opacity="0.88" />
+          <stop offset="28%" stop-color="#2CF6FF" stop-opacity="0.56" />
+          <stop offset="62%" stop-color="#2CF6FF" stop-opacity="0.16" />
+          <stop offset="100%" stop-color="#2CF6FF" stop-opacity="0" />
+        </radialGradient>
+        <radialGradient id="bloom-amber" cx="50%" cy="50%" r="50%">
+          <stop offset="0%" stop-color="#FFF9DC" stop-opacity="0.88" />
+          <stop offset="30%" stop-color="#FFE066" stop-opacity="0.56" />
+          <stop offset="64%" stop-color="#FFB830" stop-opacity="0.18" />
+          <stop offset="100%" stop-color="#FFB830" stop-opacity="0" />
+        </radialGradient>
+        <radialGradient id="bloom-crimson" cx="50%" cy="50%" r="50%">
+          <stop offset="0%" stop-color="#FF4D6D" stop-opacity="0.62" />
+          <stop offset="44%" stop-color="#FF3B6B" stop-opacity="0.26" />
+          <stop offset="76%" stop-color="#9B5CFF" stop-opacity="0.08" />
+          <stop offset="100%" stop-color="#FF4D6D" stop-opacity="0" />
+        </radialGradient>
+        <radialGradient id="bloom-shatter" cx="50%" cy="50%" r="50%">
+          <stop offset="0%" stop-color="#FFFFFF" stop-opacity="0.95" />
+          <stop offset="28%" stop-color="#FFE066" stop-opacity="0.65" />
+          <stop offset="60%" stop-color="#FFB830" stop-opacity="0.22" />
+          <stop offset="100%" stop-color="#FF4D6D" stop-opacity="0" />
+        </radialGradient>
+
+        <!-- Jewel linear gradients for Central Prism Core facets -->
+        <linearGradient id="facet-0" x1="0%" y1="0%" x2="100%" y2="100%">
+          <stop offset="0%" stop-color="#FFE89E" />
+          <stop offset="100%" stop-color="#E5890A" />
+        </linearGradient>
+        <linearGradient id="facet-1" x1="0%" y1="0%" x2="100%" y2="100%">
+          <stop offset="0%" stop-color="#FFB830" />
+          <stop offset="100%" stop-color="#B048FF" />
+        </linearGradient>
+        <linearGradient id="facet-2" x1="0%" y1="0%" x2="100%" y2="100%">
+          <stop offset="0%" stop-color="#A86BFF" />
+          <stop offset="100%" stop-color="#4A2199" />
+        </linearGradient>
+        <linearGradient id="facet-3" x1="0%" y1="0%" x2="100%" y2="100%">
+          <stop offset="0%" stop-color="#6A7BFF" />
+          <stop offset="100%" stop-color="#137BB3" />
+        </linearGradient>
+        <linearGradient id="facet-4" x1="0%" y1="0%" x2="100%" y2="100%">
+          <stop offset="0%" stop-color="#AEFDFF" />
+          <stop offset="100%" stop-color="#14C4E6" />
+        </linearGradient>
+        <linearGradient id="facet-5" x1="0%" y1="0%" x2="100%" y2="100%">
+          <stop offset="0%" stop-color="#FFFFFF" />
+          <stop offset="100%" stop-color="#6DF7FF" />
+        </linearGradient>
+        <linearGradient id="facet-6" x1="0%" y1="0%" x2="100%" y2="100%">
+          <stop offset="0%" stop-color="#FFFFFF" />
+          <stop offset="100%" stop-color="#FFE27A" />
+        </linearGradient>
+        <linearGradient id="facet-7" x1="0%" y1="0%" x2="100%" y2="100%">
+          <stop offset="0%" stop-color="#9EFCFF" />
+          <stop offset="100%" stop-color="#22B8E6" />
+        </linearGradient>
+
+        <!-- Dispersion light shafts -->
+        <linearGradient id="ray-in" x1="0%" y1="0%" x2="100%" y2="100%">
+          <stop offset="0%" stop-color="#E6FEFF" stop-opacity="0" />
+          <stop offset="45%" stop-color="#9EFCFF" stop-opacity="0.34" />
+          <stop offset="100%" stop-color="#FFFFFF" stop-opacity="0.94" />
+        </linearGradient>
+        <linearGradient id="ray-cyan" x1="0%" y1="0%" x2="100%" y2="100%">
+          <stop offset="0%" stop-color="#2CF6FF" stop-opacity="0.62" />
+          <stop offset="55%" stop-color="#2CF6FF" stop-opacity="0.18" />
+          <stop offset="100%" stop-color="#2CF6FF" stop-opacity="0" />
+        </linearGradient>
+        <linearGradient id="ray-violet" x1="0%" y1="0%" x2="100%" y2="100%">
+          <stop offset="0%" stop-color="#9B5CFF" stop-opacity="0.56" />
+          <stop offset="55%" stop-color="#9B5CFF" stop-opacity="0.18" />
+          <stop offset="100%" stop-color="#9B5CFF" stop-opacity="0" />
+        </linearGradient>
+        <linearGradient id="ray-amber" x1="0%" y1="0%" x2="100%" y2="100%">
+          <stop offset="0%" stop-color="#FFE066" stop-opacity="0.58" />
+          <stop offset="50%" stop-color="#FFB830" stop-opacity="0.22" />
+          <stop offset="100%" stop-color="#FFB830" stop-opacity="0" />
+        </linearGradient>
+        <linearGradient id="vertical-pillar" x1="0%" y1="0%" x2="0%" y2="100%">
+          <stop offset="0%" stop-color="#2CF6FF" stop-opacity="0" />
+          <stop offset="22%" stop-color="#2CF6FF" stop-opacity="0.3" />
+          <stop offset="50%" stop-color="#F4F7FF" stop-opacity="0.55" />
+          <stop offset="78%" stop-color="#FFB830" stop-opacity="0.3" />
+          <stop offset="100%" stop-color="#FFB830" stop-opacity="0" />
+        </linearGradient>
+
+        <!-- Ring & Shockwave gradients -->
+        <linearGradient id="prism-chord-grad" x1="0%" y1="0%" x2="100%" y2="100%">
+          <stop offset="0%" stop-color="#2CF6FF" />
+          <stop offset="35%" stop-color="#F4F7FF" />
+          <stop offset="68%" stop-color="#FFE066" />
+          <stop offset="100%" stop-color="#FFB830" />
+        </linearGradient>
+        <radialGradient id="core-crown-grad" cx="40%" cy="35%" r="65%">
+          <stop offset="0%" stop-color="#FFFFFF" />
+          <stop offset="36%" stop-color="#E6FEFF" />
+          <stop offset="70%" stop-color="#7AF8FF" />
+          <stop offset="100%" stop-color="#B084FF" />
+        </radialGradient>
+        <radialGradient id="core-aura-grad" cx="50%" cy="50%" r="50%">
+          <stop offset="0%" stop-color="#FFFFFF" stop-opacity="0.82" />
+          <stop offset="26%" stop-color="#2CF6FF" stop-opacity="0.52" />
+          <stop offset="54%" stop-color="#9B5CFF" stop-opacity="0.26" />
+          <stop offset="78%" stop-color="#FFB830" stop-opacity="0.1" />
+          <stop offset="100%" stop-color="#070B18" stop-opacity="0" />
+        </radialGradient>
+        <radialGradient id="shield-ring-grad" cx="50%" cy="50%" r="50%">
+          <stop offset="68%" stop-color="#2CF6FF" stop-opacity="0" />
+          <stop offset="86%" stop-color="#8CFEFF" stop-opacity="0.28" />
+          <stop offset="94%" stop-color="#E4FEFF" stop-opacity="0.55" />
+          <stop offset="100%" stop-color="#2CF6FF" stop-opacity="0" />
+        </radialGradient>
+
+        <!-- Shockwave & Magnet Surge strokes -->
+        <linearGradient id="shockwave-arc" x1="0%" y1="0%" x2="100%" y2="100%">
+          <stop offset="0%" stop-color="#FFE066" stop-opacity="0" />
+          <stop offset="35%" stop-color="#FFE066" stop-opacity="0.95" />
+          <stop offset="70%" stop-color="#FFB830" stop-opacity="0.85" />
+          <stop offset="100%" stop-color="#FF6B35" stop-opacity="0" />
+        </linearGradient>
+        <linearGradient id="magnet-arc" x1="0%" y1="0%" x2="100%" y2="100%">
+          <stop offset="0%" stop-color="#2CF6FF" stop-opacity="0" />
+          <stop offset="45%" stop-color="#8CFEFF" stop-opacity="0.9" />
+          <stop offset="85%" stop-color="#2CF6FF" stop-opacity="0.7" />
+          <stop offset="100%" stop-color="#9B5CFF" stop-opacity="0" />
+        </linearGradient>
+
+        <!-- Clean optical bloom filters with generous filter bounds -->
+        <filter id="glow-soft" x="-60%" y="-60%" width="220%" height="220%">
+          <feGaussianBlur stdDeviation="12" result="b" />
+          <feMerge>
+            <feMergeNode in="b" />
+            <feMergeNode in="SourceGraphic" />
+          </feMerge>
+        </filter>
+        <filter id="glow-tight" x="-50%" y="-50%" width="200%" height="200%">
+          <feGaussianBlur stdDeviation="5" result="b" />
+          <feMerge>
+            <feMergeNode in="b" />
+            <feMergeNode in="SourceGraphic" />
+          </feMerge>
+        </filter>
+        <filter id="glow-beam" x="-80%" y="-80%" width="260%" height="260%">
+          <feGaussianBlur stdDeviation="16" result="b1" />
+          <feGaussianBlur stdDeviation="5" result="b2" />
+          <feMerge>
+            <feMergeNode in="b1" />
+            <feMergeNode in="b2" />
+            <feMergeNode in="SourceGraphic" />
+          </feMerge>
+        </filter>
+        <filter id="pillar-blur" x="-120%" y="-20%" width="340%" height="140%">
+          <feGaussianBlur stdDeviation="34" />
+        </filter>
+      </defs>
+
+      <!-- LAYER 1: Cosmic Observatory Nebulae -->
+      <g id="layer-nebulae">
+        <ellipse cx="0" cy="0" rx="820" ry="620" fill="url(#bg-core-nebula)" />
+        <circle cx="-390" cy="-240" r="460" fill="url(#nebula-violet)" />
+        <circle cx="-260" cy="210" r="420" fill="url(#nebula-cyan)" />
+        <circle cx="380" cy="-120" r="440" fill="url(#nebula-amber)" />
+        <circle cx="490" cy="-310" r="320" fill="url(#nebula-crimson)" />
+        <circle cx="-480" cy="310" r="300" fill="url(#nebula-crimson)" />
+      </g>
+
+      <!-- LAYER 2: Procedural Celestial Astrolabe Grid & Starfield -->
+      <g id="layer-stars"></g>
+      <g id="layer-astrolabe"></g>
+
+      <!-- LAYER 3: Aspect-Aware Prismatic Light Dispersion Shafts -->
+      <g id="layer-dispersion">
+        <!-- Soft glowing zenith-nadir pillar for portrait ratios (zero hard edges) -->
+        <g class="layer-vertical">
+          <ellipse cx="0" cy="0" rx="82" ry="960" fill="url(#vertical-pillar)" opacity="0.46" filter="url(#pillar-blur)" />
+          <line x1="0" y1="-980" x2="0" y2="980" stroke="url(#vertical-pillar)" stroke-width="2.5" opacity="0.52" />
+          <path d="M -420,-660 A 560,560 0 0,1 420,-660" fill="none" stroke="#2CF6FF" stroke-width="1.6" stroke-opacity="0.28" stroke-dasharray="14 10" />
+          <path d="M -420,660 A 560,560 0 0,0 420,660" fill="none" stroke="#FFB830" stroke-width="1.6" stroke-opacity="0.28" stroke-dasharray="14 10" />
+        </g>
+
+        <!-- Wide cinematic prism refraction fan -->
+        <g>
+          <!-- Incoming starlight ray from upper-left -->
+          <polygon points="-1080,-560 -990,-620 8,-14 -14,12" fill="url(#ray-in)" opacity="0.48" />
+          <line x1="-1040" y1="-590" x2="0" y2="0" stroke="url(#ray-in)" stroke-width="6" filter="url(#glow-tight)" opacity="0.74" />
+
+          <!-- Outgoing prismatic dispersion fan toward lower-right -->
+          <polygon points="0,0 1120,160 1120,330" fill="url(#ray-cyan)" opacity="0.52" />
+          <polygon points="0,0 1120,280 1120,480" fill="url(#ray-violet)" opacity="0.46" />
+          <polygon points="0,0 1120,430 1120,660" fill="url(#ray-amber)" opacity="0.5" />
+
+          <!-- Wide subtle horizontal celestial wings -->
+          <g class="layer-wide">
+            <ellipse cx="0" cy="0" rx="860" ry="210" fill="none" stroke="#2CF6FF" stroke-width="1.2" stroke-opacity="0.18" transform="rotate(-14)" />
+            <ellipse cx="0" cy="0" rx="920" ry="240" fill="none" stroke="#FFB830" stroke-width="1.2" stroke-opacity="0.16" transform="rotate(11)" />
+          </g>
+        </g>
+      </g>
+
+      <!-- LAYER 4: Hero Orbital Observatory Diorama -->
+      <g id="hero-constellation">
+        <!-- Core Ambient Aura -->
+        <circle cx="0" cy="0" r="255" fill="url(#core-aura-grad)" />
+
+        <!-- Outer Amber Orbital Ring (Bold Double-Stroke) -->
+        <g id="outer-ring-group">
+          <circle cx="0" cy="0" r="326" fill="none" stroke="#FFB830" stroke-width="16" stroke-opacity="0.16" filter="url(#glow-soft)" />
+          <circle cx="0" cy="0" r="332" fill="none" stroke="#FFE066" stroke-width="2.6" stroke-opacity="0.8" />
+          <circle cx="0" cy="0" r="320" fill="none" stroke="#FFB830" stroke-width="2" stroke-opacity="0.6" stroke-dasharray="22 12" />
+          <circle cx="0" cy="0" r="326" fill="none" stroke="#FFF4CC" stroke-width="1.1" stroke-opacity="0.58" />
+        </g>
+
+        <!-- Inner Cyan Orbital Ring (Crisp Luminous Single-Track + Inner Ticks) -->
+        <g id="inner-ring-group">
+          <circle cx="0" cy="0" r="186" fill="none" stroke="#2CF6FF" stroke-width="14" stroke-opacity="0.2" filter="url(#glow-soft)" />
+          <circle cx="0" cy="0" r="186" fill="none" stroke="#2CF6FF" stroke-width="3.2" stroke-opacity="0.94" />
+          <circle cx="0" cy="0" r="186" fill="none" stroke="#E8FEFF" stroke-width="1.2" stroke-opacity="0.86" />
+          <circle cx="0" cy="0" r="174" fill="none" stroke="#2CF6FF" stroke-width="1.2" stroke-opacity="0.42" stroke-dasharray="6 10" />
+        </g>
+
+        <!-- Outward Centrifugal Shockwave Waves (Upper-Right Amber Burst) -->
+        <g id="shockwave-burst" filter="url(#glow-tight)">
+          <path d="M 210,-312 A 376,376 0 0,1 372,-62" fill="none" stroke="url(#shockwave-arc)" stroke-width="14" stroke-linecap="round" opacity="0.66" />
+          <path d="M 238,-342 A 418,418 0 0,1 416,-56" fill="none" stroke="url(#shockwave-arc)" stroke-width="8" stroke-linecap="round" opacity="0.84" />
+          <path d="M 272,-370 A 460,460 0 0,1 458,-48" fill="none" stroke="#FFE066" stroke-width="3" stroke-linecap="round" opacity="0.54" stroke-dasharray="34 16" />
+        </g>
+
+        <!-- Inward Centripetal Magnet Surge Ripples (Lower-Left Cyan Vacuum) -->
+        <g id="magnet-surge" filter="url(#glow-tight)">
+          <path d="M -292,72 A 302,302 0 0,0 -88,288" fill="none" stroke="url(#magnet-arc)" stroke-width="7" stroke-linecap="round" opacity="0.58" />
+          <path d="M -242,58 A 250,250 0 0,0 -72,238" fill="none" stroke="url(#magnet-arc)" stroke-width="5" stroke-linecap="round" opacity="0.74" />
+          <path d="M -204,46 A 210,210 0 0,0 -58,200" fill="none" stroke="#D8FEFF" stroke-width="2.5" stroke-linecap="round" opacity="0.86" />
+        </g>
+
+        <!-- Dynamic Procedural Orbital Trails, Curved Mote Streams, Chord Beams, Satellites, Core & Hazards -->
+        <g id="layer-trails"></g>
+        <g id="layer-chords"></g>
+        <g id="layer-motes"></g>
+        <g id="layer-motes-vertical" class="layer-vertical"></g>
+        <g id="layer-core"></g>
+        <g id="layer-satellites"></g>
+        <g id="layer-hazards"></g>
+        <g id="layer-hazards-vertical" class="layer-vertical"></g>
+        <g id="layer-sparks"></g>
+      </g>
+    </svg>
+  </div>
+
+  <script>
+    (function () {
+      const NS = 'http://www.w3.org/2000/svg';
+      const svg = document.getElementById('art');
+      const heroGroup = document.getElementById('hero-constellation');
+
+      function el(tag, attrs, parent) {
+        const node = document.createElementNS(NS, tag);
+        if (attrs) {
+          for (const [k, v] of Object.entries(attrs)) {
+            node.setAttribute(k, String(v));
+          }
+        }
+        if (parent) parent.appendChild(node);
+        return node;
+      }
+
+      function makeRng(seed) {
+        let s = seed >>> 0;
+        return function () {
+          s = (s * 1664525 + 1013904223) >>> 0;
+          return s / 4294967296;
+        };
+      }
+
+      function polyPoints(cx, cy, r, sides, rot) {
+        const pts = [];
+        for (let i = 0; i < sides; i++) {
+          const a = rot + (i * Math.PI * 2) / sides;
+          pts.push([cx + Math.cos(a) * r, cy + Math.sin(a) * r]);
+        }
+        return pts;
+      }
+
+      function starPoints(cx, cy, rOut, rIn, count, rot) {
+        const pts = [];
+        for (let i = 0; i < count * 2; i++) {
+          const r = i % 2 === 0 ? rOut : rIn;
+          const a = rot + (i * Math.PI) / count;
+          pts.push([cx + Math.cos(a) * r, cy + Math.sin(a) * r]);
+        }
+        return pts;
+      }
+
+      function ptsStr(pts) {
+        return pts.map((p) => `${p[0].toFixed(1)},${p[1].toFixed(1)}`).join(' ');
+      }
+
+      function polar(r, deg) {
+        const rad = (deg * Math.PI) / 180;
+        return { x: Math.cos(rad) * r, y: Math.sin(rad) * r };
+      }
+
+      function arcPath(r, startDeg, endDeg) {
+        const p0 = polar(r, startDeg);
+        const p1 = polar(r, endDeg);
+        const delta = endDeg - startDeg;
+        const largeArc = Math.abs(delta) > 180 ? 1 : 0;
+        const sweep = delta >= 0 ? 1 : 0;
+        return `M ${p0.x.toFixed(1)},${p0.y.toFixed(1)} A ${r},${r} 0 ${largeArc},${sweep} ${p1.x.toFixed(1)},${p1.y.toFixed(1)}`;
+      }
+
+      // 1. Starfield
+      const starLayer = document.getElementById('layer-stars');
+      const rng = makeRng(20270421);
+      for (let i = 0; i < 310; i++) {
+        const x = (rng() - 0.5) * 2040;
+        const y = (rng() - 0.5) * 2040;
+        const dist = Math.hypot(x, y);
+        if (dist < 110) continue;
+        const r = 0.7 + Math.pow(rng(), 2.4) * 2.5;
+        const tintRoll = rng();
+        const fill =
+          tintRoll > 0.86 ? '#2CF6FF' : tintRoll > 0.74 ? '#FFE066' : tintRoll > 0.66 ? '#C4A6FF' : '#F4F7FF';
+        const op = 0.25 + rng() * 0.72;
+        el('circle', { cx: x.toFixed(1), cy: y.toFixed(1), r: r.toFixed(2), fill, opacity: op.toFixed(2) }, starLayer);
+
+        if (r > 2.25 && rng() > 0.45) {
+          const sp = starPoints(x, y, r * 4.4, r * 0.85, 4, 0);
+          el('polygon', { points: ptsStr(sp), fill, opacity: (op * 0.85).toFixed(2) }, starLayer);
+        }
+      }
+
+      // 2. Precision Celestial Astrolabe Observatory Geometry
+      const astroLayer = document.getElementById('layer-astrolabe');
+      const astroRadii = [430, 560, 710, 890];
+      astroRadii.forEach((r, idx) => {
+        el('circle', {
+          cx: 0,
+          cy: 0,
+          r,
+          fill: 'none',
+          stroke: idx % 2 === 0 ? '#9FB3D8' : '#2CF6FF',
+          'stroke-width': idx === 0 ? 1.2 : 0.9,
+          'stroke-opacity': idx === 0 ? 0.24 : 0.14,
+          'stroke-dasharray': idx === 1 ? '4 10' : idx === 2 ? '16 14' : 'none',
+        }, astroLayer);
+      });
+
+      for (let d = 0; d < 360; d += 5) {
+        const major = d % 30 === 0;
+        const r0 = major ? 416 : 424;
+        const r1 = major ? 444 : 434;
+        const p0 = polar(r0, d);
+        const p1 = polar(r1, d);
+        el('line', {
+          x1: p0.x.toFixed(1),
+          y1: p0.y.toFixed(1),
+          x2: p1.x.toFixed(1),
+          y2: p1.y.toFixed(1),
+          stroke: major ? (d % 90 === 0 ? '#FFE066' : '#2CF6FF') : '#9FB3D8',
+          'stroke-width': major ? 1.6 : 0.8,
+          'stroke-opacity': major ? 0.45 : 0.22,
+        }, astroLayer);
+      }
+
+      for (let d = 0; d < 180; d += 45) {
+        const p0 = polar(960, d);
+        const p1 = polar(960, d + 180);
+        el('line', {
+          x1: p0.x.toFixed(1),
+          y1: p0.y.toFixed(1),
+          x2: p1.x.toFixed(1),
+          y2: p1.y.toFixed(1),
+          stroke: '#9FB3D8',
+          'stroke-width': 0.8,
+          'stroke-opacity': 0.1,
+          'stroke-dasharray': '6 16',
+        }, astroLayer);
+      }
+
+      // 3. Satellite Coordinates & Orbital Slipstream Trails
+      const INNER_R = 186;
+      const OUTER_R = 326;
+      const satCyanAngles = [-142, 38];
+      const satAmberAngles = [-26, 102, -162];
+
+      const trailLayer = document.getElementById('layer-trails');
+
+      satCyanAngles.forEach((deg) => {
+        el('path', {
+          d: arcPath(INNER_R, deg - 58, deg),
+          fill: 'none',
+          stroke: '#2CF6FF',
+          'stroke-width': 18,
+          'stroke-linecap': 'round',
+          opacity: 0.22,
+          filter: 'url(#glow-soft)',
+        }, trailLayer);
+        el('path', {
+          d: arcPath(INNER_R, deg - 46, deg),
+          fill: 'none',
+          stroke: '#7EFCFF',
+          'stroke-width': 6.5,
+          'stroke-linecap': 'round',
+          opacity: 0.8,
+        }, trailLayer);
+      });
+
+      satAmberAngles.forEach((deg) => {
+        el('path', {
+          d: arcPath(OUTER_R, deg - 52, deg),
+          fill: 'none',
+          stroke: '#FFB830',
+          'stroke-width': 22,
+          'stroke-linecap': 'round',
+          opacity: 0.24,
+          filter: 'url(#glow-soft)',
+        }, trailLayer);
+        el('path', {
+          d: arcPath(OUTER_R, deg - 40, deg),
+          fill: 'none',
+          stroke: '#FFE066',
+          'stroke-width': 7.5,
+          'stroke-linecap': 'round',
+          opacity: 0.85,
+        }, trailLayer);
+      });
+
+      // Signature mid-snap kinetic bridge arcing radially from Inner Ring -> Outer Ring
+      const snapStart = polar(INNER_R, -44);
+      const snapCtrl = polar(262, -35);
+      const snapEnd = polar(OUTER_R, -26);
+      const snapPath = `M ${snapStart.x.toFixed(1)},${snapStart.y.toFixed(1)} Q ${snapCtrl.x.toFixed(1)},${snapCtrl.y.toFixed(1)} ${snapEnd.x.toFixed(1)},${snapEnd.y.toFixed(1)}`;
+      el('path', {
+        d: snapPath,
+        fill: 'none',
+        stroke: 'url(#prism-chord-grad)',
+        'stroke-width': 20,
+        'stroke-linecap': 'round',
+        opacity: 0.36,
+        filter: 'url(#glow-soft)',
+      }, trailLayer);
+      el('path', {
+        d: snapPath,
+        fill: 'none',
+        stroke: '#FFFFFF',
+        'stroke-width': 4,
+        'stroke-linecap': 'round',
+        'stroke-dasharray': '14 8',
+        opacity: 0.9,
+      }, trailLayer);
+
+      // 4. Blazing Refractive Constellation Chord Beams
+      const chordLayer = document.getElementById('layer-chords');
+      function drawChordBeam(pA, pB, outerColor, width) {
+        el('line', {
+          x1: pA.x.toFixed(1),
+          y1: pA.y.toFixed(1),
+          x2: pB.x.toFixed(1),
+          y2: pB.y.toFixed(1),
+          stroke: outerColor,
+          'stroke-width': width * 2.6,
+          'stroke-linecap': 'round',
+          opacity: 0.34,
+          filter: 'url(#glow-beam)',
+        }, chordLayer);
+        el('line', {
+          x1: pA.x.toFixed(1),
+          y1: pA.y.toFixed(1),
+          x2: pB.x.toFixed(1),
+          y2: pB.y.toFixed(1),
+          stroke: outerColor,
+          'stroke-width': width,
+          'stroke-linecap': 'round',
+          opacity: 0.88,
+        }, chordLayer);
+        el('line', {
+          x1: pA.x.toFixed(1),
+          y1: pA.y.toFixed(1),
+          x2: pB.x.toFixed(1),
+          y2: pB.y.toFixed(1),
+          stroke: '#FFFFFF',
+          'stroke-width': Math.max(2.6, width * 0.38),
+          'stroke-linecap': 'round',
+          opacity: 0.96,
+        }, chordLayer);
+      }
+
+      const c0 = polar(INNER_R, satCyanAngles[0]);
+      const c1 = polar(INNER_R, satCyanAngles[1]);
+      drawChordBeam(c0, c1, '#2CF6FF', 10);
+
+      const a0 = polar(OUTER_R, satAmberAngles[0]);
+      const a1 = polar(OUTER_R, satAmberAngles[1]);
+      const a2 = polar(OUTER_R, satAmberAngles[2]);
+      drawChordBeam(a0, a1, '#FFB830', 6.5);
+      drawChordBeam(a1, a2, '#9B5CFF', 5.5);
+      drawChordBeam(a2, a0, '#FFE066', 6.5);
+
+      drawChordBeam({ x: 0, y: 0 }, a0, '#FFE066', 8);
+      drawChordBeam({ x: 0, y: 0 }, a1, '#FFB830', 5.5);
+      drawChordBeam({ x: 0, y: 0 }, a2, '#9B5CFF', 5.5);
+
+      // 5. Shimmering Light Motes + Curved Centripetal Magnet Vacuum Ribbons
+      const moteLayer = document.getElementById('layer-motes');
+      const moteVerticalLayer = document.getElementById('layer-motes-vertical');
+
+      function drawCyanMote(x, y, size, targetLayer) {
+        const g = el('g', { transform: `translate(${x.toFixed(1)},${y.toFixed(1)})` }, targetLayer || moteLayer);
+        el('circle', { cx: 0, cy: 0, r: size * 2.3, fill: 'url(#bloom-cyan)' }, g);
+        el('polygon', {
+          points: ptsStr(starPoints(0, 0, size, size * 0.34, 4, -Math.PI / 2)),
+          fill: '#7EFCFF',
+          stroke: '#FFFFFF',
+          'stroke-width': 1.3,
+        }, g);
+        el('polygon', {
+          points: ptsStr(polyPoints(0, 0, size * 0.36, 4, 0)),
+          fill: '#FFFFFF',
+        }, g);
+      }
+
+      function drawAmberMote(x, y, size, targetLayer) {
+        const g = el('g', { transform: `translate(${x.toFixed(1)},${y.toFixed(1)})` }, targetLayer || moteLayer);
+        el('circle', { cx: 0, cy: 0, r: size * 2.3, fill: 'url(#bloom-amber)' }, g);
+        el('polygon', {
+          points: ptsStr(starPoints(0, 0, size, size * 0.56, 6, 0)),
+          fill: '#FFE066',
+          stroke: '#FFF8DC',
+          'stroke-width': 1.3,
+        }, g);
+        el('polygon', {
+          points: ptsStr(polyPoints(0, 0, size * 0.38, 6, 0)),
+          fill: '#FFFFFF',
+        }, g);
+      }
+
+      const magnetMotes = [
+        { sx: -410, sy: 175, cx: -275, cy: 135, ex: c0.x, ey: c0.y, sz: 18, type: 'cyan' },
+        { sx: -345, sy: 268, cx: -230, cy: 205, ex: -140, ey: 120, sz: 15, type: 'cyan' },
+        { sx: -245, sy: 340, cx: -165, cy: 255, ex: -95, ey: 160, sz: 17, type: 'amber' },
+        { sx: -468, sy: 76, cx: -325, cy: 56, ex: -182, ey: 32, sz: 14, type: 'cyan' },
+        { sx: 385, sy: 245, cx: 270, cy: 190, ex: c1.x, ey: c1.y, sz: 19, type: 'amber' },
+        { sx: 452, sy: 162, cx: 322, cy: 132, ex: c1.x, ey: c1.y, sz: 15, type: 'cyan' },
+        { sx: -160, sy: -395, cx: -105, cy: -285, ex: -62, ey: -175, sz: 17, type: 'cyan' },
+        { sx: -62, sy: -432, cx: -40, cy: -315, ex: -22, ey: -184, sz: 14, type: 'amber' },
+      ];
+
+      magnetMotes.forEach((m) => {
+        const d = `M ${m.sx},${m.sy} Q ${m.cx},${m.cy} ${m.ex.toFixed(1)},${m.ey.toFixed(1)}`;
+        el('path', {
+          d,
+          fill: 'none',
+          stroke: m.type === 'cyan' ? '#2CF6FF' : '#FFE066',
+          'stroke-width': 3.2,
+          'stroke-linecap': 'round',
+          opacity: 0.54,
+          'stroke-dasharray': '10 6',
+        }, moteLayer);
+        if (m.type === 'cyan') drawCyanMote(m.sx, m.sy, m.sz, moteLayer);
+        else drawAmberMote(m.sx, m.sy, m.sz, moteLayer);
+      });
+
+      const extraMotes = [
+        [-255, -240, 14, 'cyan'],
+        [-112, -268, 12, 'amber'],
+        [152, -252, 16, 'amber'],
+        [258, 152, 15, 'cyan'],
+        [-145, 255, 16, 'cyan'],
+        [68, 258, 13, 'amber'],
+        [225, -44, 15, 'cyan'],
+        [-248, -16, 13, 'amber'],
+        // Wide wing accents
+        [-640, -140, 18, 'cyan'],
+        [-565, 210, 15, 'amber'],
+        [625, 225, 18, 'amber'],
+        [690, -180, 16, 'cyan'],
+      ];
+      extraMotes.forEach(([x, y, sz, type]) => {
+        if (type === 'cyan') drawCyanMote(x, y, sz, moteLayer);
+        else drawAmberMote(x, y, sz, moteLayer);
+      });
+
+      // Portrait-only zenith & nadir starlight mote arcs (zero edge clipping in 16:9 & 1:1)
+      const verticalMotes = [
+        [-138, -568, 19, 'cyan'],
+        [88, -695, 16, 'amber'],
+        [-260, -700, 15, 'amber'],
+        [48, 542, 17, 'amber'],
+        [205, 556, 19, 'cyan'],
+        [-95, 725, 15, 'cyan'],
+      ];
+      verticalMotes.forEach(([x, y, sz, type]) => {
+        if (type === 'cyan') drawCyanMote(x, y, sz, moteVerticalLayer);
+        else drawAmberMote(x, y, sz, moteVerticalLayer);
+      });
+
+      // 6. Central Faceted Octahedral Prism Core + Hex-Aegis Shield Halo
+      const coreLayer = document.getElementById('layer-core');
+
+      el('circle', { cx: 0, cy: 0, r: 124, fill: 'url(#shield-ring-grad)' }, coreLayer);
+      el('circle', {
+        cx: 0,
+        cy: 0,
+        r: 118,
+        fill: 'none',
+        stroke: '#C8FEFF',
+        'stroke-width': 2.6,
+        opacity: 0.8,
+        filter: 'url(#glow-tight)',
+      }, coreLayer);
+      const shieldHex = polyPoints(0, 0, 118, 6, -Math.PI / 6);
+      el('polygon', {
+        points: ptsStr(shieldHex),
+        fill: 'none',
+        stroke: '#2CF6FF',
+        'stroke-width': 1.4,
+        opacity: 0.36,
+      }, coreLayer);
+      shieldHex.forEach(([x, y]) => {
+        el('polygon', {
+          points: ptsStr(polyPoints(x, y, 7.5, 4, 0)),
+          fill: '#FFFFFF',
+          stroke: '#2CF6FF',
+          'stroke-width': 1.8,
+        }, coreLayer);
+      });
+
+      for (let i = 0; i < 24; i++) {
+        const deg = i * 15;
+        const card = i % 6 === 0;
+        const p0 = polar(card ? 94 : 98, deg);
+        const p1 = polar(card ? 110 : 105, deg);
+        el('line', {
+          x1: p0.x.toFixed(1),
+          y1: p0.y.toFixed(1),
+          x2: p1.x.toFixed(1),
+          y2: p1.y.toFixed(1),
+          stroke: card ? (i % 12 === 0 ? '#2CF6FF' : '#FFE066') : '#F4F7FF',
+          'stroke-width': card ? 2.6 : 1.3,
+          'stroke-opacity': card ? 0.95 : 0.45,
+        }, coreLayer);
+      }
+
+      const bezelOct = polyPoints(0, 0, 91, 8, Math.PI / 8);
+      el('polygon', {
+        points: ptsStr(bezelOct),
+        fill: '#060A17',
+        stroke: '#9B5CFF',
+        'stroke-width': 3,
+      }, coreLayer);
+
+      // 8 Individually Gradient-Shaded Prismatic Dispersion Facets
+      const outerOct = polyPoints(0, 0, 84, 8, Math.PI / 8);
+      const innerOct = polyPoints(0, 0, 41, 8, Math.PI / 8);
+
+      for (let i = 0; i < 8; i++) {
+        const next = (i + 1) % 8;
+        const quad = [outerOct[i], outerOct[next], innerOct[next], innerOct[i]];
+        el('polygon', {
+          points: ptsStr(quad),
+          fill: `url(#facet-${i})`,
+          stroke: '#F4F7FF',
+          'stroke-width': 1.5,
+          'stroke-opacity': 0.74,
+        }, coreLayer);
+      }
+
+      el('polygon', {
+        points: ptsStr(outerOct),
+        fill: 'none',
+        stroke: '#FFFFFF',
+        'stroke-width': 2.6,
+        opacity: 0.92,
+      }, coreLayer);
+
+      el('polygon', {
+        points: ptsStr(innerOct),
+        fill: 'url(#core-crown-grad)',
+        stroke: '#FFFFFF',
+        'stroke-width': 2.2,
+      }, coreLayer);
+
+      el('polygon', {
+        points: ptsStr(polyPoints(0, 0, 41, 4, 0)),
+        fill: 'none',
+        stroke: '#2CF6FF',
+        'stroke-width': 1.5,
+        opacity: 0.55,
+      }, coreLayer);
+
+      el('polygon', {
+        points: ptsStr(starPoints(0, 0, 56, 7, 4, 0)),
+        fill: '#FFFFFF',
+        opacity: 0.95,
+        filter: 'url(#glow-tight)',
+      }, coreLayer);
+      el('polygon', {
+        points: ptsStr(starPoints(0, 0, 32, 5, 4, Math.PI / 4)),
+        fill: '#FFE066',
+        opacity: 0.74,
+      }, coreLayer);
+
+      // 7. Hero Satellites (Cyan Acute Diamonds & Amber Bold Hexagons)
+      const satLayer = document.getElementById('layer-satellites');
+
+      function drawCyanDiamondSat(cx, cy, deg, scale) {
+        const g = el('g', {
+          transform: `translate(${cx.toFixed(1)},${cy.toFixed(1)}) rotate(${(deg + 90).toFixed(1)}) scale(${scale})`,
+        }, satLayer);
+
+        el('circle', { cx: 0, cy: 0, r: 66, fill: 'url(#bloom-cyan)', opacity: 0.78 }, g);
+
+        const top = [0, -36];
+        const right = [24, 0];
+        const bottom = [0, 36];
+        const left = [-24, 0];
+        const center = [0, 0];
+        const outline = [top, right, bottom, left];
+
+        el('polygon', {
+          points: ptsStr(outline),
+          fill: '#070B18',
+          stroke: '#070B18',
+          'stroke-width': 7,
+          'stroke-linejoin': 'miter',
+        }, g);
+
+        el('polygon', { points: ptsStr([top, left, center]), fill: '#ECFEFF' }, g);
+        el('polygon', { points: ptsStr([top, right, center]), fill: '#4DF7FF' }, g);
+        el('polygon', { points: ptsStr([left, bottom, center]), fill: '#12AFCE' }, g);
+        el('polygon', { points: ptsStr([right, bottom, center]), fill: '#0A5E8F' }, g);
+
+        el('polygon', {
+          points: ptsStr([[0, -19], [12, 0], [0, 19], [-12, 0]]),
+          fill: '#FFFFFF',
+          stroke: '#8CFEFF',
+          'stroke-width': 1.6,
+        }, g);
+
+        el('polygon', {
+          points: ptsStr(outline),
+          fill: 'none',
+          stroke: '#E4FEFF',
+          'stroke-width': 2.2,
+        }, g);
+        el('polygon', {
+          points: ptsStr(starPoints(0, -10, 14, 2.6, 4, 0)),
+          fill: '#FFFFFF',
+          opacity: 0.92,
+        }, g);
+      }
+
+      function drawAmberHexSat(cx, cy, deg, scale) {
+        const g = el('g', {
+          transform: `translate(${cx.toFixed(1)},${cy.toFixed(1)}) rotate(${deg.toFixed(1)}) scale(${scale})`,
+        }, satLayer);
+
+        el('circle', { cx: 0, cy: 0, r: 70, fill: 'url(#bloom-amber)', opacity: 0.82 }, g);
+
+        const outer = polyPoints(0, 0, 34, 6, 0);
+        const inner = polyPoints(0, 0, 18, 6, 0);
+        const bevels = ['#FFD466', '#D97706', '#9A4300', '#F59E0B', '#FFF5C2', '#FFE066'];
+
+        el('polygon', {
+          points: ptsStr(outer),
+          fill: '#070B18',
+          stroke: '#070B18',
+          'stroke-width': 7,
+          'stroke-linejoin': 'miter',
+        }, g);
+
+        for (let i = 0; i < 6; i++) {
+          const next = (i + 1) % 6;
+          el('polygon', {
+            points: ptsStr([outer[i], outer[next], inner[next], inner[i]]),
+            fill: bevels[i],
+            stroke: '#FFF6D6',
+            'stroke-width': 1.2,
+            'stroke-opacity': 0.65,
+          }, g);
+        }
+
+        el('polygon', {
+          points: ptsStr(inner),
+          fill: '#FFFBE6',
+          stroke: '#FFE066',
+          'stroke-width': 2.2,
+        }, g);
+
+        el('polygon', {
+          points: ptsStr(outer),
+          fill: 'none',
+          stroke: '#FFF1B8',
+          'stroke-width': 2.4,
+        }, g);
+        el('polygon', {
+          points: ptsStr(starPoints(0, 0, 13, 2.5, 4, 0)),
+          fill: '#FFFFFF',
+          opacity: 0.9,
+        }, g);
+      }
+
+      satCyanAngles.forEach((deg) => {
+        const p = polar(INNER_R, deg);
+        drawCyanDiamondSat(p.x, p.y, deg, 1.15);
+      });
+      satAmberAngles.forEach((deg, idx) => {
+        const p = polar(OUTER_R, deg);
+        drawAmberHexSat(p.x, p.y, deg, idx === 0 ? 1.22 : 1.08);
+      });
+
+      // 8. Jagged Crimson Void Crystal Hazards & Dynamic Shattering Action
+      const hazardLayer = document.getElementById('layer-hazards');
+      const hazardVerticalLayer = document.getElementById('layer-hazards-vertical');
+
+      function drawVoidCrystal(cx, cy, r, rotDeg, telegraphToCenter, targetLayer) {
+        const host = targetLayer || hazardLayer;
+        if (telegraphToCenter) {
+          el('line', {
+            x1: cx.toFixed(1),
+            y1: cy.toFixed(1),
+            x2: (cx * 0.56).toFixed(1),
+            y2: (cy * 0.56).toFixed(1),
+            stroke: '#FF4D6D',
+            'stroke-width': 2.2,
+            'stroke-dasharray': '10 10',
+            'stroke-opacity': 0.48,
+          }, host);
+        }
+
+        const g = el('g', { transform: `translate(${cx.toFixed(1)},${cy.toFixed(1)}) rotate(${rotDeg})` }, host);
+        // Silky radial crimson bloom (zero hard circle edge)
+        el('circle', { cx: 0, cy: 0, r: r * 2.35, fill: 'url(#bloom-crimson)' }, g);
+
+        const spikes = starPoints(0, 0, r, r * 0.4, 6, -Math.PI / 6);
+        el('polygon', {
+          points: ptsStr(spikes),
+          fill: '#0A030E',
+          stroke: '#0A030E',
+          'stroke-width': 6,
+        }, g);
+
+        for (let i = 0; i < 6; i++) {
+          const tip = spikes[i * 2];
+          const lv = spikes[(i * 2 + 11) % 12];
+          const rv = spikes[(i * 2 + 1) % 12];
+          el('polygon', { points: ptsStr([[0, 0], lv, tip]), fill: '#FF4D6D' }, g);
+          el('polygon', { points: ptsStr([[0, 0], tip, rv]), fill: '#680B2B' }, g);
+        }
+
+        el('polygon', {
+          points: ptsStr(spikes),
+          fill: 'none',
+          stroke: '#FFD6E0',
+          'stroke-width': 2,
+        }, g);
+
+        el('polygon', {
+          points: ptsStr(polyPoints(0, 0, r * 0.36, 6, 0)),
+          fill: '#140412',
+          stroke: '#FF4D6D',
+          'stroke-width': 2,
+        }, g);
+        el('circle', { cx: 0, cy: 0, r: r * 0.12, fill: '#FFD6E0' }, g);
+      }
+
+      // Primary arena threats
+      drawVoidCrystal(436, -284, 44, 18, true, hazardLayer);
+      drawVoidCrystal(-442, 286, 42, -24, true, hazardLayer);
+      drawVoidCrystal(590, 92, 36, 42, false, hazardLayer);
+      drawVoidCrystal(-610, -230, 38, 12, false, hazardLayer);
+
+      // Vertical-only threats (cleanly isolated for 9:16 & 4:5 with zero mote overlap!)
+      drawVoidCrystal(210, -565, 42, 26, true, hazardVerticalLayer);
+      drawVoidCrystal(-215, 565, 44, -14, true, hazardVerticalLayer);
+
+      // Shattering Void Crystal at Amber Centrifugal Shockwave impact
+      const shatterOrigin = { x: 404, y: -154 };
+      const sparkLayer = document.getElementById('layer-sparks');
+
+      el('circle', {
+        cx: shatterOrigin.x,
+        cy: shatterOrigin.y,
+        r: 118,
+        fill: 'url(#bloom-shatter)',
+      }, sparkLayer);
+      el('polygon', {
+        points: ptsStr(starPoints(shatterOrigin.x, shatterOrigin.y, 58, 10, 4, 0.3)),
+        fill: '#FFFFFF',
+        opacity: 0.96,
+        filter: 'url(#glow-tight)',
+      }, sparkLayer);
+
+      const shards = [
+        { dx: 34, dy: -26, rot: 22, s: 24, c: '#FF4D6D', edge: '#FFD6E0' },
+        { dx: 56, dy: 12, rot: 68, s: 20, c: '#FF4D6D', edge: '#FFE066' },
+        { dx: 12, dy: -54, rot: -35, s: 22, c: '#9B133B', edge: '#FFD6E0' },
+        { dx: 68, dy: -46, rot: 45, s: 15, c: '#FFE066', edge: '#FFFFFF' },
+        { dx: 44, dy: 44, rot: 112, s: 16, c: '#FF4D6D', edge: '#FFD6E0' },
+        { dx: -18, dy: -36, rot: -60, s: 14, c: '#2CF6FF', edge: '#FFFFFF' },
+        { dx: 82, dy: -8, rot: 14, s: 12, c: '#FFB830', edge: '#FFF8DC' },
+      ];
+      shards.forEach((sh) => {
+        const sg = el('g', {
+          transform: `translate(${(shatterOrigin.x + sh.dx).toFixed(1)},${(shatterOrigin.y + sh.dy).toFixed(1)}) rotate(${sh.rot})`,
+        }, sparkLayer);
+        el('polygon', {
+          points: `0,${-sh.s} ${(sh.s * 0.45).toFixed(1)},${(sh.s * 0.35).toFixed(1)} ${(-sh.s * 0.32).toFixed(1)},${(sh.s * 0.6).toFixed(1)}`,
+          fill: sh.c,
+          stroke: sh.edge,
+          'stroke-width': 1.5,
+        }, sg);
+      });
+
+      const arcStart = polar(OUTER_R, -26);
+      const lightningPts = [
+        [arcStart.x, arcStart.y],
+        [arcStart.x + 28, arcStart.y - 16],
+        [arcStart.x + 48, arcStart.y + 4],
+        [arcStart.x + 76, arcStart.y - 14],
+        [shatterOrigin.x, shatterOrigin.y],
+      ];
+      el('polyline', {
+        points: ptsStr(lightningPts),
+        fill: 'none',
+        stroke: '#FFE066',
+        'stroke-width': 7,
+        'stroke-linecap': 'round',
+        'stroke-linejoin': 'round',
+        opacity: 0.58,
+        filter: 'url(#glow-tight)',
+      }, sparkLayer);
+      el('polyline', {
+        points: ptsStr(lightningPts),
+        fill: 'none',
+        stroke: '#FFFFFF',
+        'stroke-width': 2.6,
+        'stroke-linecap': 'round',
+        'stroke-linejoin': 'round',
+      }, sparkLayer);
+
+      const fgRng = makeRng(994411);
+      for (let i = 0; i < 52; i++) {
+        const angle = fgRng() * Math.PI * 2;
+        const dist = 120 + fgRng() * 440;
+        const x = Math.cos(angle) * dist;
+        const y = Math.sin(angle) * dist;
+        const sz = 4 + fgRng() * 8;
+        const col = i % 3 === 0 ? '#FFFFFF' : i % 3 === 1 ? '#2CF6FF' : '#FFE066';
+        el('polygon', {
+          points: ptsStr(starPoints(x, y, sz, sz * 0.22, 4, fgRng() * Math.PI)),
+          fill: col,
+          opacity: (0.45 + fgRng() * 0.5).toFixed(2),
+        }, sparkLayer);
+      }
+
+      // Responsive Aspect Composition Adapter
+      function applyAspect() {
+        const aspect = document.documentElement.dataset.aspect || '16:9';
+        if (aspect === '16:9') {
+          svg.setAttribute('viewBox', '-960 -540 1920 1080');
+          heroGroup.setAttribute('transform', 'translate(0, 0) scale(1.06)');
+        } else if (aspect === '1:1') {
+          svg.setAttribute('viewBox', '-540 -540 1080 1080');
+          heroGroup.setAttribute('transform', 'translate(0, 0) scale(1.08)');
+        } else if (aspect === '9:16') {
+          svg.setAttribute('viewBox', '-540 -960 1080 1920');
+          heroGroup.setAttribute('transform', 'translate(0, -25) scale(1.1)');
+        } else if (aspect === '4:5') {
+          svg.setAttribute('viewBox', '-480 -600 960 1200');
+          heroGroup.setAttribute('transform', 'translate(0, -10) scale(0.96)');
+        } else {
+          svg.setAttribute('viewBox', '-960 -540 1920 1080');
+          heroGroup.setAttribute('transform', 'translate(0, 0) scale(1.0)');
+        }
+      }
+
+      applyAspect();
+      const observer = new MutationObserver(applyAspect);
+      observer.observe(document.documentElement, {
+        attributes: true,
+        attributeFilter: ['data-aspect'],
+      });
+    })();
+  </script>
+</body>
+</html>

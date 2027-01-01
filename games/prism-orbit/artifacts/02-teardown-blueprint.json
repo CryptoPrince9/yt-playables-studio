@@ -1,0 +1,387 @@
+{
+  "schemaVersion": "1.0.0",
+  "slug": "prism-orbit",
+  "title": "Prism Orbit",
+  "stage": "teardown",
+  "ownerAgent": "game-deconstructor",
+  "generatedAt": "2027-01-01T13:33:00Z",
+  "sourceBrief": "games/prism-orbit/artifacts/01-market-brief.json",
+  "ftueSeconds": 3,
+  "originalityAudit": {
+    "clonesExistingIp": false,
+    "originalTitle": "Prism Orbit",
+    "originalTheme": "Refractive Celestial Observatory — an abstract crystalline optics universe where a luminous faceted Prism Core suspended in deep cosmic obsidian bends spectral light across dual concentric orbital rings, shattering encroaching Void geometries through kinetic ring-slingshot pulses and harmonic constellation beams.",
+    "visualDirection": {
+      "style": "Procedural high-luminance vector/shader-inspired crystalline geometry on deep obsidian starfields (zero AI-slop bitmap sprites, zero generic flat colored circles).",
+      "paletteAndAccessibility": "WCAG AA+ contrast pairing deep cosmic indigo-obsidian (#070914 to #11162B) with distinct dual-coded spectral accents: Cyan Facet (#2CF6FF, acute diamond silhouette) and Amber Facet (#FFB830, bold hexagon silhouette), plus Prismatic White-Gold (#FFF6D6) for universal pickups and Hyper-Prism Overdrive, and Crimson-Violet Jagged Spikes (#FF3B6B) for non-absorbable Void hazards.",
+      "logoFreeThumbnailSilhouette": "Faceted central Prism Core encircled by glowing dual cyan/amber refractive arcs and orbiting triangular prism satellites — immediately unmistakable across 16:9, 1:1, 9:16, and 4:5 Playables cards."
+    },
+    "mechanicalTwists": [
+      "Dual-Ring Orbital Slingshot Pulse: Switching between the concentric Inner and Outer orbital rings is not a passive lane hop — every transit fires a directional kinetic pulse across the ring gap. Snapping Outward (Inner -> Outer) detonates a Centrifugal Shockwave that shatters fragile Void crystals and knocks back threats; snapping Inward (Outer -> Inner) unleashes a Centripetal Magnet Surge that curves all loose Light Motes inward along glowing arcs for rapid combo pitch-escalation.",
+      "Polarity-Linked Prism-Beam Constellation Chaining: Each orbital ring snap automatically shifts the constellation's spectral polarity between shape+color coded Cyan Diamond (Inner-attuned) and Amber Hexagon (Outer-attuned) states. Absorbing matching chromatic nodes or executing a 24px Near-Miss Graze Snap ignites live geometric Refractive Chord Beams directly between your orbiting satellites through the central Prism Core — turning your evolving orbital silhouette (Line -> Triangle -> Hex Lattice -> Solar Crown) into an active slicing constellation rather than generic projectile spam.",
+      "Dual-Horizon Morphic Constellation Evolution: Runs visibly mutate your satellite geometry across 5 morphological tiers (Prism Shard -> Twin Refraction -> Tri-Orbit Delta -> Hex Lattice -> Hyper-Prism Overdrive) that physically alter beam-chord geometry and graze radius mid-run, paired with a persistent Prism Forge meta-economy (cloud-saved via ytgame.game.saveData) across 12 structured Sectors plus an explicit Campaign Victory screen leading into Endless Prestige Constellations."
+    ],
+    "twistMechanicsBreakdown": [
+      {
+        "id": "twist_slingshot_pulse",
+        "name": "Dual-Ring Orbital Slingshot Pulse",
+        "differentiator": "Transforms passive one-button orbital lane-dodging into an expressive two-way offensive/harvesting tool with a single tap.",
+        "innerToOuterEffect": "0.28s Centrifugal Shockwave arc radiating along snap trajectory; shatters fragile Void Shards and applies radial knockback to nearby drifters.",
+        "outerToInnerEffect": "0.32s Centripetal Magnet Surge pulling loose Light Motes within 2.4x satellite radius along curved Bézier trajectories for instant combo banking.",
+        "skillCeiling": "High-skill players weave rhythmic In-Out snaps to simultaneously vacuum motes and shatter Void barriers on the same beat."
+      },
+      {
+        "id": "twist_prism_chord_chaining",
+        "name": "Polarity-Linked Prism-Beam Constellation Chaining",
+        "differentiator": "Replaces generic auto-shooting bullets (typical of survivors clones) with spatial geometric laser chords spanning active satellites whenever polarity matches or near-miss grazes occur.",
+        "polarityStates": [
+          "Cyan Facet (Acute Diamond silhouette, #2CF6FF): absorbs Cyan Diamond beams/nodes, shatters Amber Hex shields on Slingshot impact.",
+          "Amber Facet (Bold Hexagon silhouette, #FFB830): absorbs Amber Hex beams/nodes, shatters Cyan Diamond shields on Slingshot impact."
+        ],
+        "chordTrigger": "Triggering a Polarity Absorb or a 24px Graze Snap while at Tier 2+ ignites a 0.45s Refractive Chord Beam connecting all active satellites through the Prism Core, vaporizing Void hazards inside the enclosed geometric span.",
+        "ftueSafety": "Sector 1 uses only universal prismatic motes and basic Void Drifters so polarity rules enter smoothly at Sector 2 after the Ring Snap verb is already muscle memory."
+      },
+      {
+        "id": "twist_morphic_constellation",
+        "name": "Morphic Geometric Constellation Evolution",
+        "differentiator": "Evolution is not hidden behind opaque +5% stat popups — every tier physically adds orbital facets that expand the slicing geometry of Refractive Chord Beams and visually celebrate growth.",
+        "inRunTiers": [
+          "Tier 1 (0s): Prism Shard — 1 nimble facet, teaches Ring Snap + Slingshot Pulse.",
+          "Tier 2 (~4.5s in Run #1): Twin Refraction — 2 opposing facets; unlocks Diameter Chord Beam slicing across the core.",
+          "Tier 3 (~25s): Tri-Orbit Delta — 3 equilateral facets; unlocks Triangular Area Refraction sweep.",
+          "Tier 4 (~55s): Hex Lattice — 6 micro-facets with outer refraction halo; converts grazes into high-value Supernova Motes.",
+          "Tier 5 (Overdrive Meter 100%): Hyper-Prism Crown — 10-second golden synchronized burst merging both rings with automatic threat conversion and harmonic arpeggio."
+        ],
+        "metaPersistence": "Collected Prism Dust upgrades 5 persistent Prism Forge pillars between runs, accelerating early-tier transformation and unlocking cosmetic constellation harmonics across 12 Sectors + Endless Prestige."
+      }
+    ],
+    "cleanRoomComplianceChecks": [
+      "Zero copied source code, shaders, sprites, sound effects, UI layouts, or level data from any existing game.",
+      "Zero recognizable names, characters, enemy designs, or copyrighted visual motifs.",
+      "Original dual-ring slingshot + chord-beam constellation core loop does not clone Vampire Survivors, Agar.io, Slither.io, Super Hexagon, or match-3/puzzle-grid templates.",
+      "100% procedural Phaser 3 Canvas/Graphics textures and synthesized Web Audio API soundscapes (zero unlicensed or AI-slop bitmap assets)."
+    ]
+  },
+  "referenceArchetypes": [
+    {
+      "id": "arch_radial_orbital_dodger",
+      "archetype": "Concentric Radial Orbital Reflex Dodgers",
+      "genreCategory": "One-Button Arcade / Radial Action",
+      "whyItWinsOnPlayables": "Delivers sub-2-second instant comprehension on mobile feed discovery and scales identically across 9:16 portrait, 1:1 square, and 16:9/21:9 desktop viewports because all action radiates symmetrically around screen center.",
+      "sevenDimensionTeardown": {
+        "ftue0to15s": "Opens immediately on live circular motion around a central anchor. First obstacle arrives slowly along the active ring while the alternate ring holds a gleaming collectible, teaching lane-switching via spatial contrast within 2.5 seconds with zero text.",
+        "coreInputVerb": "Single tap / click / Spacebar toggles between concentric orbital tracks (or reverses orbital spin). Zero virtual joystick occlusion on mobile thumbs; crisp low-latency responsiveness on desktop.",
+        "kinestheticJuice": "Crisp radial squash-and-stretch during ring transitions, decaying luminous orbital trails, subtle radial pulse on the center core when scoring, and clean musical pitch climbs on streak pickups.",
+        "escalationCadence": "Increases angular velocity gradually while layering new radial threat patterns (paired blocks, rotating spokes, alternating pulse rings) every 20-35 seconds.",
+        "nearMissAndLossPsychology": "High visual clarity makes collisions unmistakably the player's own timing slip. Tight graze escapes spike heart rate and keep runs brisk (30-75s) with sub-1-second instant restart.",
+        "metaProgressionSink": "Typically minimal (pure high-score chasing or simple palette swaps) — which is the primary retention ceiling we must fix via Prism Forge evolution.",
+        "rewardedAdPsychology": "High conversion on once-per-run Second-Wind Revive when dying near a personal best or milestone sector, provided the revive clears immediate surrounding threats."
+      },
+      "structuralWeaknessToTranscend": "Pure passive dodging lacks offensive power fantasy and exhausts player curiosity inside 2-3 minutes. Prism Orbit fixes this by weaponizing the ring switch (Slingshot Pulse + Chord Beams) and adding deep morphological evolution."
+    },
+    {
+      "id": "arch_survivors_lite_arena",
+      "archetype": "Arcade .io / Survivors-Lite Growth Arenas",
+      "genreCategory": "Arcade-Action / Swarm Evolution",
+      "whyItWinsOnPlayables": "Dominates YouTube Playables average playtime charts because magnetic XP vacuuming, escalating visual weapon density, and visible mid-run power spikes create an irresistible flow state lasting 8-15+ minutes.",
+      "sevenDimensionTeardown": {
+        "ftue0to15s": "Drops the player straight into an active cluster of easy-to-collect energy gems and slow fodder enemies so the first vacuum sweep and Level-Up celebration happen inside the first 8-12 seconds.",
+        "coreInputVerb": "One-finger drag steering / WASD or cursor tracking with automatic attack cadence — removing aiming stress so the player focuses purely on positioning and pickup routing.",
+        "kinestheticJuice": "Magnetic pickup curves accelerating into the player with rising harmonic chimes, 35-50ms hit-stop frames on multi-enemy shatters, crisp floating damage/score bursts, and expanding particle shockwaves.",
+        "escalationCadence": "Introduces a fresh enemy archetype or elite formation every 45-90 seconds, punctuated by telegraphed boss encounters that drop massive currency bursts.",
+        "nearMissAndLossPsychology": "Weaving through narrowing enemy gaps triggers intense clutch tension; dying right after unlocking a strong mid-run tier makes the player fiercely motivated to either revive or invest haul currency for an even stronger next run.",
+        "metaProgressionSink": "Persistent between-run currency upgrades (damage, magnet range, starting shield, multiplier) that guarantee every failed run still moves the player permanently forward.",
+        "rewardedAdPsychology": "Strong opt-in engagement on 2x Post-Run Currency Haul (especially when doubling crosses an upgrade cost threshold) and optional pre-run Power Boosts."
+      },
+      "structuralWeaknessToTranscend": "Free-roam arenas often suffer awkward thumb-edge collisions on narrow 9:16 screens, muddy visual clutter at high wave density, and heavy clone rejection risk. Prism Orbit captures the magnetic vacuum & power-scaling euphoria inside a razor-clean concentric orbital arena."
+    },
+    {
+      "id": "arch_hypercasual_evolution_loop",
+      "archetype": "Hypercasual Evolution & Visible Form-Upgrade Loops",
+      "genreCategory": "Hypercasual Simulation / Evolution",
+      "whyItWinsOnPlayables": "Top-performing retention engine on instant-play web platforms: players keep playing past minute 10 specifically to witness their next physical form transformation and unlock the next visual tier.",
+      "sevenDimensionTeardown": {
+        "ftue0to15s": "Shows an immediate visual transformation gauge right on/around the player avatar and triggers the very first mini-evolution within 5-10 seconds so the player immediately grasps the 'collect -> morph -> dominate' loop.",
+        "coreInputVerb": "Effortless single-pointer drag or tap-and-hold steering with generous magnetic forgiveness so casual mobile browsers experience instant competence.",
+        "kinestheticJuice": "Dramatic evolution burst frames (brief slow-mo flash, expanding concentric halo ring, new orbital silhouette snapping into place, ascending chord flourish) that feel rewarding even when muted.",
+        "escalationCadence": "Structured into short 45-90s milestones/sectors where every 2-3 sectors unveil a new environmental hazard, bonus interactive node, or visual biome tint shift.",
+        "nearMissAndLossPsychology": "Post-run screen highlights concrete proximity to the next tangible upgrade or tier ('Only 15 Dust to Unlock Tri-Orbit Start!'), converting loss disappointment into eager anticipation.",
+        "metaProgressionSink": "Multi-pillar persistent upgrade bay with fast early cadence (Run #1 ALWAYS affords Upgrade #1), smoothly curving into 10-15 minute multi-sector sessions and cloud-saved multi-day progression.",
+        "rewardedAdPsychology": "Players willingly opt into 2x Haul or Starter Overdrive ads when the UI transparently shows that the bonus immediately unlocks a shiny new visual form or crosses a milestone."
+      },
+      "structuralWeaknessToTranscend": "Many evolution games lean on sluggish mobile-port UI menus, grindy IAP-tuned late-game walls, and shallow tap-to-win mechanics. Prism Orbit pairs snappy skill-expressive arcade action with an ads-only, friction-free upgrade curve."
+    },
+    {
+      "id": "arch_polarity_graze_scorechaser",
+      "archetype": "Polarity-Shift & Graze-Combo Arcade Score-Chasers",
+      "genreCategory": "Tactical Reflex Arcade",
+      "whyItWinsOnPlayables": "Injects lasting mastery depth into hyper-simple controls: turning enemy hazards from pure 'avoid' objects into absorbable resources and graze-combo multipliers creates high-skill replayability for desktop and core casual players.",
+      "sevenDimensionTeardown": {
+        "ftue0to15s": "Introduces safe neutral interactions first, then presents a single boldly color+shape-coded chromatic wave so the player discovers 'match color = absorb power, mismatch = danger' through immediate visual confirmation.",
+        "coreInputVerb": "Single polarity-toggle button combined with fluid evasion. In Prism Orbit, we fold polarity switching directly into the Ring Snap so no extra button is ever needed!",
+        "kinestheticJuice": "Electric graze sparks jumping between hazard edge and player avatar, cascading combo multiplier badges (`x2 -> x4 -> x8 -> x16`), rising harmonic synth scales, and full-screen refractive flash on Overdrive activation.",
+        "escalationCadence": "Layers single-polarity threats, alternating dual-polarity gates, sweeping radial beams, and hybrid boss armor rings every 2-3 sectors.",
+        "nearMissAndLossPsychology": "Because players actively choose risky close grazes and aggressive polarity snaps to pump their score multiplier, mistakes feel fair and self-inflicted ('I pushed too hard on x12!'), maximizing 'one more run' compulsion.",
+        "metaProgressionSink": "Score leaderboards (`ytgame.engagement.sendScore`), Sector mastery badges, and Endless Prestige Ascension tiers that reward mastery long after campaign completion.",
+        "rewardedAdPsychology": "Highest-intent Phase Revive opt-in occurs precisely when a player breaks a high combo streak or reaches a boss encounter for the first time — preserving momentum feels genuinely valuable rather than coercive."
+      },
+      "structuralWeaknessToTranscend": "Classic polarity shmups demand separate movement + shoot + polarity-flip inputs, causing steep 0-15s bounce rates on mobile. Prism Orbit unifies movement-lane switch, pulse attack, and polarity shift into ONE intuitive tap/click verb."
+    }
+  ],
+  "extractedWinningPatterns": [
+    {
+      "pattern": "Centered Radial Geometry for Zero-Compromise Multi-Aspect Scaling",
+      "sourceArchetype": "arch_radial_orbital_dodger",
+      "prismOrbitApplication": "Center the Prism Core and dual orbital rings dynamically inside Phaser Scale.RESIZE viewports (9:32 to 32:9). Full-bleed procedural obsidian starfield and ambient caustic rays fill 100% of ultrawide desktop and tall portrait mobile screens with zero black/blurred bars and safeTop >= 56px."
+    },
+    {
+      "pattern": "Sub-5-Second Interactive First Evolution Hook",
+      "sourceArchetype": "arch_hypercasual_evolution_loop",
+      "prismOrbitApplication": "Zero tutorial modals or text walls. Run #1 spawns an unmistakable curved mote ribbon on the Inner Ring at 0.8s and a fragile Void Crystal at 3.5s, triggering the first Centripetal Magnet Sweep and Tier 2 Twin Refraction evolution before second 5."
+    },
+    {
+      "pattern": "Single-Verb Multi-Output Mastery (Low Floor, High Ceiling)",
+      "sourceArchetype": "arch_polarity_graze_scorechaser",
+      "prismOrbitApplication": "One single action (Tap / Click / Space) simultaneously switches rings, unleashes a directional Slingshot Pulse, and toggles Spectral Polarity. Optional continuous drag or A/D keys allow subtle angular phase-drift without ever requiring two hands or complex chords."
+    },
+    {
+      "pattern": "Forgiving Hurtboxes + Generous Magnet & Graze Halos",
+      "sourceArchetype": "arch_survivors_lite_arena",
+      "prismOrbitApplication": "Player hurtbox is 72% of visual facet size, mote pickup/magnet radius is 145%+, and a 24px Graze Halo rewards narrow escapes with sparks, bonus combo charge, and Refractive Chord activations — making the player feel agile and heroic."
+    },
+    {
+      "pattern": "Guaranteed Run #1 Upgrade Affordability & Near-Miss Goal Anchoring",
+      "sourceArchetype": "arch_hypercasual_evolution_loop",
+      "prismOrbitApplication": "Tune Sector 1-2 Prism Dust payouts so even a 50-second first run earns 60-85 Dust while Tier 1 Prism Forge upgrades cost 45-50 Dust. Post-run UI prominently highlights '1 upgrade ready!' or '16 Dust to next Forge tier' to drive effortless 8-12 run sessions."
+    },
+    {
+      "pattern": "Staggered Novelty Every 2-3 Sectors + Explicit Campaign Finale into Endless Prestige",
+      "sourceArchetype": "arch_survivors_lite_arena",
+      "prismOrbitApplication": "12 structured Sectors introduce a legible new mechanic/enemy/boss every 2-3 sectors (~60-120s cadence), culminating in an explicit celebratory Victory screen at Sector 12 that seamlessly unlocks Endless Prestige Constellations (satisfying YouTube completion certification while sustaining 10-20+ min sessions)."
+    },
+    {
+      "pattern": "High-Value, Zero-Coercion Opt-In Rewarded Moments + Protected First Run",
+      "sourceArchetype": "arch_polarity_graze_scorechaser",
+      "prismOrbitApplication": "Skip interstitials on Run #1 and enforce >=90s cooldown strictly at natural transitions. Place 3 transparent, opt-in rewarded hooks (Phase Revive on invested runs, 2x Prism Dust Haul, Next-Run Resonance Overdrive) — each beside an equally visible free Continue/Play button."
+    }
+  ],
+  "antiPatternsToAvoid": [
+    {
+      "antiPattern": "Text Tutorial Walls & Multi-Screen Pre-Play Menus",
+      "whyItFails": "Mobile YouTube feed browsers bounce within 3-5 seconds if forced to read instructions or tap through splash -> mode select -> lore dialogs.",
+      "hardRule": "Boot directly onto the live rotating Prism Core with one bold PLAY trigger; convey mechanics exclusively via animated ring chevrons, magnetic arcs, and immediate reward inside 3 seconds."
+    },
+    {
+      "antiPattern": "Unfair Off-Screen Instant Deaths & Zero-Telegraph Hazards",
+      "whyItFails": "Sudden unavoidable collisions feel cheap, break trust, and suppress rewarded-revive willingness because players blame the game instead of feeling 'I can beat that next time.'",
+      "hardRule": "Every radial beam, splitter, and hunter must telegraph for 0.85s-1.2s with animated sightlines/spawn ripples, maintain forgiving 72% hurtboxes, and allow a 1-hit Core Shield buffer with 1.0s invulnerability shimmer."
+    },
+    {
+      "antiPattern": "Color-Only Polarity Encoding & Audio-Dependent Timing",
+      "whyItFails": "Fails muted mobile YouTube sessions and colorblind players; violates WCAG AA and ESA AGI accessibility best practices.",
+      "hardRule": "Every polarity and threat state uses BOTH distinct geometric silhouette (Cyan Acute Diamond vs Amber Bold Hexagon vs Crimson Jagged Spike) AND high-contrast WCAG AA luminance, plus full visual hit/combo cues playable 100% muted."
+    },
+    {
+      "antiPattern": "Early Interstitial Spam & Progression-Gating Rewarded Ads",
+      "whyItFails": "Showing an interstitial after a brief first death craters D0 playtime and recommendation rank; gating upgrades behind ads fails YouTube Monetization certification §2.1.",
+      "hardRule": "Hard-code skipFirstRun: true, interstitialCooldownSec >= 90, natural transitions only, and an equally prominent free Continue/Play option on every single rewarded prompt."
+    },
+    {
+      "antiPattern": "Generic AI-Slop Sprites, Flat Asset-Flip Shapes, or Heavy Bitmap Bundles",
+      "whyItFails": "Flagged by YouTube Playables quality review for low-effort aesthetics and blows past the <15 MiB recommended initial load budget.",
+      "hardRule": "Generate crisp procedural faceted prism textures, glowing refraction trails, and synthesized Web Audio harmonics locally in code, keeping initial bundle <3 MiB and peak JS heap well under 256 MiB."
+    },
+    {
+      "antiPattern": "Desktop Black Sidebars, Orientation Locks, or Swallowed Escape Keys",
+      "whyItFails": "Direct MUST-fail triggers in YouTube Playables certification (`responsive-all-aspects-no-black-bars`, `no-orientation-lock`, `escape-key-unblocked`).",
+      "hardRule": "Use Phaser Scale.RESIZE with full-bleed cosmic starfield backdrop, preserve active state on resize, never lock orientation, and never call preventDefault() on Escape."
+    }
+  ],
+  "ftueChoreography0to15s": {
+    "targetFtueSeconds": 3,
+    "zeroTextRule": "No sentences or paragraphs; maximum 1-3 word iconography cues ('TAP / SPACE', 'SNAP!', 'EVOLVED!') that fade out automatically after the player performs the verb once.",
+    "timeline": [
+      {
+        "windowSec": "0.0 - 0.8",
+        "phase": "Live Attract Launch",
+        "visualAndAudio": "Game calls ytgame.game.firstFrameReady() immediately. Full-bleed obsidian cosmos with gently rotating central Prism Core, glowing Outer & Inner orbital rings, a single Cyan Prism Shard gliding gracefully, and one centered high-contrast PLAY button (safeTop >= 56px).",
+        "playerAction": "Single tap, click, or Spacebar starts gameplay seamlessly on the exact same canvas (zero scene reload hitch)."
+      },
+      {
+        "windowSec": "0.8 - 2.0",
+        "phase": "Spatial Affordance & First Sweep Setup",
+        "visualAndAudio": "A luminous arc of 8 universal Prismatic Light Motes blooms along the Inner Ring while a subtle pulsing radial chevron points inward with a brief 'TAP / SPACE' micro-badge.",
+        "playerAction": "Player taps/clicks/presses Space to snap from Outer Ring to Inner Ring."
+      },
+      {
+        "windowSec": "2.0 - 3.5",
+        "phase": "Instant Slingshot Gratification (<3.5s Hook)",
+        "visualAndAudio": "Ring Snap fires the Centripetal Magnet Surge: all 8 Light Motes whip inward along golden-cyan Bezier curves into the Prism Shard, playing a rising pentatonic Web Audio chime (C5-D5-E5-G5-A5-C6), crisp floating '+10' to '+80' score pops, and filling the circular Evolution Halo to 65%.",
+        "playerAction": "Player immediately feels kinetic control, audio-visual juice, and direct reward from a single input."
+      },
+      {
+        "windowSec": "3.5 - 5.0",
+        "phase": "First Outward Shockwave & Tier 2 Micro-Evolution",
+        "visualAndAudio": "A slow, clearly telegraphed Void Crystal drifts onto the Inner Ring while a glowing prism cluster shimmers on the Outer Ring. Snapping Outward unleashes a Centrifugal Shockwave that shatters the Void Crystal (40ms hit-stop, refractive shards, crisp chime) and pushes the Evolution Halo to 100% -> instant Tier 2 'TWIN REFRACTION' morph (a second opposing prism facet materializes with an expanding halo!).",
+        "playerAction": "Player discovers outward offense + witnesses visible morphological evolution before second 5."
+      },
+      {
+        "windowSec": "5.0 - 15.0",
+        "phase": "First Refractive Chord Beam & Flow Lock-In",
+        "visualAndAudio": "With 2 opposing facets active, a small formation of 3 Void Drifters approaches. Grazing or snapping across them ignites the first glowing Refractive Chord Beam directly between both satellites through the Prism Core, slicing the entire cluster cleanly and locking in a 'x3 HARMONIC' combo streak.",
+        "playerAction": "Core loop fully internalized without a single paragraph of text; player enters deep arcade flow heading into Sector 2's polarity reveal."
+      }
+    ]
+  },
+  "dualInputPlan": {
+    "designPhilosophy": "100% parity between one-thumb mobile portrait play and desktop mouse/keyboard play. Core game is fully masterable with ONE single verb (Ring Snap), while optional continuous phase-drift adds tactile precision for high-score chasers.",
+    "mobileTouch": {
+      "primaryVerb": "Tap anywhere on the playfield -> Instant Ring Snap (Inner <-> Outer) + directional Slingshot Pulse + Spectral Polarity Toggle.",
+      "optionalSkillExpression": "Touch-and-drag along/across the rings: dragging radially past the midpoint ring threshold snaps smoothly between rings; holding a thumb to one side of the Prism Core gently phase-drifts (accelerates/decelerates) satellite angle toward the thumb vector for precision grazing.",
+      "ergonomics": "Full-screen touch canvas below safeTop >= 56px so thumbs never obscure the central Prism Core. All modal/forge buttons >= 48x48 CSS px, bottom-half anchored for effortless one-thumb reach in 9:16 portrait.",
+      "orientationPolicy": "Zero orientation locks; seamlessly adapts between portrait (9:16) and landscape (16:9) without resetting run state."
+    },
+    "desktopMouse": {
+      "primaryVerb": "Left-Click anywhere on the playfield -> Instant Ring Snap + directional Slingshot Pulse + Spectral Polarity Toggle.",
+      "optionalSkillExpression": "Holding Left-Click briefly or moving cursor while holding Right-Click/Shift engages gentle angular phase-drift toward the cursor angle, rewarding micro-dodges around rotating beams without forcing frantic mouse waving.",
+      "ergonomics": "Crisp hover feedback on Prism Forge upgrades and pause/rewarded modals; pointer capture never locks or traps the browser cursor."
+    },
+    "desktopKeyboard": {
+      "bindings": {
+        "ringSnapToggle": ["Space", "Enter", "ArrowUp", "ArrowDown", "KeyW", "KeyS"],
+        "phaseDriftCounterClockwise": ["ArrowLeft", "KeyA"],
+        "phaseDriftClockwise": ["ArrowRight", "KeyD"],
+        "pauseToggle": ["KeyP"],
+        "hostEscapeRule": "NEVER call event.preventDefault() on Escape; allow Escape to cleanly dismiss overlays or bubble to the YouTube Playables host container."
+      },
+      "accessibilityNotes": "Zero rapid-mashing requirements and zero multi-key chords; single-key Spacebar play achieves full Sector 12 completion."
+    },
+    "responsiveViewportContract": {
+      "supportedRange": "9:32 to 32:9 (explicitly verified at 390x844, 640x640, 1280x720, 1680x720)",
+      "arenaRadiusFormula": "outerRingRadius = Math.min(safeWidth, safeHeight) * 0.36; innerRingRadius = outerRingRadius * 0.56; coreRadius = outerRingRadius * 0.19",
+      "hudAnchoring": "Top HUD pinned strictly below safeTop >= 56px and inset from top-left/top-right corners so it never collides with or imitates YouTube Playables native close/mute/overflow buttons."
+    }
+  },
+  "kinestheticJuiceSpec": {
+    "hitStop": {
+      "voidCrystalShatterMs": 35,
+      "refractiveChordMultiKillMs": 48,
+      "bossLockBreakMs": 75,
+      "lethalImpactSlowMoSec": 0.35
+    },
+    "cameraAndCoreFeedback": {
+      "slingshotSnapMicroPulsePx": 2.5,
+      "chordShatterShakePx": 4.5,
+      "shakeDurationMs": 95,
+      "prismCoreBreathScale": "Core expands 1.0 -> 1.12 on every mote bank and pulses radial refraction ripples across the obsidian backdrop."
+    },
+    "proceduralWebAudioSynth": {
+      "comboScale": "Pentatonic crystalline bell/marimba synth ascending across 12 pitch steps (C5 -> D5 -> E5 -> G5 -> A5 -> C6 -> D6 -> E6 -> G6 -> A6 -> C7) with subtle shimmer harmonics.",
+      "slingshotSnapAudio": "Inward snap = rising glassy vacuum whoosh; Outward snap = crisp resonant crystal chime + sub-thump.",
+      "grazeAudio": "High-Q crystalline spark ping pitched +3 semitones above current combo note.",
+      "evolutionAudio": "Lush major-9th arpeggio swell synchronized to visual facet lock-in.",
+      "audioCompliance": "100% Web Audio API procedural synthesis unlocked on first gesture, strictly synced to ytgame.system.isAudioEnabled() and onAudioEnabledChange; zero external audio files."
+    },
+    "mutedPlayReadability": [
+      "Every combo step scales an animated harmonic halo ring and clean numeric multiplier pop (`x2`, `x4`, `x8`) near the Prism Core.",
+      "Graze bursts draw sharp white-gold lightning arcs between the hazard edge and player facet plus a crisp 'GRAZE!' pop.",
+      "Evolution tiers flash a full-ring refraction shockwave and physically alter satellite count/geometry.",
+      "All lethal hazards flash high-contrast warning sightlines for 0.85s-1.2s prior to activation."
+    ]
+  },
+  "escalationAndNoveltyBlueprint": {
+    "sessionTargetMinutes": "10-14 minutes average across 7-10 runs (60-95s per run + 15-25s Prism Forge upgrade loop)",
+    "noveltyRule": "Introduce a visually unmistakable new threat, interactive environmental node, or boss ring every 2-3 sectors across a 12-Sector campaign, culminating in an explicit Completion Celebration + Endless Prestige Constellations.",
+    "sectorCadence": [
+      {
+        "sectors": "1",
+        "phaseName": "Prism Awakening",
+        "newMechanic": "Dual-Ring Snap, Centripetal Magnet Surge, Centrifugal Shockwave, slow Void Drifters, and rapid Tier 2 Twin Refraction evolution.",
+        "pacingGoal": "Instant <3s grasp, guaranteed satisfying first run (~50-75s) earning enough Prism Dust for Forge Upgrade #1 immediately."
+      },
+      {
+        "sectors": "2 - 3",
+        "phaseName": "Chromatic Refraction & Splitters",
+        "newMechanic": "Sector 2 introduces Polarity Resonance Nodes & Chromatic Barriers (Cyan Diamond vs Amber Hexagon) unlocking Refractive Chord Beams; Sector 3 introduces Void Splitters that split into dual-ring micro-shards unless shattered cleanly by Outward Slingshot Pulse or Chord Beams.",
+        "pacingGoal": "Shifts player from passive dodging to proactive polarity-chaining; unlocks Tier 3 Tri-Orbit Delta."
+      },
+      {
+        "sectors": "4 - 5",
+        "phaseName": "Radial Sweep Lasers & Harmonic Gates",
+        "newMechanic": "Telegraphed Rotating Radial Sweep Beams (1.1s laser sightlines rewarding angular phase-drift + ring weaves) and Timed Harmonic Gate Arches that grant burst Overdrive charge when swept on Inner Ring.",
+        "pacingGoal": "Raises spatial rhythm and introduces the risk-reward Inner Ring multiplier fantasy."
+      },
+      {
+        "sectors": "6",
+        "phaseName": "First Resonance Boss: The Refracted Monolith",
+        "newMechanic": "Three rotating polarized armor rings encase the outer perimeter; matching polarity snaps & Chord Beams shatter each lock in dramatic slow-mo bursts, showering massive Prism Dust.",
+        "pacingGoal": "Mid-session climax around minute 4-5; major dopamine peak driving players into deeper Prism Forge builds."
+      },
+      {
+        "sectors": "7 - 8",
+        "phaseName": "Gravity Wells & Counter-Orbit Hunters",
+        "newMechanic": "Orbital Gravity Wells bend mote streams into sweeping spirals and gently accelerate transit snaps; Counter-Orbit Hunters glide opposite to player rotation, creating thrilling high-speed Graze Snap windows.",
+        "pacingGoal": "Keeps mid-session novelty fresh; players routinely reach Tier 4 Hex Lattice & Tier 5 Hyper-Prism Overdrive."
+      },
+      {
+        "sectors": "9 - 10",
+        "phaseName": "Eclipse Pulse Rings & Solar Anchors",
+        "newMechanic": "Concentric Expanding Void Pulse Rings (rhythmic In-Out-In cadence) paired with golden Solar Anchor Nodes that multiply Chord Beam thickness and instantly top up Hyper-Prism Overdrive.",
+        "pacingGoal": "High-intensity arcade flow with explosive screen-clearing power fantasies."
+      },
+      {
+        "sectors": "11 - 12",
+        "phaseName": "Eclipse Gauntlet & Final Boss: The Obsidian Eclipse",
+        "newMechanic": "Multi-phase crystalline boss blending rotating sweep beams, dual-polarity armor locks, and concentric shatter waves. Defeating Sector 12 triggers an explicit Campaign Victory & Constellation Completion celebration screen.",
+        "pacingGoal": "Satisfies YouTube Playables content-completion certification cleanly around minute 9-12 while immediately unlocking Endless Prestige Constellations (Ascension I, II, III...) with permanent Prestige badges and global score chasing."
+      }
+    ]
+  },
+  "nearMissAndMonetizationPsychology": {
+    "nearMissTensionDrivers": [
+      "24px Graze Halo turns close calls into exhilarating 'GRAZE +2x' spark bursts and Refractive Chord triggers rather than mere luck.",
+      "1-Hit Core Shield Buffer + 0.35s lethal impact slow-motion makes every loss unmistakably readable and fair ('I mistimed that Outward Snap by a split second!').",
+      "Post-run Next-Milestone Anchor dynamically displays exact proximity to the nearest Forge upgrade or Best Score ('14 Prism Dust from Tri-Orbit Chassis!' or '92% to Sector 6 Boss!')."
+    ],
+    "interstitialGuardrails": {
+      "naturalTransitionsOnly": true,
+      "skipFirstRun": true,
+      "cooldownSecMin": 90,
+      "minRunDurationBeforeEligibleSec": 30,
+      "rationale": "Protects the crucial first 90 seconds of player discovery and prevents punishing quick accidental deaths, maximizing session duration and YouTube feed recommendation signals."
+    },
+    "rewardedAdMoments": [
+      {
+        "placementKey": "phase_revive",
+        "suggestedRewardId": "revive_phase_shield_v1",
+        "triggerCondition": "Once per run upon lethal hit ONLY if the player has meaningful run investment (reached Sector >= 2 OR active combo >= 8x OR within 20% of Personal Best).",
+        "emotionalHook": "Preserves an exciting high-tier constellation (Tri-Orbit / Hex Lattice) and boss progress by vaporizing immediate hazards with a 2.5s Prismatic Invulnerability shockwave.",
+        "unblockedAlternative": "Equally prominent, zero-delay 'End Run' button right beside 'Phase Revive (Watch Ad)'."
+      },
+      {
+        "placementKey": "double_prism_dust",
+        "suggestedRewardId": "double_prism_dust_v1",
+        "triggerCondition": "Post-run summary whenever run haul >= 40 Prism Dust (highlighted dynamically when 2x immediately unlocks an affordable Prism Forge upgrade).",
+        "emotionalHook": "Visible immediate upgrade gratification — doubles a big run haul straight into the next Constellation Chassis or Slingshot upgrade.",
+        "unblockedAlternative": "Equally prominent 'Claim Dust' / 'Continue' button awarding 100% of earned base Prism Dust immediately."
+      },
+      {
+        "placementKey": "overdrive_start_boost",
+        "suggestedRewardId": "overdrive_start_boost_v1",
+        "triggerCondition": "Optional pre-run toggle inside the Prism Forge between runs (available after Run #1).",
+        "emotionalHook": "Lets players launch straight into action at Tier 2 Twin Refraction with +50% Hyper-Prism Overdrive charge for the first 30 seconds — thrilling power fantasy without ever gating progression.",
+        "unblockedAlternative": "Standard zero-ad 'Launch Orbit' primary play button directly adjacent."
+      }
+    ]
+  },
+  "handoffToStage3": {
+    "nextAgent": "game-architect",
+    "keySpecificationsToFormalize": [
+      "Formalize exact mathematical curves for the 5 Prism Forge persistent upgrades (cost progression, Run #1 guaranteed upgrade affordability, late-game Prestige scaling).",
+      "Specify exact Sector 1-12 wave/boss timing tables, score multipliers, and Endless Prestige Ascension loop with explicit Campaign Completion state.",
+      "Design compact versioned cloud-save schema (< 4 KiB serialized, strictly < 10 KiB cap) syncing bestScore via ytgame.engagement.sendScore() and full Forge/Sector/Prestige state via ytgame.game.saveData().",
+      "Lock compliant ad economy (interstitialPolicy: naturalTransitionsOnly=true, cooldownSec=90, skipFirstRun=true; 3 strictly opt-in rewardedPlacements with deterministic non-PII rewardIds and explicit unblockedAlternative).",
+      "Author complete ESA AGI accessibility tags (WCAG AA, playableWithoutSound=true, shape+color polarity dual-coding) and logo-free localized store metadata for en, es, pt, fr, de, ja, ko."
+    ]
+  }
+}
