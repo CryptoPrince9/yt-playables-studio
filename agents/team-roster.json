@@ -1,0 +1,88 @@
+{
+  "studioName": "yt-playables-studio",
+  "schemaVersion": 1,
+  "orchestrator": "pm-director",
+  "agents": [
+    {
+      "name": "market-researcher",
+      "title": "Market Intelligence & Niche Scout",
+      "stage": "research",
+      "writeTools": true,
+      "charter": "agents/market-researcher.md",
+      "primaryOutput": "artifacts/01-market-brief.json",
+      "coreSkills": ["yt-playables-clean-room-teardown", "yt-playables-monetization-retention"]
+    },
+    {
+      "name": "game-deconstructor",
+      "title": "Clean-Room Competitive Teardown Analyst",
+      "stage": "teardown",
+      "writeTools": true,
+      "charter": "agents/game-deconstructor.md",
+      "primaryOutput": "artifacts/02-teardown-blueprint.json",
+      "coreSkills": ["yt-playables-clean-room-teardown"]
+    },
+    {
+      "name": "game-architect",
+      "title": "Game Designer & Monetization Economist",
+      "stage": "design",
+      "writeTools": true,
+      "charter": "agents/game-architect.md",
+      "primaryOutput": "artifacts/03-gdd-monetization.json",
+      "coreSkills": ["yt-playables-monetization-retention", "yt-playables-sdk-compliance"]
+    },
+    {
+      "name": "gameplay-engineer",
+      "title": "TypeScript, Phaser 3 & YTGame SDK Engineer",
+      "stage": "build",
+      "writeTools": true,
+      "charter": "agents/gameplay-engineer.md",
+      "primaryOutput": "dist/index.html",
+      "coreSkills": ["yt-playables-sdk-compliance", "yt-playables-responsive-phaser"]
+    },
+    {
+      "name": "asset-audio-director",
+      "title": "Procedural Visuals, WebAudio & Thumbnail Director",
+      "stage": "build",
+      "writeTools": true,
+      "charter": "agents/asset-audio-director.md",
+      "primaryOutput": "artifacts/thumbnail-art.html",
+      "coreSkills": ["yt-playables-responsive-phaser", "yt-playables-release-publishing"]
+    },
+    {
+      "name": "qa-certifier",
+      "title": "Automated Playtest & Certification Auditor",
+      "stage": "certify",
+      "writeTools": true,
+      "charter": "agents/qa-certifier.md",
+      "primaryOutput": "artifacts/05-certification-report.json",
+      "coreSkills": ["yt-playables-sdk-compliance", "yt-playables-responsive-phaser"]
+    },
+    {
+      "name": "liveops-optimizer",
+      "title": "Retention, Balance & Monetization Optimizer",
+      "stage": "optimize",
+      "writeTools": true,
+      "charter": "agents/liveops-optimizer.md",
+      "primaryOutput": "artifacts/06-optimization-plan.json",
+      "coreSkills": ["yt-playables-monetization-retention"]
+    },
+    {
+      "name": "release-publisher",
+      "title": "Release Engineering, Localization & Submission Packager",
+      "stage": "package",
+      "writeTools": true,
+      "charter": "agents/release-publisher.md",
+      "primaryOutput": "artifacts/07-release-manifest.json",
+      "coreSkills": ["yt-playables-release-publishing"]
+    },
+    {
+      "name": "skill-librarian",
+      "title": "Self-Learning Skill Curator & Knowledge Manager",
+      "stage": "learn",
+      "writeTools": true,
+      "charter": "agents/skill-librarian.md",
+      "primaryOutput": "artifacts/08-retrospective.json",
+      "coreSkills": ["yt-playables-autonomous-skill-learning"]
+    }
+  ]
+}

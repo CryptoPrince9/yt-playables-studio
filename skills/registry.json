@@ -1,0 +1,95 @@
+{
+  "schemaVersion": 1,
+  "updatedAt": "2027-01-01T13:29:18.783Z",
+  "count": 6,
+  "skills": [
+    {
+      "name": "yt-playables-autonomous-skill-learning",
+      "description": "Use when any agent solves a non-obvious bug, certification failure, visual craft technique, or monetization insight that should be learned, validated, and shared across the entire studio team.",
+      "version": "1.0.0",
+      "author": "skill-librarian",
+      "tags": [
+        "learning",
+        "skills",
+        "knowledge-sharing",
+        "retrospective"
+      ],
+      "wordCount": 224,
+      "path": ".agents/skills/yt-playables-autonomous-skill-learning/SKILL.md"
+    },
+    {
+      "name": "yt-playables-clean-room-teardown",
+      "description": "Use when researching top YouTube Playables genres or reverse-engineering competitor gameplay loops into original, non-clone game specifications.",
+      "version": "1.0.0",
+      "author": "game-deconstructor",
+      "tags": [
+        "research",
+        "reverse-engineering",
+        "teardown",
+        "originality",
+        "game-design"
+      ],
+      "wordCount": 270,
+      "path": ".agents/skills/yt-playables-clean-room-teardown/SKILL.md"
+    },
+    {
+      "name": "yt-playables-monetization-retention",
+      "description": "Use when designing or optimizing YouTube Playables core loops, 8-10+ minute session retention, meta-progression, interstitial ad cadence, or strictly opt-in rewarded ad hooks.",
+      "version": "1.0.0",
+      "author": "game-architect",
+      "tags": [
+        "monetization",
+        "retention",
+        "ads",
+        "youtube-playables",
+        "economy"
+      ],
+      "wordCount": 376,
+      "path": ".agents/skills/yt-playables-monetization-retention/SKILL.md"
+    },
+    {
+      "name": "yt-playables-release-publishing",
+      "description": "Use when packaging a certified YouTube Playables build into bundle.zip, generating logo-free multi-aspect thumbnails, drafting IARC/AGI metadata, or preparing portal and distributor submission kits.",
+      "version": "1.0.0",
+      "author": "release-publisher",
+      "tags": [
+        "publishing",
+        "packaging",
+        "thumbnails",
+        "iarc",
+        "localization"
+      ],
+      "wordCount": 205,
+      "path": ".agents/skills/yt-playables-release-publishing/SKILL.md"
+    },
+    {
+      "name": "yt-playables-responsive-phaser",
+      "description": "Use when building or fixing responsive Phaser 3 layouts across 9:16 portrait, 1:1 square, 16:9 desktop, and 21:9 ultrawide without black bars or state loss.",
+      "version": "1.0.0",
+      "author": "gameplay-engineer",
+      "tags": [
+        "phaser",
+        "responsive",
+        "viewport",
+        "aspect-ratio",
+        "ui"
+      ],
+      "wordCount": 245,
+      "path": ".agents/skills/yt-playables-responsive-phaser/SKILL.md"
+    },
+    {
+      "name": "yt-playables-sdk-compliance",
+      "description": "Use when integrating, auditing, or debugging the YouTube Playables SDK v1 (ytgame), cloud saves, pause/resume, audio mute, score sync, or bundle certification failures.",
+      "version": "1.0.0",
+      "author": "pm-director",
+      "tags": [
+        "youtube-playables",
+        "sdk",
+        "certification",
+        "ytgame"
+      ],
+      "wordCount": 350,
+      "path": ".agents/skills/yt-playables-sdk-compliance/SKILL.md"
+    }
+  ]
+}

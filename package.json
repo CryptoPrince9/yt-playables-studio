@@ -1,0 +1,33 @@
+{
+  "name": "yt-playables-studio",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "description": "100% open-source autonomous AI agent game studio for researching, designing, building, certifying, packaging, and monetizing YouTube Playables games.",
+  "scripts": {
+    "studio": "node tools/studio.mjs",
+    "studio:new": "node tools/studio.mjs new",
+    "studio:status": "node tools/studio.mjs status",
+    "studio:advance": "node tools/studio.mjs advance",
+    "studio:run": "node tools/llm-runner.mjs",
+    "certify": "node tools/certify.mjs",
+    "package": "node tools/package-release.mjs",
+    "thumbnails": "node tools/render-thumbnails.mjs",
+    "analytics:ingest": "node tools/ingest-analytics.mjs",
+    "skill:list": "node tools/skill-manager.mjs list",
+    "skill:search": "node tools/skill-manager.mjs search",
+    "skill:propose": "node tools/skill-manager.mjs propose",
+    "skill:validate": "node tools/skill-manager.mjs validate",
+    "skill:publish": "node tools/skill-manager.mjs publish",
+    "skill:sync": "node tools/skill-manager.mjs sync",
+    "test:studio": "node --test tools/__tests__/*.test.mjs"
+  },
+  "dependencies": {
+    "phaser": "^3.90.0"
+  },
+  "devDependencies": {
+    "playwright-core": "^1.52.0",
+    "typescript": "^5.8.0",
+    "vite": "^6.2.0"
+  }
+}
