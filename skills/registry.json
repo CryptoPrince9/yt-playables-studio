@@ -1,7 +1,7 @@
 {
   "schemaVersion": 1,
-  "updatedAt": "2027-01-01T14:12:43.738Z",
-  "count": 8,
+  "updatedAt": "2027-01-01T14:30:46.963Z",
+  "count": 9,
   "skills": [
     {
       "name": "phaser-yt-visibility-isolation",
@@ -47,6 +47,24 @@
       ],
       "wordCount": 270,
       "path": ".agents/skills/yt-playables-clean-room-teardown/SKILL.md"
+    },
+    {
+      "name": "yt-playables-hidden-iframe-boot",
+      "description": "Use when a Phaser 3 YouTube Playables game hangs on boot, times out waiting for firstFrameReady() inside Google's YouTube Playables Test Suite, or fails hidden-iframe-first-frame-no-deadlock with a 0x0 canvas.",
+      "version": "1.0.0",
+      "author": "skill-librarian",
+      "tags": [
+        "youtube-playables",
+        "phaser",
+        "iframe",
+        "boot",
+        "firstFrameReady",
+        "raf",
+        "deadlock",
+        "certification"
+      ],
+      "wordCount": 627,
+      "path": ".agents/skills/yt-playables-hidden-iframe-boot/SKILL.md"
     },
     {
       "name": "yt-playables-monetization-qa-guards",
