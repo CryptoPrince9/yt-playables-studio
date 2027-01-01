@@ -1,0 +1,28 @@
+{
+  "schemaVersion": "1.0.0",
+  "slug": "drift-canyon",
+  "title": "Drift Canyon",
+  "stage": "teardown",
+  "ownerAgent": "game-deconstructor",
+  "ftueSeconds": 3,
+  "originalityAudit": {
+    "clonesExistingIp": false,
+    "originalTitle": "Drift Canyon",
+    "originalTheme": "Sun-baked Stylized Red-Rock Desert Rally — crisp geometric desert mesas, glowing cyan/mint turbo chevron pads, flame-tangerine nitro trails, and evolving custom rally chassis rendered procedurally at native DPI.",
+    "mechanicalTwists": [
+      "Apex Drift-Charge & Snap-Nitro Surge: Steering hard kicks out visible tail-slide drift angle and dual tire skid trails; holding drift near obstacles triggers Near-Miss Sparks that supercharge Nitro—releasing or pressing Space/Tap-Boost unleashes Canyon Surge, blasting through wooden barricades with a 2x-8x multiplier.",
+      "Dynamic Split-Canyon Risk-Reward Lanes: Periodic canyon splits pit a wider safe desert highway against a narrow high-reward Red-Rock Shortcut packed with Golden Cells and Turbo Chevrons.",
+      "5-Tier Visual Rally Chassis Evolution + 10-Stage Desert Cup -> Endless Horizon Prestige: Persistent Garage upgrades physically upgrade the car silhouette on-track from Dune Buggy to Hyper-Apex GT across 10 escalating stages (Boulders, Oil Slicks, Sandstorm Crosswinds, Convoy Rigs) culminating in an explicit Rally Cup Complete ceremony."
+    ]
+  },
+  "referenceArchetypes": [
+    { "id": "arch_obstacle_highway_racer", "coreVerb": "Smooth lateral steering through oncoming lanes + boost bursts", "ftue": "Car rolling immediately on frame 1; drag left/right to weave and collect coins inside 3 seconds" },
+    { "id": "arch_arcade_drift_chaser", "coreVerb": "Tail-slide drift angle charging turbo meter with juicy sparks & near-miss chimes", "ftue": "Visible glowing drift meter & near-miss popup rewards daring passes immediately" },
+    { "id": "arch_garage_upgrade_runner", "coreVerb": "Run -> earn rally coins -> upgrade Speed/Drift/Nitro/Armor -> push farther each run", "ftue": "Run #1 payout + deferred Day-1 welcome bonus guarantees immediate Garage Upgrade #1" }
+  ],
+  "dualInputPlan": {
+    "mobile": "One-finger horizontal drag anywhere on screen (direct smooth steering with generous dead-zone) + dedicated >=48px NITRO button",
+    "desktopMouse": "Click-and-drag steering + on-screen NITRO button",
+    "keyboard": "ArrowLeft/ArrowRight or A/D to steer, Space/Up/W for Nitro Surge, P for pause, Escape closes Garage/Revive without preventDefault()"
+  }
+}

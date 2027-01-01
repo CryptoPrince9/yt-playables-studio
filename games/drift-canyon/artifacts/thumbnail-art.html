@@ -1,0 +1,136 @@
+<!doctype html>
+<html lang="en" data-aspect="16:9">
+<head>
+  <meta charset="UTF-8" />
+  <style>
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    html, body {
+      width: 100vw;
+      height: 100vh;
+      overflow: hidden;
+      background: #255f99;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+    svg { width: 100%; height: 100%; display: block; }
+  </style>
+</head>
+<body>
+  <!-- 100% logo-free, text-free, zero-external-URL stylized Red-Rock Canyon Drift Rally key art -->
+  <svg id="art" viewBox="0 0 1600 900" preserveAspectRatio="xMidYMid slice" xmlns="http://www.w3.org/2000/svg">
+    <defs>
+      <linearGradient id="sky" x1="0" y1="0" x2="0" y2="1">
+        <stop offset="0%" stop-color="#1E5D9E" />
+        <stop offset="52%" stop-color="#5AA5D4" />
+        <stop offset="100%" stop-color="#F6B25E" />
+      </linearGradient>
+      <linearGradient id="mesa" x1="0" y1="0" x2="0" y2="1">
+        <stop offset="0%" stop-color="#E06D3B" />
+        <stop offset="100%" stop-color="#8B3418" />
+      </linearGradient>
+      <linearGradient id="road" x1="0" y1="0" x2="0" y2="1">
+        <stop offset="0%" stop-color="#3C3745" />
+        <stop offset="100%" stop-color="#1E1B24" />
+      </linearGradient>
+      <linearGradient id="flame" x1="0" y1="0" x2="0" y2="1">
+        <stop offset="0%" stop-color="#FFF7B0" />
+        <stop offset="45%" stop-color="#FFD147" />
+        <stop offset="100%" stop-color="#FF5E2B" />
+      </linearGradient>
+      <filter id="glow" x="-30%" y="-30%" width="160%" height="160%">
+        <feGaussianBlur stdDeviation="10" result="b" />
+        <feMerge><feMergeNode in="b" /><feMergeNode in="SourceGraphic" /></feMerge>
+      </filter>
+    </defs>
+
+    <!-- Cobalt Desert Sky + Setting Sun -->
+    <rect width="1600" height="900" fill="url(#sky)" />
+    <circle cx="800" cy="240" r="140" fill="#FFE699" filter="url(#glow)" opacity="0.9" />
+    <circle cx="800" cy="240" r="95" fill="#FFF9D6" />
+
+    <!-- Distant Layered Red-Rock Canyon Mesas -->
+    <polygon points="0,420 180,260 440,260 540,390 1060,390 1160,240 1430,240 1600,400 1600,900 0,900" fill="#A94722" />
+    <polygon points="0,480 220,330 470,350 620,440 980,440 1130,310 1420,330 1600,480 1600,900 0,900" fill="url(#mesa)" />
+
+    <!-- Perspective Winding Desert Highway -->
+    <polygon points="735,400 865,400 1320,900 280,900" fill="#4B4454" />
+    <polygon points="748,400 852,400 1275,900 325,900" fill="url(#road)" />
+
+    <!-- Center Dashed Yellow Highway Stripes -->
+    <polygon points="796,420 804,420 808,465 792,465" fill="#FFD147" />
+    <polygon points="791,495 809,495 815,565 785,565" fill="#FFD147" />
+    <polygon points="783,610 817,610 826,710 774,710" fill="#FFD147" />
+
+    <!-- Electric Mint Turbo Boost Chevrons on Right Lane -->
+    <g stroke="#2BF2B5" stroke-width="14" stroke-linecap="round" stroke-linejoin="round" fill="none" filter="url(#glow)">
+      <polyline points="880,620 945,565 1005,620" />
+      <polyline points="905,685 975,625 1045,685" />
+    </g>
+
+    <!-- Golden Fuel Cells on Left Shortcut -->
+    <g filter="url(#glow)">
+      <circle cx="640" cy="560" r="24" fill="#FFD147" stroke="#9E5A00" stroke-width="5" />
+      <circle cx="595" cy="645" r="30" fill="#FFD147" stroke="#9E5A00" stroke-width="6" />
+      <circle cx="545" cy="745" r="36" fill="#FFD147" stroke="#9E5A00" stroke-width="7" />
+    </g>
+
+    <!-- Red-Rock Boulder & Smashable Barricade -->
+    <polygon points="1030,490 1095,515 1110,575 1055,610 990,585 985,525" fill="#C9552A" stroke="#4A1B0C" stroke-width="7" />
+    <polygon points="1030,500 1082,520 1040,545 998,528" fill="#EB8250" />
+
+    <!-- Tire Drift Skid Trails + Nitro Exhaust Flame -->
+    <path d="M 655 880 Q 720 795 765 735" fill="none" stroke="#120F16" stroke-width="26" stroke-linecap="round" opacity="0.72" />
+    <path d="M 760 895 Q 815 815 855 755" fill="none" stroke="#120F16" stroke-width="26" stroke-linecap="round" opacity="0.72" />
+
+    <!-- Hero Rally Interceptor Mid-Apex Drift -->
+    <g transform="translate(800, 685) rotate(-18)">
+      <!-- Twin Nitro Flame Jets -->
+      <polygon points="-38,110 -22,225 -6,110" fill="url(#flame)" filter="url(#glow)" />
+      <polygon points="6,110 22,225 38,110" fill="url(#flame)" filter="url(#glow)" />
+      <!-- Shadow -->
+      <rect x="-82" y="-122" width="164" height="248" rx="34" fill="#0D0B12" opacity="0.45" transform="translate(14, 16)" />
+      <!-- 4 Chunky Rally Tires -->
+      <rect x="-92" y="-92" width="26" height="62" rx="8" fill="#151318" />
+      <rect x="66" y="-92" width="26" height="62" rx="8" fill="#151318" />
+      <rect x="-96" y="34" width="28" height="68" rx="8" fill="#151318" />
+      <rect x="68" y="34" width="28" height="68" rx="8" fill="#151318" />
+      <!-- Sculpted Flame-Tangerine Body -->
+      <rect x="-74" y="-120" width="148" height="236" rx="34" fill="#FF5E2B" stroke="#1B1921" stroke-width="9" />
+      <!-- Twin Racing Stripes -->
+      <rect x="-18" y="-114" width="36" height="224" fill="#FFF6EA" />
+      <!-- Windshield -->
+      <rect x="-52" y="-52" width="104" height="66" rx="16" fill="#1A2C42" stroke="#1B1921" stroke-width="5" />
+      <rect x="-42" y="-42" width="84" height="16" rx="6" fill="#6ECBF5" opacity="0.55" />
+      <!-- Electric Mint Rear Spoiler & Front Splitter -->
+      <rect x="-86" y="80" width="172" height="28" rx="9" fill="#2BF2B5" stroke="#1B1921" stroke-width="7" />
+      <rect x="-64" y="-128" width="128" height="14" rx="5" fill="#FFD147" stroke="#1B1921" stroke-width="5" />
+      <!-- Headlights -->
+      <rect x="-58" y="-112" width="26" height="14" rx="4" fill="#FFF9C4" filter="url(#glow)" />
+      <rect x="32" y="-112" width="26" height="14" rx="4" fill="#FFF9C4" filter="url(#glow)" />
+    </g>
+
+    <!-- Golden Drift Sparks -->
+    <g fill="#FFF5B8" filter="url(#glow)">
+      <circle cx="670" cy="770" r="10" />
+      <circle cx="635" cy="735" r="7" />
+      <circle cx="715" cy="825" r="8" />
+      <circle cx="910" cy="765" r="9" />
+      <circle cx="950" cy="725" r="6" />
+    </g>
+  </svg>
+  <script>
+    function syncViewBox() {
+      const a = document.documentElement.dataset.aspect || '16:9';
+      const svg = document.getElementById('art');
+      if (a === '9:16') svg.setAttribute('viewBox', '460 0 680 900');
+      else if (a === '4:5') svg.setAttribute('viewBox', '410 0 780 900');
+      else if (a === '1:1') svg.setAttribute('viewBox', '350 0 900 900');
+      else svg.setAttribute('viewBox', '0 0 1600 900');
+    }
+    const mo = new MutationObserver(syncViewBox);
+    mo.observe(document.documentElement, { attributes: true, attributeFilter: ['data-aspect'] });
+    syncViewBox();
+  </script>
+</body>
+</html>

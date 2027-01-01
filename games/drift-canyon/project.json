@@ -1,0 +1,85 @@
+{
+  "slug": "drift-canyon",
+  "title": "Drift Canyon",
+  "version": "1.0.0",
+  "createdAt": "2027-01-01T18:43:47.664Z",
+  "currentStage": "released",
+  "completedStages": [
+    "research",
+    "teardown",
+    "design",
+    "build",
+    "certify",
+    "optimize",
+    "package",
+    "learn"
+  ],
+  "kpis": {
+    "targetAvgPlaytimeMin": 10,
+    "maxInitialBundleMiB": 5,
+    "targetRewardedOptInRate": 0.35
+  },
+  "history": [
+    {
+      "ts": "2027-01-01T18:43:47.665Z",
+      "event": "PROJECT_CREATED",
+      "stage": "research"
+    },
+    {
+      "ts": "2027-01-01T18:44:08.196Z",
+      "event": "STAGE_COMPLETED",
+      "stage": "research",
+      "nextStage": "teardown",
+      "note": "Artifact verified: artifacts/01-market-brief.json"
+    },
+    {
+      "ts": "2027-01-01T18:44:08.474Z",
+      "event": "STAGE_COMPLETED",
+      "stage": "teardown",
+      "nextStage": "design",
+      "note": "Artifact verified: artifacts/02-teardown-blueprint.json"
+    },
+    {
+      "ts": "2027-01-01T18:44:08.800Z",
+      "event": "STAGE_COMPLETED",
+      "stage": "design",
+      "nextStage": "build",
+      "note": "Artifact verified: artifacts/03-gdd-monetization.json"
+    },
+    {
+      "ts": "2027-01-01T18:47:52.540Z",
+      "event": "STAGE_COMPLETED",
+      "stage": "build",
+      "nextStage": "certify",
+      "note": "Artifact verified: dist/index.html"
+    },
+    {
+      "ts": "2027-01-01T18:49:56.312Z",
+      "event": "STAGE_COMPLETED",
+      "stage": "certify",
+      "nextStage": "optimize",
+      "note": "Certified PASS (27/27 checks)"
+    },
+    {
+      "ts": "2027-01-01T18:49:56.632Z",
+      "event": "STAGE_COMPLETED",
+      "stage": "optimize",
+      "nextStage": "package",
+      "note": "Artifact verified: artifacts/06-optimization-plan.json"
+    },
+    {
+      "ts": "2027-01-01T18:49:57.393Z",
+      "event": "STAGE_COMPLETED",
+      "stage": "package",
+      "nextStage": "learn",
+      "note": "Artifact verified: artifacts/07-release-manifest.json"
+    },
+    {
+      "ts": "2027-01-01T18:49:57.744Z",
+      "event": "STAGE_COMPLETED",
+      "stage": "learn",
+      "nextStage": "released",
+      "note": "Artifact verified: artifacts/08-retrospective.json"
+    }
+  ]
+}

@@ -1,0 +1,23 @@
+{
+  "schemaVersion": "1.0.0",
+  "slug": "drift-canyon",
+  "title": "Drift Canyon",
+  "stage": "research",
+  "ownerAgent": "market-researcher",
+  "targetGenre": "Racing",
+  "subGenre": "Hypercasual Obstacle Drift Racer & Nitro Garage Evolution",
+  "whyNow": "Obstacle racing (e.g., MR RACER / Race Master / Deadly Descent archetypes) is explicitly cited by top YouTube Playables distributors (Playgama, Mediacube) as one of the highest-CTR and highest-playtime genres on YouTube Playables, appealing strongly to mobile thumb-steerers and desktop Arrow/WASD players across Tier-1 CPM regions.",
+  "portfolioSynergy": "Completes a 3-genre diversified YouTube Playables studio portfolio alongside Prism Orbit (Cosmic Arcade-Action) and Bloom Spire (Cozy Botanical Hex Merge Tycoon), targeting a third distinct player segment with a bold sun-baked red-rock canyon palette.",
+  "targetAudience": {
+    "age": "All-ages 10-49 (IARC E / PEGI 3 / 3+)",
+    "devices": "60% mobile portrait/landscape, 40% desktop web (Arrow/WASD + mouse drag)",
+    "cpmGeoFocus": "US, UK, CA, AU, DE, FR, JP, KR + global LatAm/BR/ES reach via 7 languages"
+  },
+  "opportunityHypothesis": "Instant 2-second road launch + tactile one-thumb Apex Drift -> Snap-Nitro surge + Split-Canyon shortcut risk/reward + 5 visual Chassis Evolutions across 10 Desert Rally Stages drives 9-12 minute sessions and high opt-in Pit Repair / 2x Coin rewarded conversion.",
+  "recommendedBenchmarks": {
+    "ftueSeconds": 3,
+    "targetAvgPlaytimeMin": 10,
+    "maxInitialBundleMiB": 2,
+    "targetRewardedOptInRate": 0.38
+  }
+}

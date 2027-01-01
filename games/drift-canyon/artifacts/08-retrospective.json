@@ -1,0 +1,14 @@
+{
+  "schemaVersion": "1.0.0",
+  "slug": "drift-canyon",
+  "title": "Drift Canyon",
+  "stage": "learn",
+  "ownerAgent": "skill-librarian",
+  "completedAt": "2027-01-01T18:50:00Z",
+  "firstPassCertificationResult": "PASS (27/27 checks on Build #1 — 0 TypeScript errors, 0 MUST failures, 0 SHOULD warnings, 288ms hidden-iframe firstFrameReady)",
+  "portfolioMilestone": "Studio now ships 3 distinct YouTube Playables genres (Arcade-Action + Cozy Hex Merge Tycoon + Obstacle Drift Racing), all certified 27/27 locally and verified live on GitHub Pages.",
+  "keyLearnings": [
+    "Dedicated bottom-corner touch action buttons (like NITRO on mobile portrait) require bottom-center hint pills to reserve a right-side exclusion gutter on narrow <520px viewports."
+  ],
+  "existingSkillsVerifiedCount": 9
+}

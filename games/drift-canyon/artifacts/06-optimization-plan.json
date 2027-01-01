@@ -1,0 +1,17 @@
+{
+  "schemaVersion": "1.0.0",
+  "slug": "drift-canyon",
+  "stage": "optimize",
+  "ownerAgent": "liveops-optimizer",
+  "completedAt": "2027-01-01T18:49:00Z",
+  "auditSummary": "First-pass build compiled with zero TypeScript errors and passed 27/27 automated certification checks (including hidden-iframe display:none unblocking at 288ms). Visual portrait inspection caught a minor overlap between the 5s steering hint pill and the bottom-right NITRO button on 390px screens.",
+  "appliedPatches": [
+    "Offset and scaled `hintText` left of the bottom-right NITRO button (`hintX = (viewW - 108) * 0.5`, clamped to `viewW - 126`) on narrow mobile portrait screens (`< 520px`)."
+  ],
+  "monetizationAndRetentionChecks": {
+    "skipFirstRunPostIncrementGuard": true,
+    "deferredDay1WelcomeCoins": 50,
+    "rewardedOptInHooks": ["revive_pit_repair_v1", "double_race_coins_v1", "nitro_launch_v1"],
+    "incrementalPrestigeTracking": true
+  }
+}

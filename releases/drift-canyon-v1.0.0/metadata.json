@@ -1,0 +1,63 @@
+{
+  "schemaVersion": 1,
+  "slug": "drift-canyon",
+  "version": "1.0.0",
+  "defaultLanguage": "en",
+  "genre": "Racing",
+  "subGenre": "Hypercasual Obstacle Drift Racer & Garage Evolution",
+  "monetizationSettings": {
+    "preRollAds": true,
+    "interstitialAds": true,
+    "rewardedAds": true,
+    "rewardIds": [
+      "revive_pit_repair_v1",
+      "double_race_coins_v1",
+      "nitro_launch_v1"
+    ],
+    "inAppPurchases": false,
+    "thirdPartyAdSdks": false
+  },
+  "localizations": {
+    "en": {
+      "title": "Drift Canyon",
+      "shortDescription": "Carve red-rock apex drifts, fire Nitro Surge, and conquer 10 Desert Rally stages.",
+      "description": "Tear across sun-baked canyon highways in Drift Canyon, an instant-play obstacle drift racer. Weave past desert boulders, oil slicks, and rival convoy rigs with touch, mouse, or keyboard; charge Snap-Nitro with razor-close near-misses; smash barricades during Canyon Surge; evolve 5 rally chassis in the Garage; conquer all 10 Desert Cup stages; and climb Endless Horizon Prestige."
+    },
+    "es": {
+      "title": "Drift Canyon",
+      "shortDescription": "Derrapa en cañones rojizos, activa Nitro y conquista 10 etapas del Rally del Desierto.",
+      "description": "Recorre autopistas desérticas en Drift Canyon, un frenético juego de derrapes y obstáculos. Esquiva rocas, manchas de aceite y convoyes rivales, carga tu Nitro con roces extremos, destruye barricadas, mejora 5 chasis en el Garaje y conquista las 10 etapas hasta el Prestigio Infinito."
+    },
+    "pt": {
+      "title": "Drift Canyon",
+      "shortDescription": "Faça drifts no cânion, dispare Nitro e vença 10 etapas do Rally do Deserto.",
+      "description": "Acelere por rodovias no deserto em Drift Canyon, um racer arcade de drift e obstáculos. Desvie de rochas, óleo e comboios, carregue o Nitro com ultrapassagens rentes, quebre barreiras, evolua 5 chassis na Garagem e conquiste as 10 etapas até o Prestígio Infinito."
+    },
+    "fr": {
+      "title": "Drift Canyon",
+      "shortDescription": "Enchaînez les drifts en canyon, lancez le Nitro et domptez 10 étapes du Rallye.",
+      "description": "Foncez sur les routes désertiques de Drift Canyon, un jeu de course et de drift instantané. Esquivez rochers, flaques d’huile et convois, chargez votre Nitro en frôlant les obstacles, pulvérisez les barricades, faites évoluer 5 châssis au Garage et relevez les 10 étapes."
+    },
+    "de": {
+      "title": "Drift Canyon",
+      "shortDescription": "Drifte durch rote Canyons, zünde Nitro und meistere 10 Wüsten-Rallye-Etappen.",
+      "description": "Rase in Drift Canyon über sonnenverbrannte Wüstenpisten. Weiche Felsen, Ölflecken und Konvois aus, lade Nitro durch knappe Manöver auf, durchbrich Barrikaden im Canyon-Surge, entwickle 5 Chassis in der Garage und erobere alle 10 Etappen."
+    },
+    "ja": {
+      "title": "Drift Canyon",
+      "shortDescription": "赤岩峡谷をドリフト疾走！ニトロ開放で砂漠ラリー10ステージを制覇しよう。",
+      "description": "灼熱の渓谷ハイウェイを駆け抜ける爽快ドリフト・障害物レース。岩やオイル、ライバル車両をかわしながらギリギリ通過でニトロを充電し、キャニオンサージでバリケードを粉砕！ガレージで5段階のラリーマシンへ進化させ、全10ステージとエンドレス制覇を目指そう。"
+    },
+    "ko": {
+      "title": "Drift Canyon",
+      "shortDescription": "붉은 협곡을 드리프트로 질주하고 니트로로 10개 사막 랠리를 정복하세요.",
+      "description": "태양빛 협곡 하이웨이를 질주하는 쾌감 드리프트 장애물 레이서입니다. 바위와 오일, 라이벌 트럭을 아슬아슬하게 스쳐 니트로를 충전하고, 캐니언 서지로 바리케이드를 돌파하며 5단계 랠리 차체를 진화시켜 10개 스테이지와 무한 프레스티지에 도전하세요."
+    }
+  },
+  "complianceAssertions": {
+    "noLogosOrBrandingInThumbnailsOrText": true,
+    "noExternalLinksOrSharingPrompts": true,
+    "advertiserFriendlyContent": true,
+    "originalIpAndAssets": true
+  }
+}

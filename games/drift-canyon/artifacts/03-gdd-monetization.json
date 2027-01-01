@@ -1,0 +1,110 @@
+{
+  "schemaVersion": "1.0.0",
+  "slug": "drift-canyon",
+  "title": "Drift Canyon",
+  "genre": "Racing",
+  "subGenre": "Hypercasual Obstacle Drift Racer & Garage Evolution",
+  "elevatorPitch": "Carve sizzling apex drifts through red-rock canyons, unleash Nitro Surge, evolve 5 rally chassis, and conquer the 10-Stage Desert Cup.",
+  "storeDescription": "Tear across sun-baked desert highways in Drift Canyon, a high-tempo obstacle drift racer engineered for instant play. Drag or steer smoothly with touch, mouse, or keyboard to weave past rolling canyon boulders, oil slicks, and rival convoy rigs. Pull off razor-close near-misses to charge your Snap-Nitro gauge, ignite Canyon Surge to smash wooden barricades at up to 8x combo, choose high-reward Split-Canyon shortcuts, upgrade five Garage pillars to evolve your car across five rally chassis tiers, conquer all 10 Desert Cup stages, and race into Endless Horizon Prestige.",
+  "stages": [
+    { "stage": 1, "name": "Red Mesa Straight", "distanceM": 600, "speed": 360, "hazardMix": "Static Rocks + Barricades" },
+    { "stage": 2, "name": "Scorpion Switchback", "distanceM": 1300, "speed": 405, "hazardMix": "Traffic Rovers + Coins" },
+    { "stage": 3, "name": "Dustbowl Wash", "distanceM": 2100, "speed": 450, "hazardMix": "Oil Slicks + Turbo Pads" },
+    { "stage": 4, "name": "Rattlesnake Fork", "distanceM": 3000, "speed": 495, "hazardMix": "Split Canyon Shortcuts" },
+    { "stage": 5, "name": "Iron Convoy Gorge", "distanceM": 4000, "speed": 540, "hazardMix": "Heavy Convoy Rigs + Barricades" },
+    { "stage": 6, "name": "Sunstroke Ridge", "distanceM": 5100, "speed": 585, "hazardMix": "Sandstorm Crosswind Gusts" },
+    { "stage": 7, "name": "Obsidian Quarry", "distanceM": 6300, "speed": 630, "hazardMix": "Rolling Boulders + Rovers" },
+    { "stage": 8, "name": "Mirage Viaduct", "distanceM": 7600, "speed": 675, "hazardMix": "High-Speed Twin Traffic + Oil" },
+    { "stage": 9, "name": "Scorched Caldera", "distanceM": 9000, "speed": 720, "hazardMix": "Dense Barricade Slalom" },
+    { "stage": 10, "name": "Apex Horizon Finals", "distanceM": 10600, "speed": 765, "hazardMix": "All Hazards -> Rally Cup Complete + Endless Horizon" }
+  ],
+  "metaUpgrades": [
+    { "id": "engineSpeed", "name": "Turbo V8 Engine", "maxLevel": 8, "costs": [35, 75, 140, 240, 390, 620, 950, 1400], "effect": "+7% top speed & distance score per level" },
+    { "id": "driftCharge", "name": "Apex Drift Tires", "maxLevel": 6, "costs": [40, 85, 160, 280, 460, 740], "effect": "+18% drift & near-miss Nitro charge rate" },
+    { "id": "nitroSurge", "name": "Canyon Nitro Core", "maxLevel": 6, "costs": [45, 95, 180, 320, 520, 850], "effect": "Longer Nitro Surge duration & stronger smash boost" },
+    { "id": "bumperArmor", "name": "Roll-Cage Bumper", "maxLevel": 5, "costs": [55, 120, 240, 450, 820], "effect": "+1 hit shield per run (absorbs rock/rover crash)" },
+    { "id": "coinMagnet", "name": "Cell Magnet", "maxLevel": 6, "costs": [35, 80, 150, 260, 430, 700], "effect": "Wider Golden Cell pull radius & +15% coin value" }
+  ],
+  "monetization": {
+    "interstitialPolicy": {
+      "naturalTransitionsOnly": true,
+      "cooldownSec": 90,
+      "skipFirstRun": true,
+      "postIncrementGuard": "runsCompleted <= 1 && sessionRunsCompleted <= 1",
+      "postRewardedGraceSec": 45
+    },
+    "rewardedPlacements": [
+      {
+        "rewardId": "revive_pit_repair_v1",
+        "label": "Pit Repair & Shield (Ad)",
+        "trigger": "Once per run upon crash",
+        "reward": "Restores car with 3s invulnerability + fresh shield + clears nearby road",
+        "unblockedAlternative": "Continue (Finish Run) button of equal size"
+      },
+      {
+        "rewardId": "double_race_coins_v1",
+        "label": "2x Rally Coins (Ad)",
+        "trigger": "Post-run Summary screen",
+        "reward": "Doubles all Rally Coins earned in the run",
+        "unblockedAlternative": "Race Again & Garage buttons always unblocked"
+      },
+      {
+        "rewardId": "nitro_launch_v1",
+        "label": "Full Nitro Launch (Ad)",
+        "trigger": "Title / Garage launch option",
+        "reward": "Starts next race with 100% Nitro Gauge & 2x opening boost",
+        "unblockedAlternative": "Free RACE button always primary"
+      }
+    ]
+  },
+  "accessibility": {
+    "wcagContrast": "AA",
+    "playableWithoutSound": true,
+    "agiTags": [
+      "Playable Without Sound",
+      "Clear Text",
+      "High Contrast Visuals",
+      "Reduced Motion",
+      "Pause Anytime",
+      "Full Keyboard Support",
+      "Touch and Mouse Friendly"
+    ]
+  },
+  "storeLocalizations": {
+    "en": {
+      "title": "Drift Canyon",
+      "shortDescription": "Carve red-rock apex drifts, fire Nitro Surge, and conquer 10 Desert Rally stages.",
+      "description": "Tear across sun-baked canyon highways in Drift Canyon, an instant-play obstacle drift racer. Weave past desert boulders, oil slicks, and rival convoy rigs with touch, mouse, or keyboard; charge Snap-Nitro with razor-close near-misses; smash barricades during Canyon Surge; evolve 5 rally chassis in the Garage; conquer all 10 Desert Cup stages; and climb Endless Horizon Prestige."
+    },
+    "es": {
+      "title": "Drift Canyon",
+      "shortDescription": "Derrapa en cañones rojizos, activa Nitro y conquista 10 etapas del Rally del Desierto.",
+      "description": "Recorre autopistas desérticas en Drift Canyon, un frenético juego de derrapes y obstáculos. Esquiva rocas, manchas de aceite y convoyes rivales, carga tu Nitro con roces extremos, destruye barricadas, mejora 5 chasis en el Garaje y conquista las 10 etapas hasta el Prestigio Infinito."
+    },
+    "pt": {
+      "title": "Drift Canyon",
+      "shortDescription": "Faça drifts no cânion, dispare Nitro e vença 10 etapas do Rally do Deserto.",
+      "description": "Acelere por rodovias no deserto em Drift Canyon, um racer arcade de drift e obstáculos. Desvie de rochas, óleo e comboios, carregue o Nitro com ultrapassagens rentes, quebre barreiras, evolua 5 chassis na Garagem e conquiste as 10 etapas até o Prestígio Infinito."
+    },
+    "fr": {
+      "title": "Drift Canyon",
+      "shortDescription": "Enchaînez les drifts en canyon, lancez le Nitro et domptez 10 étapes du Rallye.",
+      "description": "Foncez sur les routes désertiques de Drift Canyon, un jeu de course et de drift instantané. Esquivez rochers, flaques d’huile et convois, chargez votre Nitro en frôlant les obstacles, pulvérisez les barricades, faites évoluer 5 châssis au Garage et relevez les 10 étapes."
+    },
+    "de": {
+      "title": "Drift Canyon",
+      "shortDescription": "Drifte durch rote Canyons, zünde Nitro und meistere 10 Wüsten-Rallye-Etappen.",
+      "description": "Rase in Drift Canyon über sonnenverbrannte Wüstenpisten. Weiche Felsen, Ölflecken und Konvois aus, lade Nitro durch knappe Manöver auf, durchbrich Barrikaden im Canyon-Surge, entwickle 5 Chassis in der Garage und erobere alle 10 Etappen."
+    },
+    "ja": {
+      "title": "Drift Canyon",
+      "shortDescription": "赤岩峡谷をドリフト疾走！ニトロ開放で砂漠ラリー10ステージを制覇しよう。",
+      "description": "灼熱の渓谷ハイウェイを駆け抜ける爽快ドリフト・障害物レース。岩やオイル、ライバル車両をかわしながらギリギリ通過でニトロを充電し、キャニオンサージでバリケードを粉砕！ガレージで5段階のラリーマシンへ進化させ、全10ステージとエンドレス制覇を目指そう。"
+    },
+    "ko": {
+      "title": "Drift Canyon",
+      "shortDescription": "붉은 협곡을 드리프트로 질주하고 니트로로 10개 사막 랠리를 정복하세요.",
+      "description": "태양빛 협곡 하이웨이를 질주하는 쾌감 드리프트 장애물 레이서입니다. 바위와 오일, 라이벌 트럭을 아슬아슬하게 스쳐 니트로를 충전하고, 캐니언 서지로 바리케이드를 돌파하며 5단계 랠리 차체를 진화시켜 10개 스테이지와 무한 프레스티지에 도전하세요."
+    }
+  }
+}
