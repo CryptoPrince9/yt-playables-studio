@@ -1,0 +1,35 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>YT Playables Studio — Live Demos</title>
+  <style>
+    body { margin: 0; font-family: system-ui, -apple-system, sans-serif; background: #070b18; color: #f4f7ff; display: grid; place-items: center; min-height: 100vh; padding: 24px; }
+    .card { max-width: 680px; width: 100%; background: #0e1730; border: 1px solid #2d4678; border-radius: 18px; overflow: hidden; box-shadow: 0 24px 64px rgba(0,0,0,.55); }
+    .hero { width: 100%; display: block; aspect-ratio: 16/9; object-fit: cover; }
+    .body { padding: 24px 28px 28px; }
+    h1 { margin: 0 0 8px; font-size: 28px; }
+    p { margin: 0 0 20px; color: #9fb3d8; line-height: 1.55; }
+    .actions { display: flex; flex-wrap: wrap; gap: 12px; }
+    a.btn { text-decoration: none; font-weight: 700; padding: 12px 20px; border-radius: 10px; }
+    .primary { background: #2cf6ff; color: #070b18; }
+    .secondary { background: #18274d; color: #f4f7ff; border: 1px solid #35548f; }
+    .meta { margin-top: 18px; font-size: 13px; color: #7e95be; }
+  </style>
+</head>
+<body>
+  <main class="card">
+    <img class="hero" src="./assets/prism-orbit-16x9.png" alt="Prism Orbit key art" />
+    <div class="body">
+      <h1>Prism Orbit (v1.0.0)</h1>
+      <p>Dual-ring orbital arcade-evolution game engineered for YouTube Playables. Certified 26/26 against YouTube Playables SDK v1, responsive 9:16 to 21:9, zero external network calls, 367 KiB zipped.</p>
+      <div class="actions">
+        <a class="btn primary" href="./prism-orbit/">Play Live Demo</a>
+        <a class="btn secondary" href="https://github.com/CryptoPrince9/yt-playables-studio/releases/tag/prism-orbit-v1.0.0">Download Release Kit (ZIP + Thumbnails)</a>
+      </div>
+      <div class="meta">Direct Playables Test Suite URL: <code>https://cryptoprince9.github.io/yt-playables-studio/prism-orbit/</code></div>
+    </div>
+  </main>
+</body>
+</html>

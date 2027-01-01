@@ -1,0 +1,48 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta
+      name="viewport"
+      content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover"
+    />
+    <title>Prism Orbit</title>
+    <!-- MUST load YouTube Playables SDK as a plain blocking script before ANY game code -->
+    <script src="https://www.youtube.com/game_api/v1"></script>
+    <style>
+      *, *::before, *::after {
+        box-sizing: border-box;
+        margin: 0;
+        padding: 0;
+      }
+      html, body {
+        width: 100%;
+        height: 100%;
+        overflow: hidden;
+        background: #0d1321;
+        touch-action: none;
+        user-select: none;
+        -webkit-user-select: none;
+        -webkit-tap-highlight-color: transparent;
+        font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      }
+      #game-root {
+        width: 100vw;
+        height: 100vh;
+        height: 100dvh;
+        position: relative;
+        overflow: hidden;
+      }
+      #game-root canvas {
+        display: block;
+        width: 100% !important;
+        height: 100% !important;
+      }
+    </style>
+    <script type="module" crossorigin src="./assets/app-d-x7zO7l.js"></script>
+    <link rel="modulepreload" crossorigin href="./assets/chunk-engine-phaser-DIUF0PZB.js">
+  </head>
+  <body>
+    <div id="game-root" role="application" aria-label="Prism Orbit"></div>
+  </body>
+</html>
