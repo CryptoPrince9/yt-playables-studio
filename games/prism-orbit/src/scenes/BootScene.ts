@@ -72,7 +72,7 @@ export class BootScene extends Phaser.Scene {
       this.scale.off('resize', this.handleResize, this);
     });
 
-    // Notify YouTube Playables SDK immediately once initial live frame is drawn
+    // Idempotent safety call (main.ts already fires notifyFirstFrameReady before Phaser mounts)
     this.services.bridge.notifyFirstFrameReady();
 
     void this.initializeAndLaunch();
@@ -80,7 +80,7 @@ export class BootScene extends Phaser.Scene {
 
   private async initializeAndLaunch(): Promise<void> {
     try {
-      await this.services.bridge.initialize();
+      await this.services.initPromise;
       this.services.i18n.setLocale(this.services.bridge.currentLocale);
     } catch {
       this.services.bridge.logWarning();

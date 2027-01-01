@@ -19,7 +19,7 @@
         width: 100%;
         height: 100%;
         overflow: hidden;
-        background: #0d1321;
+        background: #070b18;
         touch-action: none;
         user-select: none;
         -webkit-user-select: none;
@@ -38,10 +38,85 @@
         width: 100% !important;
         height: 100% !important;
       }
+      #boot-splash {
+        position: fixed;
+        inset: 0;
+        z-index: 20;
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        justify-content: center;
+        gap: 18px;
+        background: radial-gradient(circle at 50% 44%, #101935 0%, #070b18 72%);
+        color: #f4f7ff;
+        pointer-events: none;
+      }
+      #boot-splash .splash-emblem {
+        width: clamp(92px, 24vmin, 140px);
+        height: clamp(92px, 24vmin, 140px);
+        filter: drop-shadow(0 0 18px rgba(44, 246, 255, 0.45));
+        animation: splash-pulse 2.2s ease-in-out infinite;
+      }
+      #boot-splash .splash-title {
+        font-size: clamp(24px, 6.4vmin, 42px);
+        font-weight: 800;
+        letter-spacing: 0.16em;
+        color: #f4f7ff;
+        text-shadow: 0 2px 16px rgba(44, 246, 255, 0.35);
+      }
+      #boot-splash .splash-bar-track {
+        width: clamp(160px, 44vmin, 240px);
+        height: 6px;
+        border-radius: 999px;
+        background: rgba(45, 70, 120, 0.45);
+        border: 1px solid rgba(44, 246, 255, 0.35);
+        overflow: hidden;
+      }
+      #boot-splash .splash-bar-fill {
+        width: 45%;
+        height: 100%;
+        border-radius: 999px;
+        background: linear-gradient(90deg, #2cf6ff, #ffe066, #ffb830);
+        animation: splash-load 1.15s ease-in-out infinite;
+      }
+      #boot-splash .splash-label {
+        font-size: 12px;
+        font-weight: 700;
+        letter-spacing: 0.22em;
+        color: #2cf6ff;
+        opacity: 0.9;
+      }
+      @keyframes splash-pulse {
+        0%, 100% { transform: scale(1); }
+        50% { transform: scale(1.05); }
+      }
+      @keyframes splash-load {
+        0% { transform: translateX(-110%); }
+        100% { transform: translateX(240%); }
+      }
     </style>
   </head>
   <body>
     <div id="game-root" role="application" aria-label="Prism Orbit"></div>
+    <div id="boot-splash" aria-live="polite">
+      <svg class="splash-emblem" viewBox="0 0 128 128" aria-hidden="true">
+        <circle cx="64" cy="64" r="56" fill="none" stroke="#ffb830" stroke-opacity="0.7" stroke-width="2.4" />
+        <circle cx="64" cy="64" r="36" fill="none" stroke="#2cf6ff" stroke-opacity="0.82" stroke-width="2" stroke-dasharray="6 5" />
+        <polygon points="64,20 96,42 96,86 64,108 32,86 32,42" fill="#0e1730" stroke="#9b5cff" stroke-width="2.2" />
+        <polygon points="64,26 90,45 64,64" fill="#2cf6ff" fill-opacity="0.92" />
+        <polygon points="64,26 38,45 64,64" fill="#f4f7ff" fill-opacity="0.95" />
+        <polygon points="90,45 90,83 64,64" fill="#ffb830" fill-opacity="0.9" />
+        <polygon points="38,45 38,83 64,64" fill="#9b5cff" fill-opacity="0.88" />
+        <polygon points="90,83 64,102 64,64" fill="#ffe066" fill-opacity="0.88" />
+        <polygon points="38,83 64,102 64,64" fill="#1888ba" fill-opacity="0.92" />
+        <polygon points="64,46 78,64 64,82 50,64" fill="#ffffff" fill-opacity="0.95" />
+        <circle cx="120" cy="64" r="5.5" fill="#ffb830" />
+        <polygon points="28,64 34,58 40,64 34,70" fill="#2cf6ff" />
+      </svg>
+      <div class="splash-title">PRISM ORBIT</div>
+      <div class="splash-bar-track"><div class="splash-bar-fill"></div></div>
+      <div class="splash-label">LOADING...</div>
+    </div>
     <script type="module" src="./src/main.ts"></script>
   </body>
 </html>

@@ -30,7 +30,63 @@ class PlayablesPhaserGame extends Phaser.Game {
   }
 }
 
-function bootstrap(): void {
+/**
+ * Waits until the game mount element has non-zero layout dimensions.
+ * Crucial for Google's YouTube Playables host, which keeps the game <iframe>
+ * at `display: none` (0x0 container, suspended rAF) until `firstFrameReady()` fires.
+ */
+function waitForNonZeroContainer(el: HTMLElement | null, maxWaitMs = 600): Promise<void> {
+  if (!el || (el.clientWidth > 0 && el.clientHeight > 0)) {
+    return Promise.resolve();
+  }
+
+  return new Promise<void>((resolve) => {
+    let settled = false;
+    let pollTimer: number | null = null;
+    let fallbackTimer: number | null = null;
+    let observer: ResizeObserver | null = null;
+
+    const done = (): void => {
+      if (settled) return;
+      settled = true;
+      if (observer) {
+        observer.disconnect();
+        observer = null;
+      }
+      if (pollTimer !== null) {
+        window.clearTimeout(pollTimer);
+        pollTimer = null;
+      }
+      if (fallbackTimer !== null) {
+        window.clearTimeout(fallbackTimer);
+        fallbackTimer = null;
+      }
+      resolve();
+    };
+
+    const checkSize = (): void => {
+      if (el.clientWidth > 0 && el.clientHeight > 0) {
+        done();
+      } else if (!settled) {
+        pollTimer = window.setTimeout(checkSize, 30);
+      }
+    };
+
+    if (typeof ResizeObserver !== 'undefined') {
+      observer = new ResizeObserver(() => {
+        if (el.clientWidth > 0 && el.clientHeight > 0) {
+          done();
+        }
+      });
+      observer.observe(el);
+    }
+
+    pollTimer = window.setTimeout(checkSize, 30);
+    fallbackTimer = window.setTimeout(done, maxWaitMs);
+  });
+}
+
+async function bootstrap(): Promise<void> {
   const bridge = new YTGameBridge<PrismSaveData>({
     gameSlug: GAME_SLUG,
     defaultSave: DEFAULT_PRISM_SAVE,
@@ -40,7 +96,24 @@ function bootstrap(): void {
 
   const audio = new ProceduralAudioEngine(bridge as unknown as YTGameBridge<BaseSaveData>);
   const i18n = createPrismI18n();
-  const services: GameServices = { bridge, audio, i18n };
+
+  // Start SDK initialization (getLanguage + loadData) immediately without waiting on rAF
+  const initPromise = bridge.initialize().catch(() => {
+    bridge.logWarning();
+    return { save: bridge.save as PrismSaveData, locale: bridge.currentLocale };
+  });
+
+  // Notify firstFrameReady immediately once DOM #boot-splash exists — NEVER gate on rAF!
+  // This lets Google's YouTube Playables host unhide a `display: none` iframe cleanly.
+  window.setTimeout(() => {
+    bridge.notifyFirstFrameReady();
+  }, 0);
+
+  const services: GameServices = { bridge, audio, i18n, initPromise };
+
+  // Wait for host iframe to unhide (#game-root > 0x0) before creating WebGL/Canvas context
+  const mountEl = document.getElementById('game-root');
+  await waitForNonZeroContainer(mountEl, 600);
 
   const config: Phaser.Types.Core.GameConfig = {
     type: Phaser.AUTO,
@@ -83,4 +156,4 @@ function bootstrap(): void {
   new PlayablesPhaserGame(config);
 }
 
-bootstrap();
+void bootstrap();

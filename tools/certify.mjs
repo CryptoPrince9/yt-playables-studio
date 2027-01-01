@@ -537,6 +537,143 @@ async function runLiveAudit(distDir, screenshotsDir) {
       );
     }
 
+    // 9. Verify hidden-iframe (display: none) boot does NOT deadlock waiting on rAF
+    // Mirrors Google's live YouTube Playables Test Suite, which hides the game iframe until firstFrameReady().
+    await page.close();
+    const hiddenPage = await context.newPage();
+    let hiddenRes = {
+      firstFrameWhileHidden: false,
+      firstFrameMs: null,
+      gameReadyAfterUnhide: false,
+      gameReadyMs: null,
+      canvasW: 0,
+      canvasH: 0,
+      splashRemoved: false,
+      error: null,
+    };
+    try {
+      await hiddenPage.route('**/*', async (route) => {
+        const reqUrl = route.request().url();
+        if (reqUrl === `${url}/__studio_hidden_iframe_host.html`) {
+          await route.fulfill({
+            status: 200,
+            contentType: 'text/html; charset=utf-8',
+            body: `<!doctype html><html><body style="margin:0;background:#000"><iframe id="yt-frame" src="${url}/" style="display:none;width:390px;height:844px;border:0"></iframe></body></html>`,
+          });
+          return;
+        }
+        if (reqUrl === 'https://www.youtube.com/game_api/v1') {
+          await route.fulfill({
+            status: 200,
+            contentType: 'application/javascript; charset=utf-8',
+            body: mockScript,
+          });
+          return;
+        }
+        if (reqUrl.startsWith(url) || reqUrl.startsWith('data:') || reqUrl.startsWith('blob:')) {
+          await route.continue();
+          return;
+        }
+        await route.abort('blockedbyclient');
+      });
+
+      await hiddenPage.goto(`${url}/__studio_hidden_iframe_host.html`, {
+        waitUntil: 'domcontentloaded',
+        timeout: 15000,
+      });
+
+      hiddenRes = await hiddenPage.evaluate(async () => {
+        const frame = document.getElementById('yt-frame');
+        if (!frame || !frame.contentWindow) {
+          return {
+            firstFrameWhileHidden: false,
+            firstFrameMs: null,
+            gameReadyAfterUnhide: false,
+            gameReadyMs: null,
+            canvasW: 0,
+            canvasH: 0,
+            splashRemoved: false,
+            error: 'Missing iframe element',
+          };
+        }
+
+        const deadline1 = performance.now() + 2500;
+        let firstFrameMs = null;
+        while (performance.now() < deadline1) {
+          const audit = frame.contentWindow.__YTGAME_MOCK_CTRL__?.getAudit?.();
+          if (audit && audit.firstFrameReadyAt !== null) {
+            firstFrameMs = audit.firstFrameReadyAt;
+            break;
+          }
+          await new Promise((r) => setTimeout(r, 25));
+        }
+
+        if (firstFrameMs === null) {
+          return {
+            firstFrameWhileHidden: false,
+            firstFrameMs: null,
+            gameReadyAfterUnhide: false,
+            gameReadyMs: null,
+            canvasW: 0,
+            canvasH: 0,
+            splashRemoved: false,
+            error: 'firstFrameReady() did not fire while iframe had display:none (rAF deadlock)',
+          };
+        }
+
+        // Unhide iframe exactly as Google's Playables host does on firstFrameReady()
+        frame.style.display = 'block';
+
+        const deadline2 = performance.now() + 5000;
+        let gameReadyMs = null;
+        while (performance.now() < deadline2) {
+          const audit = frame.contentWindow.__YTGAME_MOCK_CTRL__?.getAudit?.();
+          if (audit && audit.gameReadyAt !== null) {
+            gameReadyMs = audit.gameReadyAt;
+            break;
+          }
+          await new Promise((r) => setTimeout(r, 40));
+        }
+
+        const doc = frame.contentDocument;
+        const canvas = doc?.querySelector('canvas');
+        const rect = canvas ? canvas.getBoundingClientRect() : null;
+        const splashRemoved = !doc?.getElementById('boot-splash');
+
+        return {
+          firstFrameWhileHidden: true,
+          firstFrameMs,
+          gameReadyAfterUnhide: gameReadyMs !== null,
+          gameReadyMs,
+          canvasW: rect ? Math.round(rect.width) : 0,
+          canvasH: rect ? Math.round(rect.height) : 0,
+          splashRemoved,
+          error: null,
+        };
+      });
+    } finally {
+      await hiddenPage.close();
+    }
+
+    const hiddenBootOk =
+      hiddenRes.firstFrameWhileHidden &&
+      hiddenRes.firstFrameMs !== null &&
+      hiddenRes.firstFrameMs < 2000 &&
+      hiddenRes.gameReadyAfterUnhide &&
+      hiddenRes.canvasW >= 300 &&
+      hiddenRes.canvasH >= 300 &&
+      hiddenRes.splashRemoved;
+
+    addCheck(
+      'hidden-iframe-first-frame-no-deadlock',
+      'MUST',
+      hiddenBootOk,
+      hiddenBootOk
+        ? `Hidden iframe unblocked cleanly: firstFrameReady=${hiddenRes.firstFrameMs} ms (while display:none), gameReady=${hiddenRes.gameReadyMs} ms, canvas=${hiddenRes.canvasW}x${hiddenRes.canvasH}, splashRemoved=${hiddenRes.splashRemoved}`
+        : `Hidden iframe boot failed: ${hiddenRes.error ?? JSON.stringify(hiddenRes)}`,
+      hiddenRes
+    );
+
     return {
       checks,
       sdkAudit: finalStats.audit,

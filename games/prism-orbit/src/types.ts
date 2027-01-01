@@ -173,4 +173,5 @@ export interface GameServices {
   bridge: YTGameBridge<PrismSaveData>;
   audio: ProceduralAudioEngine;
   i18n: I18nManager;
+  initPromise: Promise<{ save: PrismSaveData; locale: string }>;
 }

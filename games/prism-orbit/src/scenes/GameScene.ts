@@ -336,6 +336,9 @@ export class GameScene extends Phaser.Scene {
 
     this.enterTitleMode();
 
+    // Remove the HTML boot splash once the interactive Phaser canvas & title overlay are live
+    document.getElementById('boot-splash')?.remove();
+
     // Signal interactive readiness ONLY now that title play button & animated canvas are live
     this.bridge.notifyGameReady();
     this.bridge.setTelemetryState('mode', this.mode);

@@ -1,7 +1,7 @@
 # Submission Handoff Kit — Prism Orbit (v1.0.0)
 
-**Automated Pre-Certification Status:** `PASS` (26/26 checks passed, 0 MUST failures)
-**Bundle Archive:** `prism-orbit-v1.0.0-bundle.zip` (367.0 KiB zipped / 1585.1 KiB uncompressed)
+**Automated Pre-Certification Status:** `PASS` (27/27 checks passed, 0 MUST failures)
+**Bundle Archive:** `prism-orbit-v1.0.0-bundle.zip` (368.2 KiB zipped / 1589.0 KiB uncompressed)
 
 ---
 
