@@ -1,0 +1,21 @@
+{
+  "schemaVersion": "1.0.0",
+  "slug": "bloom-spire",
+  "stage": "optimize",
+  "ownerAgent": "liveops-optimizer",
+  "completedAt": "2027-01-01T18:34:00Z",
+  "auditSummary": "First-pass build passed 27/27 automated certification checks (including hidden-iframe display:none unblocking at 371ms) thanks to our 9 accumulated studio skills. Visual inspection across 9:16, 1:1, 16:9, and 21:9 identified 3 layout polish opportunities that were patched and re-verified.",
+  "appliedPatches": [
+    "Scaled portrait/square Bloom Spire landmark height cleanly (`(spireH - 12) / 198`) to leave generous sky clearance below the Spire Radiance progress bar.",
+    "Clamped the bottom zero-text FTUE hint pill (`Math.min(viewH - 80, ...)`) so 1:1 square viewports maintain crisp margin above the SPROUT/BENCH/CODEX/COMPOST action bar.",
+    "Snapped the 7-hex hero honeycomb inside `artifacts/thumbnail-art.html` to exact mathematically flush pointy-top axial coordinates (`R=78, dx=135, dy=117`) for razor-sharp 16:9, 1:1, 9:16, and 4:5 store thumbnails."
+  ],
+  "retentionAndMonetizationGuardrailsVerified": {
+    "firstShipmentInterstitialSkipped": true,
+    "postIncrementGuard": "shipmentsCompleted <= 1 && sessionShipmentsCompleted <= 1",
+    "deferredDay1WelcomeTokens": 45,
+    "rewardedOptInPlacements": 4,
+    "freeCompostValveAlwaysAvailable": true,
+    "incrementalPrestigePlaytimeDelta": true
+  }
+}

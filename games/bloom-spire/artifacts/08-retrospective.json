@@ -1,0 +1,24 @@
+{
+  "schemaVersion": "1.0.0",
+  "slug": "bloom-spire",
+  "title": "Bloom Spire",
+  "stage": "learn",
+  "ownerAgent": "skill-librarian",
+  "completedAt": "2027-01-01T18:35:00Z",
+  "firstPassCertificationResult": "PASS (27/27 checks on very first run — 0 MUST failures, 0 SHOULD warnings)",
+  "compoundingSkillProof": {
+    "skillsInheritedFromGame1": [
+      "phaser-yt-visibility-isolation",
+      "yt-playables-monetization-qa-guards",
+      "yt-playables-hidden-iframe-boot"
+    ],
+    "impactMeasured": "Zero certification rejections on Build #1 (compared to 3 QA tickets + 1 Google Test Suite hidden-iframe deadlock on Game #1). Hidden-iframe firstFrameReady fired cleanly in 371ms on the first attempt."
+  },
+  "keyLearnings": [
+    "Pointy-top axial hexagonal grids (R radius, dx = R*sqrt(3), dy = 1.5*R) scale cleanly from 390px mobile portrait to 1680px desktop ultrawide while giving tactile >=48px tap targets across all 19 hexes.",
+    "Daylight warm conservatory palettes (terracotta, limestone cream, sunlit turquoise, emerald, marigold) cleanly diversify a Playables portfolio alongside dark sci-fi arcade titles while preserving WCAG AA legibility.",
+    "For procedural vertical landmark widgets rendered above a hex tray in 9:16/1:1 portrait viewports, always compute landmark scale from exact stacked tier pixel height (`(bandH - margin) / totalUnscaledH`) rather than an arbitrary divisor so the crown finial never touches top HUD bars."
+  ],
+  "newSkillsPublished": [],
+  "existingSkillsVerifiedCount": 9
+}

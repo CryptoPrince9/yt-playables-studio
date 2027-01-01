@@ -1,0 +1,196 @@
+<!doctype html>
+<html lang="en" data-aspect="16:9">
+<head>
+  <meta charset="UTF-8" />
+  <style>
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    html, body {
+      width: 100vw;
+      height: 100vh;
+      overflow: hidden;
+      background: linear-gradient(180deg, #56b9c8 0%, #aee4e1 44%, #f8eed9 100%);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+    svg {
+      width: 100%;
+      height: 100%;
+      display: block;
+    }
+  </style>
+</head>
+<body>
+  <!-- 100% logo-free, text-free, zero-external-URL procedural sunlit botanical conservatory artwork -->
+  <svg id="art" viewBox="0 0 1600 900" preserveAspectRatio="xMidYMid slice" xmlns="http://www.w3.org/2000/svg">
+    <defs>
+      <linearGradient id="sky" x1="0" y1="0" x2="0" y2="1">
+        <stop offset="0%" stop-color="#4EB3C4" />
+        <stop offset="48%" stop-color="#B5E8E3" />
+        <stop offset="100%" stop-color="#FAF0DB" />
+      </linearGradient>
+      <linearGradient id="sunbeam" x1="0.2" y1="0" x2="0.8" y2="1">
+        <stop offset="0%" stop-color="#FFF5B8" stop-opacity="0.72" />
+        <stop offset="55%" stop-color="#F6B926" stop-opacity="0.26" />
+        <stop offset="100%" stop-color="#F6B926" stop-opacity="0.0" />
+      </linearGradient>
+      <radialGradient id="sunGlow" cx="50%" cy="50%" r="50%">
+        <stop offset="0%" stop-color="#FFFBE0" stop-opacity="1" />
+        <stop offset="45%" stop-color="#FFD45A" stop-opacity="0.55" />
+        <stop offset="100%" stop-color="#F6B926" stop-opacity="0" />
+      </radialGradient>
+      <linearGradient id="glass" x1="0" y1="0" x2="1" y2="1">
+        <stop offset="0%" stop-color="#F0FFFF" stop-opacity="0.95" />
+        <stop offset="100%" stop-color="#9BE2E0" stop-opacity="0.82" />
+      </linearGradient>
+      <filter id="softGlow" x="-30%" y="-30%" width="160%" height="160%">
+        <feGaussianBlur stdDeviation="12" result="blur" />
+        <feMerge>
+          <feMergeNode in="blur" />
+          <feMergeNode in="SourceGraphic" />
+        </feMerge>
+      </filter>
+    </defs>
+
+    <!-- Sunlit Sky & Morning Clouds -->
+    <rect width="1600" height="900" fill="url(#sky)" />
+    <circle cx="310" cy="150" r="240" fill="url(#sunGlow)" />
+    <g fill="#FFFFFF" opacity="0.62">
+      <ellipse cx="240" cy="700" rx="340" ry="95" />
+      <ellipse cx="1360" cy="690" rx="360" ry="105" />
+      <ellipse cx="810" cy="780" rx="560" ry="130" />
+      <ellipse cx="1220" cy="210" rx="220" ry="52" opacity="0.45" />
+      <ellipse cx="420" cy="240" rx="190" ry="44" opacity="0.4" />
+    </g>
+
+    <!-- Ascending Floating Glasshouse Bloom Spire (Background Centerpiece) -->
+    <g transform="translate(800, 410)">
+      <!-- Plinth -->
+      <rect x="-220" y="70" width="440" height="40" rx="18" fill="#C97B53" stroke="#8F4F32" stroke-width="7" />
+      <!-- Wing 1 -->
+      <rect x="-185" y="-12" width="370" height="82" rx="16" fill="url(#glass)" stroke="#D99B26" stroke-width="6" />
+      <!-- Wing 2 -->
+      <rect x="-148" y="-92" width="296" height="80" rx="16" fill="url(#glass)" stroke="#D99B26" stroke-width="6" />
+      <!-- Wing 3 -->
+      <rect x="-112" y="-168" width="224" height="76" rx="16" fill="url(#glass)" stroke="#D99B26" stroke-width="6" />
+      <!-- Wing 4 -->
+      <rect x="-76" y="-238" width="152" height="70" rx="16" fill="url(#glass)" stroke="#F6B926" stroke-width="6" />
+      <!-- Crown Glass Dome -->
+      <path d="M-68 -238 C-68 -315 68 -315 68 -238 Z" fill="url(#glass)" stroke="#F6B926" stroke-width="6" />
+      <circle cx="0" cy="-312" r="24" fill="#F6B926" stroke="#FFFFFF" stroke-width="6" filter="url(#softGlow)" />
+      <!-- Lush interior blooms -->
+      <g opacity="0.82">
+        <circle cx="-110" cy="36" r="26" fill="#2D9E64" />
+        <circle cx="110" cy="36" r="26" fill="#2D9E64" />
+        <circle cx="0" cy="34" r="22" fill="#E85D75" />
+        <circle cx="-72" cy="-48" r="22" fill="#52B788" />
+        <circle cx="72" cy="-48" r="22" fill="#F6B926" />
+        <circle cx="0" cy="-124" r="24" fill="#E85D75" />
+        <circle cx="0" cy="-198" r="20" fill="#F6B926" />
+      </g>
+    </g>
+
+    <!-- Diagonal Volumetric Golden Sunbeam Cone -->
+    <polygon points="180,0 590,0 1070,900 540,900" fill="url(#sunbeam)" />
+
+    <!-- Foreground Terracotta Hexagonal Terrarium Tray -->
+    <g transform="translate(800, 625)">
+      <!-- Tray Base -->
+      <polygon points="0,-210 340,-105 340,105 0,210 -340,105 -340,-105" fill="#8F4F32" opacity="0.28" transform="translate(0, 18)" />
+      <polygon points="0,-206 334,-103 334,103 0,206 -334,103 -334,-103" fill="#C97B53" stroke="#8F4F32" stroke-width="10" />
+      <polygon points="0,-186 302,-93 302,93 0,186 -302,93 -302,-93" fill="#FAF0DC" stroke="#F6B926" stroke-width="5" />
+
+      <!-- 7 Mathematically Flush Pointy-Top Honeycomb Sockets (R=78, dx=135, dy=117) -->
+      <g stroke="#8F4F32" stroke-width="5">
+        <!-- Center (0,0) Sunbeam Hex -->
+        <polygon points="0,-78 67.5,-39 67.5,39 0,78 -67.5,39 -67.5,-39" fill="#FFF0A8" stroke="#F6B926" stroke-width="7" />
+        <!-- Right (135,0) -->
+        <polygon points="135,-78 202.5,-39 202.5,39 135,78 67.5,39 67.5,-39" fill="#F6E5C9" />
+        <!-- Left (-135,0) -->
+        <polygon points="-135,-78 -67.5,-39 -67.5,39 -135,78 -202.5,39 -202.5,-39" fill="#F6E5C9" />
+        <!-- Top-Right (67.5,-117) -->
+        <polygon points="67.5,-195 135,-156 135,-78 67.5,-39 0,-78 0,-156" fill="#F6E5C9" />
+        <!-- Top-Left (-67.5,-117) -->
+        <polygon points="-67.5,-195 0,-156 0,-78 -67.5,-39 -135,-78 -135,-156" fill="#F6E5C9" />
+        <!-- Bottom-Right (67.5,117) -->
+        <polygon points="67.5,39 135,78 135,156 67.5,195 0,156 0,78" fill="#F6E5C9" />
+        <!-- Bottom-Left (-67.5,117) -->
+        <polygon points="-67.5,39 0,78 0,156 -67.5,195 -135,156 -135,78" fill="#F6E5C9" />
+      </g>
+
+      <!-- Center Hero: Tier-10 Solar World-Tree bathed in Sunbeam -->
+      <g transform="translate(0, 4)" filter="url(#softGlow)">
+        <circle cx="0" cy="-10" r="56" fill="#F6B926" opacity="0.34" />
+        <rect x="-10" y="6" width="20" height="36" rx="5" fill="#8F4F32" />
+        <circle cx="-26" cy="-8" r="24" fill="#2D9E64" stroke="#165232" stroke-width="4" />
+        <circle cx="26" cy="-8" r="24" fill="#2D9E64" stroke="#165232" stroke-width="4" />
+        <circle cx="0" cy="-30" r="29" fill="#F6B926" stroke="#B57308" stroke-width="4" />
+        <circle cx="0" cy="-31" r="15" fill="#FFFBE0" />
+      </g>
+
+      <!-- Left Hex (-135, 0): Coral Lantern Lotus -->
+      <g transform="translate(-135, 0)">
+        <circle cx="0" cy="0" r="38" fill="#E85D75" stroke="#8C2338" stroke-width="4" />
+        <circle cx="0" cy="0" r="23" fill="#FF99AC" />
+        <circle cx="0" cy="0" r="13" fill="#FFE37D" stroke="#B86E00" stroke-width="3" />
+      </g>
+
+      <!-- Right Hex (135, 0): Turquoise Crystal Grove -->
+      <g transform="translate(135, 4)">
+        <polygon points="0,-42 20,-8 13,30 -13,30 -20,-8" fill="#32C5C9" stroke="#135E70" stroke-width="4" />
+        <polygon points="-22,-20 -7,0 -11,28 -28,24" fill="#7FF5F8" stroke="#135E70" stroke-width="3.5" />
+        <polygon points="22,-20 28,24 11,28 7,0" fill="#24A8C4" stroke="#135E70" stroke-width="3.5" />
+      </g>
+
+      <!-- Top-Left Hex (-67.5, -117): Emerald Twin Sprout -->
+      <g transform="translate(-67.5, -117)">
+        <ellipse cx="-18" cy="-2" rx="22" ry="13" transform="rotate(-24 -18 -2)" fill="#2D9E64" stroke="#165232" stroke-width="3.5" />
+        <ellipse cx="18" cy="-6" rx="22" ry="13" transform="rotate(24 18 -6)" fill="#52C482" stroke="#165232" stroke-width="3.5" />
+      </g>
+
+      <!-- Top-Right Hex (67.5, -117): Golden Marigold -->
+      <g transform="translate(67.5, -117)">
+        <circle cx="0" cy="0" r="30" fill="#F4A226" stroke="#A65B08" stroke-width="4" />
+        <circle cx="0" cy="0" r="18" fill="#FFD25A" />
+        <circle cx="0" cy="0" r="9" fill="#C95A18" />
+      </g>
+
+      <!-- Bottom-Left Hex (-67.5, 117): Royal Orchid -->
+      <g transform="translate(-67.5, 117)">
+        <circle cx="0" cy="0" r="30" fill="#B84A98" stroke="#631B50" stroke-width="4" />
+        <circle cx="0" cy="0" r="14" fill="#F6B926" />
+        <circle cx="0" cy="0" r="6" fill="#FFFFFF" />
+      </g>
+
+      <!-- Bottom-Right Hex (67.5, 117): Crystal Dewdrop -->
+      <g transform="translate(67.5, 117)">
+        <path d="M0 -30 C24 -4 26 24 0 28 C-26 24 -24 -4 0 -30 Z" fill="#3CD3D8" stroke="#125E69" stroke-width="4" />
+        <ellipse cx="-7" cy="-2" rx="5" ry="10" fill="#FFFFFF" opacity="0.85" />
+      </g>
+    </g>
+
+    <!-- Floating Golden Pollen Sparkles -->
+    <g fill="#FFF9D6" filter="url(#softGlow)">
+      <circle cx="520" cy="280" r="7" />
+      <circle cx="1060" cy="310" r="8" />
+      <circle cx="620" cy="480" r="6" />
+      <circle cx="990" cy="460" r="7" />
+      <circle cx="800" cy="180" r="9" />
+    </g>
+  </svg>
+  <script>
+    // Adapt SVG viewBox cleanly to 16:9, 1:1, 9:16, 4:5 while keeping centerpiece crisp & centered
+    function syncViewBox() {
+      const a = document.documentElement.dataset.aspect || '16:9';
+      const svg = document.getElementById('art');
+      if (a === '9:16') svg.setAttribute('viewBox', '460 0 680 900');
+      else if (a === '4:5') svg.setAttribute('viewBox', '410 0 780 900');
+      else if (a === '1:1') svg.setAttribute('viewBox', '350 0 900 900');
+      else svg.setAttribute('viewBox', '0 0 1600 900');
+    }
+    const mo = new MutationObserver(syncViewBox);
+    mo.observe(document.documentElement, { attributes: true, attributeFilter: ['data-aspect'] });
+    syncViewBox();
+  </script>
+</body>
+</html>

@@ -1,0 +1,64 @@
+{
+  "schemaVersion": 1,
+  "slug": "bloom-spire",
+  "version": "1.0.0",
+  "defaultLanguage": "en",
+  "genre": "Simulation",
+  "subGenre": "Cozy Hex-Board Botanical Merge-Evolution Tycoon",
+  "monetizationSettings": {
+    "preRollAds": true,
+    "interstitialAds": true,
+    "rewardedAds": true,
+    "rewardIds": [
+      "double_shipment_tokens_v1",
+      "sunburst_rush_boost_v1",
+      "mystery_bloom_crate_v1",
+      "garden_tidy_boost_v1"
+    ],
+    "inAppPurchases": false,
+    "thirdPartyAdSdks": false
+  },
+  "localizations": {
+    "en": {
+      "title": "Bloom Spire",
+      "shortDescription": "Merge sunlit blooms on a hex tray, catch golden sunbeams, and grow your floating Spire.",
+      "description": "Cultivate a sunlit floating glasshouse in Bloom Spire, a tactile hexagonal merge-evolution and cozy botanical tycoon game. Tap the recharging Brass Sun-Sprinkler to sprout Dewdrops, merge across 10 radiant botanical tiers up to the Solar World-Tree, time merges inside drifting Golden Sunbeams for 2x and 4x Solar Blooms, trigger 6-neighbor Cross-Pollination ripples and 3-Way Chain-Blooms, fulfill icon-only Conservatory Shipments across 6 rising Wings, and ascend into Endless Sky-Garden Prestige."
+    },
+    "es": {
+      "title": "Bloom Spire",
+      "shortDescription": "Fusiona flores en un tablero hexagonal, atrapa rayos dorados y eleva tu invernadero.",
+      "description": "Cultiva un invernadero flotante iluminado por el sol en Bloom Spire, un relajante juego hexagonal de fusión y evolución botánica. Toca el aspersor solar recargable para brotar gotas de rocío, evoluciona 10 especies hasta el Árbol Solar, fusiona dentro de rayos dorados para Floraciones Solares x2 y x4, activa polinizaciones en cadena y construye 6 alas de cristal hasta el Prestigio Infinito."
+    },
+    "pt": {
+      "title": "Bloom Spire",
+      "shortDescription": "Combine flores em um tabuleiro hexagonal, pegue raios dourados e erga sua estufa.",
+      "description": "Cultive uma estufa flutuante ensolarada em Bloom Spire, um jogo tátil de fusão hexagonal e evolução botânica. Toque no regador solar contínuo, evolua 10 níveis botânicos até a Árvore Solar, combine dentro de raios dourados para Florações Solares 2x e 4x, ative polinizações em cadeia e construa 6 alas luminosas até o Prestígio Infinito."
+    },
+    "fr": {
+      "title": "Bloom Spire",
+      "shortDescription": "Fusionnez des fleurs hexagonales, captez les rayons dorés et élevez votre verrière.",
+      "description": "Cultivez une serre flottante ensoleillée dans Bloom Spire, un jeu apaisant de fusion hexagonale et d'évolution botanique. Activez l'arrosoir solaire, faites évoluer 10 paliers floraux jusqu'à l'Arbre Solaire, fusionnez dans les rayons dorés pour des Floraisons Solaires x2 et x4, déclenchez la pollinisation croisée et bâtissez 6 ailes jusqu'au Prestige Infini."
+    },
+    "de": {
+      "title": "Bloom Spire",
+      "shortDescription": "Verschmelze Sonnenblüten auf Sechsecken, nutze Sonnenstrahlen und baue den Turm.",
+      "description": "Pflege ein schwebendes Gewächshaus in Bloom Spire, einem entspannenden Sechseck-Merge- und Botanik-Aufbauspiel. Nutze den stetigen Sonnensprenger, entwickle 10 Pflanzenstufen bis zum Sonnen-Weltenbaum, kombiniere in wandernden Sonnenstrahlen für 2x- und 4x-Sonnenblüten, löse Bestäubungsketten aus und errichte 6 gläserne Flügel bis ins Endlos-Prestige."
+    },
+    "ja": {
+      "title": "Bloom Spire",
+      "shortDescription": "六角トレイで花を合体させ、光の筋で2倍開花しながら空中温室を育てよう。",
+      "description": "陽だまりの空中温室を育てる六角マージ＆ボタニカル育成ゲーム。自動で潤う太陽スプリンクラーから雫を生み出し、10段階の植物を太陽世界樹まで進化させましょう。移動する黄金の陽光マスで2倍・4倍ソーラーブルームを発動し、隣接6マスの受粉連鎖で6つの温室ウィングとエンドレス・プレステージへ挑めます。"
+    },
+    "ko": {
+      "title": "Bloom Spire",
+      "shortDescription": "육각 보드에서 꽃을 합치고 황금 햇살 보너스로 공중 온실 첨탑을 키워보세요.",
+      "description": "햇살 가득한 공중 유리 온실을 가꾸는 육각 머지·식물 진화 타이쿤 게임입니다. 자동 충전되는 태양 스프링클러로 이슬을 피워 10단계 식물과 태양 세계수까지 진화시키세요. 이동하는 황금 햇살 칸에서 2배·4배 솔라 블룸을 터뜨리고 6방향 수분 연쇄로 6개 온실 윙과 무한 프레스티지에 도전하세요."
+    }
+  },
+  "complianceAssertions": {
+    "noLogosOrBrandingInThumbnailsOrText": true,
+    "noExternalLinksOrSharingPrompts": true,
+    "advertiserFriendlyContent": true,
+    "originalIpAndAssets": true
+  }
+}

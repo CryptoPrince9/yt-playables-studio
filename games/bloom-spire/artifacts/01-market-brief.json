@@ -1,0 +1,306 @@
+{
+  "schemaVersion": "1.0.0",
+  "slug": "bloom-spire",
+  "title": "Bloom Spire",
+  "stage": "research",
+  "ownerAgent": "market-researcher",
+  "generatedAt": "2027-01-01T14:53:00Z",
+  "targetGenre": "Hypercasual Simulation & Merge",
+  "subGenre": "Tactile Hex-Board Merge-Evolution / Cozy Botanical Tycoon",
+  "whyNow": {
+    "summary": "YouTube Playables monetizes 100% through built-in YouTube Ads (55% net AdSense share; automatic pre-roll, natural-transition interstitial, and strictly opt-in rewarded video; zero IAP). While fast arcade games excel at quick burst trials, Hypercasual Merge-Evolution + Cozy Tycoon Simulation is the highest dwell-time category on YouTube Playables—regularly sustaining 12-15+ minute continuous sessions via zero-punishment flow, visible collection discovery, and irresistibly high-value opt-in rewarded boosts. Most existing mobile merge titles fail on Playables because they were built around IAP energy walls that choke ad-funded sessions; a Playables-native, zero-energy-wall botanical merge-tycoon captures massive Tier-1 CPM dwell time and organic shelf velocity.",
+    "verifiedPlatformDrivers": [
+      "Ads-only 55% net AdSense revenue share ($100 payout threshold, no IAP or YouTube Premium share) rewards average session duration and high-intent rewarded ad opt-in above every other metric.",
+      "Playables Monetization eligibility (Expanded YPP with >=1 live Playable OR 500 channel subscribers + 100,000 rolling 365-day play hours) heavily favors 12-15+ minute session genres: at 13.5 min average session duration, reaching 100,000 play hours requires ~444K sessions versus 3.0M sessions for a 2-minute hypercasual toy (6.75x capital/distribution efficiency).",
+      "2026-2027 YouTube Playables top performers explicitly highlight Hypercasual Simulation/Evolution/Tycoon and At-a-Glance Merge Puzzles alongside Arcade action, while penalizing text-heavy RPGs, copycat match-3/Suika clones, and AI-slop bitmap asset flips.",
+      "Zero-external-network sandbox constraints (<30 MiB hard initial load, <15 MiB recommended, full 9:32 to 32:9 responsive support, no orientation lock) give crisp procedural Canvas/SVG + WebAudio HTML5 builds a massive load-speed and frame-rate advantage over bloated ported mobile merge apps."
+    ],
+    "marketWhitespace": "On YouTube Playables, merge and cozy tycoon shelves are split between (a) bare-bones rectangular 2048/fruit-drop clones that get rejected or churn in 3 minutes, and (b) cluttered mobile-port merge apps weighed down by dense narrative dialogs, tiny unreadable PNG sprites, and stripped-out IAP grind timers. There is wide-open whitespace for a sunlit, storybook-crisp, zero-reading Hex-Board Botanical Merge-Evolution Tycoon built natively for instant 3-second play, continuous zero-energy flow, and deeply rewarding 12-15+ minute sessions."
+  },
+  "portfolioSynergyWithPrismOrbit": {
+    "strategicRationale": "Studio Game #1 (Prism Orbit) established our fast, dark-mode Arcade-Action pillar (60-90s reflex runs, orbital dodging, cosmic obsidian neon palette). Studio Game #2 (Bloom Spire) deliberately counter-programs across every dimension—genre, visual tone, session cadence, emotional state, and demographic reach—so our two-title portfolio captures BOTH the adrenaline-arcade and cozy-simulation halves of the YouTube Playables audience without self-cannibalization.",
+    "diversificationMatrix": {
+      "genre": {
+        "prismOrbit": "Arcade-Action (Hybrid Orbital Survivors-Lite / Evolution)",
+        "bloomSpire": "Hypercasual Simulation & Merge (Tactile Hex-Board Merge-Evolution / Cozy Botanical Tycoon)"
+      },
+      "visualPaletteAndThumbnailContrast": {
+        "prismOrbit": "Deep obsidian night space with high-luminance neon cyan, magenta, and amber refraction",
+        "bloomSpire": "Sunlit daylight botanical conservatory with warm terracotta, crystal turquoise glass, vibrant emerald foliage, marigold gold, and coral-rose blossoms"
+      },
+      "sessionCadenceAndPlaytime": {
+        "prismOrbit": "60-90s high-adrenaline skill runs with near-miss defeat tension (10-12 min target)",
+        "bloomSpire": "Continuous low-stress zen merge flow punctuated by 2-3 min Conservatory Order Shipments & Sunburst Rush waves (12-15+ min target)"
+      },
+      "audienceExpansion": {
+        "prismOrbit": "Skews teen & young adult reflex/arcade fans seeking kinetic mastery and score-chasing",
+        "bloomSpire": "Expands aggressively into broad all-ages 18-54+ gender-balanced Tier-1 casual, cozy-sim, gardening/puzzle, and desktop second-monitor unwinders"
+      },
+      "monetizationBalance": {
+        "prismOrbit": "Driven by quick post-run transitions and high-adrenaline revive/2x-dust rewarded hooks (~35% rewarded opt-in target)",
+        "bloomSpire": "Driven by longer 12-15+ min dwell times and ultra-high-converting value-multiplier/crate/rush rewarded hooks (~40% rewarded opt-in target)"
+      }
+    },
+    "sharedStudioLeverage": [
+      "Reuses our battle-tested Phaser 3 + Vite + procedural Canvas/WebAudio template with zero external network calls and <3 MiB initial bundle.",
+      "Inherits all validated Game #1 studio skills from skills/registry.json: yt-playables-hidden-iframe-boot, phaser-yt-visibility-isolation, yt-playables-responsive-phaser, and yt-playables-monetization-qa-guards (post-increment <= 1 first-run interstitial guard, narrow 390px DE/FR/ES header clamping, modal<toast<pauseScrim z-ordering, deferred Day-1 welcome bonus, and incremental prestige accounting)."
+    ]
+  },
+  "targetAudience": {
+    "ageRange": "13-54+ broad all-ages (IARC 3+/E for Everyone safe; core monetization sweet spot 18-54 high-intent Tier-1 casual YouTube viewers)",
+    "primarySegments": [
+      {
+        "segment": "Cozy Mobile Unwinders & Commuters",
+        "shareEstimatePct": 58,
+        "behavior": "Discover Playables organically on the YouTube mobile Home/Playables shelf during evening wind-down, coffee breaks, or commutes; crave warm tactile drag-and-merge satisfaction with one thumb in portrait mode and stay 12-18 minutes chasing the next botanical discovery and Spire floor."
+      },
+      {
+        "segment": "Desktop Video-Break & Second-Monitor Players",
+        "shareEstimatePct": 32,
+        "behavior": "Launch Playables on desktop browsers (16:9 / ultrawide) alongside YouTube playlists, podcasts, or study breaks; love relaxed zero-death-penalty cozy tycoons with crisp mouse drag/click controls, live passive Nectar harvesting, and full-bleed scenic conservatory art."
+      },
+      {
+        "segment": "Cross-Device Collection & Prestige Returners",
+        "shareEstimatePct": 10,
+        "behavior": "Return daily across phone and desktop via ytgame.game.saveData() to complete the 10-Tier Botanical Codex, unlock all 6 Conservatory Wings, claim daily streak Sun-Tokens, and climb Endless Sky-Garden Prestige."
+      }
+    ],
+    "deviceMix": {
+      "mobilePortraitPct": 60,
+      "mobileLandscapePct": 8,
+      "desktopWebPct": 32,
+      "ergonomicImperative": "A centered Hexagonal Conservatory Tray with floating Order Bubbles and a tactile brass Sun-Sprinkler dock adapts cleanly across 9:32 to 32:9 viewports (portrait stacks Orders above -> Hex Tray center -> Sprinkler/Upgrades below; 16:9/21:9 desktop places the Hex Tray prominently beside a scenic live Bloom Spire growth view and Order/Upgrade side panels—zero black bars). Supports one-finger drag-merge AND tap-to-select/tap-to-merge on mobile, plus smooth mouse drag, click-merge, and keyboard cursor/Enter/Space controls on desktop."
+    },
+    "geoCpmRationale": {
+      "strategy": "Maximize Tier-1 lifestyle/casual YouTube ad eCPM while harvesting global organic play-hour volume via iconographic zero-reading design",
+      "tier1FocusGeos": [
+        "United States",
+        "United Kingdom",
+        "Canada",
+        "Australia",
+        "Germany",
+        "France",
+        "Japan",
+        "South Korea"
+      ],
+      "tier1FitRationale": "Cozy botanical simulation and tactile merge games index exceptionally well with 18-54+ gender-balanced Tier-1 audiences who attract top-tier YouTube AdSense verticals (retail, home/garden, consumer packaged goods, travel, finance, streaming). Clean sunlit editorial-craft aesthetics resonate deeply in US/UK/EU and Japanese/Korean cozy-mobile markets.",
+      "globalScaleGeos": [
+        "Brazil",
+        "Mexico",
+        "Spain",
+        "India",
+        "Indonesia"
+      ],
+      "globalScaleRationale": "100% iconographic drag-merge telegraphing and visual-only Conservatory Order silhouettes (paired with localized short labels in en/es/pt/fr/de/ja/ko via ytgame.system.getLanguage()) remove language friction completely, compounding total Playables play hours and algorithmic feed ranking worldwide."
+    },
+    "accessibilityAndPlayContext": {
+      "soundOffReality": "Many cozy YouTube sessions play muted alongside music/videos or in transit; every merge, Sunbeam bonus, Cross-Pollination chain, ready harvest, and completed order is 100% legible through buoyant squash-and-stretch animations, glowing pollen ripples, floating coin arcs, and colorblind-safe silhouette progression while strictly obeying ytgame.system.isAudioEnabled().",
+      "contrastStandard": "WCAG AA minimum contrast across HUD chips, buttons, and botanical silhouettes; every specimen tier combines a unique botanical shape silhouette, distinct tier badge pips, and curated warm-vs-cool high-contrast color accents so players never confuse adjacent tiers."
+    }
+  },
+  "opportunityHypothesis": {
+    "coreConcept": "Bloom Spire is a sunlit, tactile Hex-Board Merge-Evolution & Cozy Botanical Tycoon where players cultivate an ascending floating glasshouse conservatory. By tapping a continuously recharging brass Sun-Sprinkler and merging identical botanicals across 10 handcrafted procedural evolution tiers (Dewdrop -> Twin Sprout -> Clover Cup -> Marigold Bud -> Terracotta Fern -> Lantern Lotus -> Sunburst Bonsai -> Amber Orchid -> Crystal Grove -> Solar World-Tree), players harvest living Nectar Drops, fulfill icon-only Conservatory Orders for Sun-Tokens, grow a live miniature Spire landmark across 6 themed sunlit Wings, and trigger chain-reacting Solar Blooms inside drifting golden sunbeams.",
+    "visualIdentityAndThumbnailPop": "Zero AI-slop bitmaps: every tile, terracotta planter rim, translucent dewdrop, layered radial flower petal, glasshouse arch, golden sunbeam cone, and fluttering pollen mote is rendered with crisp procedural vector/Canvas craftsmanship. Warm sunlit cream-and-turquoise glass framing rich terracotta, emerald, marigold, coral-pink, and gilded amber botanicals creates an instantly iconic, mouth-wateringly tactile logo-free thumbnail across YouTube's 16:9, 1:1, 9:16, and 4:5 Playables shelves.",
+    "organicClickThroughHook": "A vibrant sunlit hexagonal terrarium packed with jewel-like glowing flowers, a luminous golden sunbeam spotlighting two ready-to-merge blooms, and a gleaming miniature glasshouse tower rising behind it signals 'cozy, satisfying, instant merge fun' in under 0.5 seconds on YouTube's scroll feed—with zero text required.",
+    "firstFiveSecondsHook": "Frame 1 opens directly onto a sunlit, gently breathing hexagonal conservatory tray with a bold Play button (or immediate live canvas interaction). Within 1 second of tapping Play, two luminous Tier-1 Dewdrops sit side-by-side inside a warm golden Sunbeam with a gentle pulsing merge arc (zero text paragraphs). Dragging or tapping them together by second 3 triggers a juicy squash-and-stretch pop, rising harmonic marimba chord, burst of golden pollen sparkles, evolution into a Tier-2 Twin Sprout, an immediate Nectar drop collection, and the first glowing Discovery badge before second 5.",
+    "twelveToFifteenMinutePlaytimeEngine": {
+      "zeroEnergyWallFlow": "Strips away punitive mobile-IAP energy timers: the brass Sun-Sprinkler regenerates continuously in seconds and is boosted by passive harvests and merges, removing artificial churn walls so ad-funded sessions flow effortlessly for 12-18 minutes.",
+      "tripleZeigarnikHorizon": [
+        "10-Second Micro-Hook: Merge two glowing specimens inside the drifting Golden Sunbeam hex for a Solar Bloom bonus and immediate harvest sparkle.",
+        "90-150 Second Meso-Hook: Complete the 3 visible Conservatory Orders to dispatch a celebratory Airship/Caravan Shipment, earn a big Sun-Token payout, and advance the Bloom Spire progress ring.",
+        "10-15+ Minute Macro-Hook: Unlock shadowed silhouettes in the 10-Tier Botanical Codex, upgrade permanent Conservatory Tycoon perks (Sprinkler Grade, Starting Sprout Tier, Sunbeam Width, Auto-Harvester Bees, Order Value), and ascend through 6 visually transforming Conservatory Wings into an Endless Sky-Garden Prestige loop."
+      ],
+      "noveltyCadence": "Each of the 6 Conservatory Wings (every 2-3 minutes of play) introduces a fresh, visually legible board twist—e.g. Wing 1: Core Hex Merge & Drifting Sunbeam; Wing 2: Cross-Pollination 3-Way Chain-Blooms; Wing 3: Dew Fountain Passive Spawners & Auto-Harvester Bees; Wing 4: Golden Rush Timed Orders with Bonus Multipliers; Wing 5: Prismatic Dew Wildcard Drops & Twin-Sunbeam Overlap; Wing 6: Solar World-Tree Finale -> Celebratory Conservatory Completion Screen + Endless Sky-Garden Prestige."
+    },
+    "monetizationFlywheel": {
+      "interstitialCadence": "Zero mid-drag interruptions ever. Compliant interstitials (ytgame.ads.requestInterstitialAd()) trigger ONLY at natural Conservatory Shipment / Wing Milestone transitions, strictly skipping Shipment #1 (post-increment <= 1 guard), enforcing >=90-105s minimum cooldown, and honoring a post-rewarded grace buffer so cozy flow stays pristine.",
+      "optInRewardedHooks": [
+        {
+          "rewardId": "double_shipment_tokens_v1",
+          "moment": "Post-Shipment / Wing Milestone Celebration Card",
+          "valueProposition": "2x Sun-Token haul on a completed Conservatory Shipment (paired with equally prominent free 'Collect' button).",
+          "expectedAppeal": "High — mirrors proven post-haul doubling psychology right before spending in the Conservatory Upgrade Bench."
+        },
+        {
+          "rewardId": "mystery_bloom_crate_v1",
+          "moment": "Optional Floating Conservatory Gift Basket (triggers naturally when player is 1 merge away from a new Codex Tier or high-value Order)",
+          "valueProposition": "Unwrap a Bonus High-Tier Specimen Crate matching current progression (free standard crates also earnable via milestones; zero gating).",
+          "expectedAppeal": "Very High — harnesses peak Zeigarnik curiosity ('one merge away from Tier 6 Lantern Lotus!')."
+        },
+        {
+          "rewardId": "sunburst_rush_boost_v1",
+          "moment": "Optional Golden Sunburst HUD Button / Cooldown Offer",
+          "valueProposition": "60-second Sunburst Rush: 2x Nectar production, instant Sprinkler refill, and expanded Golden Sunbeams across the hex board.",
+          "expectedAppeal": "High — pure voluntary joy/acceleration boost beloved by cozy tycoon players."
+        },
+        {
+          "rewardId": "garden_tidy_boost_v1",
+          "moment": "Optional Board-Near-Full Helper (only offered when >=85% tiles occupied)",
+          "valueProposition": "Auto-sorts matching specimens side-by-side AND drops a bonus matching pair (players can ALWAYS harvest/compost any individual tile for free with zero ad requirement).",
+          "expectedAppeal": "Medium-High — solves spatial crowding gently without ever punishing non-ad players."
+        }
+      ]
+    },
+    "originalityAndAntiCloneEdge": "100% original IP ('Bloom Spire') with zero resemblance to Merge Dragons, Merge Mansion, Travel Town, 2048, or Suika fruit-drop clones. Anchored by three concrete structural mechanical twists: (1) Drifting Golden Sunbeam Multiplier Hexes adding light spatial timing to merging, (2) Hex-Adjacency Cross-Pollination Ripples that charge neighbors and reward 3-way Chain-Blooms, and (3) a Live Ascending Botanical Spire Tycoon backdrop fed by passive living plant harvests and icon-only Conservatory Shipments."
+  },
+  "monetizationEconomics": {
+    "platformModelFacts": {
+      "revenueSharePct": 55,
+      "revenueBasis": "Net YouTube ad revenue via AdSense",
+      "payoutThresholdUsd": 100,
+      "supportedAdFormats": [
+        "Pre-roll (automatic by YouTube)",
+        "Interstitial (ytgame.ads.requestInterstitialAd(), natural shipment/wing transitions only)",
+        "Rewarded (ytgame.ads.requestRewardedAd(rewardId), strictly opt-in, never progression-gating)"
+      ],
+      "iapSupported": false,
+      "thirdPartyAdsAllowed": false
+    },
+    "directionalSessionYieldModel": {
+      "disclaimer": "Studio directional planning model (not official YouTube RPM guarantees) comparing a 2-min hypercasual toy, Game #1 (Prism Orbit), and Game #2 (Bloom Spire) under YouTube's ads-only 55% net revenue share.",
+      "shallowToyBaseline2Min": {
+        "avgSessionMinutes": 2.0,
+        "preRollImpressions": 1.0,
+        "compliantInterstitials": 0.0,
+        "rewardedCompletions": 0.15,
+        "totalAdEventsPerSession": 1.15,
+        "sessionsNeededFor100kPlayHours": 3000000
+      },
+      "prismOrbitBenchmark10_5Min": {
+        "avgSessionMinutes": 10.5,
+        "preRollImpressions": 1.0,
+        "compliantInterstitials": 3.5,
+        "rewardedCompletions": 2.2,
+        "totalAdEventsPerSession": 6.7,
+        "sessionsNeededFor100kPlayHours": 571429
+      },
+      "bloomSpireTarget13_5Min": {
+        "avgSessionMinutes": 13.5,
+        "shipmentsPerSession": 5.5,
+        "preRollImpressions": 1.0,
+        "compliantInterstitials": 3.8,
+        "rewardedCompletions": 3.0,
+        "totalAdEventsPerSession": 7.8,
+        "yieldMultiplierVs2Min": "6.8x more compliant ad events per session, with ~38% of impressions coming from higher-eCPM opt-in rewarded video",
+        "sessionsNeededFor100kPlayHours": 444444
+      },
+      "blendedScenarioIllustrativeRpm": {
+        "tier1HeavyNetPer1kSessionsUsd": "24.00 - 48.00 (modeled assuming blended $5.50-$11.00 gross eCPM weighted toward Tier-1 lifestyle/cozy audiences & rewarded video x 7.8 events x 55% net share)",
+        "globalBlendedNetPer1kSessionsUsd": "9.50 - 21.00 (modeled assuming blended $2.25-$4.90 gross eCPM x 7.8 events x 55% net share)"
+      }
+    }
+  },
+  "competitiveLandscape": {
+    "provenPlayablesWinners": [
+      {
+        "archetype": "Hypercasual Merge-Evolution & Cozy Collection Sims",
+        "strengths": "Industry-leading 12-18+ min average sessions, broad all-ages Tier-1 CPM appeal, sky-high rewarded opt-in for crates/2x hauls/rushes.",
+        "commonWeakness": "Many mobile ports retain sluggish narrative popups, tiny low-contrast art, or IAP-balanced energy wait timers that wreck instant web play."
+      },
+      {
+        "archetype": "Idle / Active Hybrid Cozy Tycoons",
+        "strengths": "Tangible sense of growing a world/landmark, strong D1/D7 cloud-save return motivation, comforting passive currency feedback.",
+        "commonWeakness": "Pure idle clickers can feel flat in the first 15 seconds without tactile spatial puzzle interaction."
+      },
+      {
+        "archetype": "Tactile Spatial Merge Puzzles (Hex / Physics)",
+        "strengths": "Sub-3s visual comprehension, explosive chain-combo dopamine, effortless mouse + touch play.",
+        "commonWeakness": "Generic 2048/Suika fruit-drop clones face heavy YouTube saturation and clone-rejection scrutiny."
+      }
+    ],
+    "saturatedZonesToAvoid": [
+      "Direct Suika / Watermelon fruit-drop physics clones (heavily saturated on Playables with high derivative risk)",
+      "Generic rectangular grid Match-3 or Merge-2048 reskins",
+      "Energy-locked mobile merge ports with multi-screen story text walls",
+      "AI-generated blurry bitmap sprite packs (violates quality bar and bloats bundle size)"
+    ],
+    "bloomSpirePositioning": "Fuses the instant 3-second tactile delight of hex-board chain merging with the 12-15+ minute cozy growth fantasy of a living botanical glasshouse tycoon—engineered natively for zero-energy ads-only YouTube Playables on an ultra-lean procedural Phaser 3 stack."
+  },
+  "risksAndMitigations": [
+    {
+      "risk": "Clone / Derivative Merge Rejection in YouTube Playables Review",
+      "severity": "High",
+      "mitigation": "Enforce clean-room originality in Stage 2: 100% original IP ('Bloom Spire'), crisp bespoke procedural conservatory/botanical art (zero AI-slop bitmaps), hexagonal tray instead of generic square grid, and >=3 structural mechanical twists (Drifting Sunbeam Multiplier Hexes, Hex-Adjacency Cross-Pollination & 3-Way Chain-Blooms, Live Ascending Spire Landmark with Passive Nectar Harvesting)."
+    },
+    {
+      "risk": "Slow Cozy Onboarding Causing 0-15s Feed Drop-Off",
+      "severity": "High",
+      "mitigation": "Zero text tutorials or story intros. Boot under 2.5s (<3 MiB initial bundle) with zero-deadlock firstFrameReady() (applying yt-playables-hidden-iframe-boot), open onto a live glowing hex tray with two ready-to-merge Dewdrops inside a golden Sunbeam, animate a ghost drag/tap arc, and deliver a squash-and-stretch Tier-2 evolution + Nectar sparkle + discovery badge within 3-5 seconds."
+    },
+    {
+      "risk": "Board Crowding / Deadlock Frustration or Accidental Paywall Perception",
+      "severity": "High",
+      "mitigation": "Always allow players to harvest/compost any individual tile for instant Nectar with zero ad requirement AND highlight valid merge pairs after 4 seconds of idle hesitation. Offer the rewarded 'Garden Tidy & Pair' helper strictly as an optional convenience boost alongside a clear free Compost/Continue option so gameplay can NEVER soft-lock or gate progression."
+    },
+    {
+      "risk": "Interstitial Disruption Breaking Cozy Flow or Failing First-Run Compliance",
+      "severity": "High",
+      "mitigation": "Never fire interstitials during drag/merge gameplay. Restrict ytgame.ads.requestInterstitialAd() strictly to post-Shipment / Wing Milestone transition cards, enforce the post-increment <= 1 first-shipment skip guard and post-rewarded grace window (yt-playables-monetization-qa-guards), maintain >=90-105s cooldown, and defer Day-1 welcome Sun-Tokens until Shipment #1 completion."
+    },
+    {
+      "risk": "Hex-Board Hitbox & Layout Friction Across 9:32 Portrait to 32:9 Ultrawide + Narrow Localized Headers",
+      "severity": "Medium-High",
+      "mitigation": "Use responsive Phaser Scale.RESIZE with generous pointer-snap tolerance on hex drag-and-drop plus dual tap-to-select/tap-to-merge and desktop keyboard support. Anchor Orders, Sprinkler, and Spire preview dynamically by aspect ratio (zero black bars, zero orientation lock). Enforce currency-first header width clamping for 390px DE/FR/ES portrait modals and modal < toast < pauseScrim z-ordering."
+    },
+    {
+      "risk": "YouTube SDK Visibility / Audio / Pause Certification Bugs",
+      "severity": "Medium",
+      "mitigation": "Apply phaser-yt-visibility-isolation from Day 1: disable Phaser pauseOnBlur and built-in visibility listeners, route pause/resume and mute solely through ytgame.system.onPause/onResume and isAudioEnabled/onAudioEnabledChange, never call preventDefault() on Escape, and ensure zero external network calls."
+    },
+    {
+      "risk": "Visual Clutter Across 10 Botanical Tiers or Colorblind Confusion",
+      "severity": "Medium",
+      "mitigation": "Design all 10 botanical tiers with unmistakable escalating silhouette complexity (droplet -> twin leaves -> trefoil -> sunburst marigold -> feathered fern -> glowing lotus -> bonsai canopy -> star orchid -> crystal cluster -> crown tree), subtle roman/pip tier markers, and WCAG AA contrast against soft warm-slate/terracotta hex recessed wells."
+    },
+    {
+      "risk": "Content Completion Certification Requirement & Late-Session Economy Inflation",
+      "severity": "Low-Medium",
+      "mitigation": "Build a crisp 6-Wing Bloom Spire campaign culminating in discovering the Tier-10 Solar World-Tree with an explicit celebratory Conservatory Completion screen, followed seamlessly by an Endless Sky-Garden Prestige loop with incremental delta playtime/currency accounting (preventing double-crediting on prestige continuation)."
+    }
+  ],
+  "recommendedBenchmarks": {
+    "ftueSecondsMax": 5,
+    "ftueStretchTargetSeconds": 3,
+    "avgSessionLengthMinTarget": 12,
+    "avgSessionLengthStretchMin": 15,
+    "initialBundleMiBMax": 3.0,
+    "totalBundleMiBMax": 5.0,
+    "savePayloadKiBMax": 16,
+    "targetFps": 60,
+    "peakJsHeapMiBMax": 256,
+    "interstitialCooldownSecMin": 90,
+    "interstitialCooldownRecommendedSec": 105,
+    "skipFirstRunInterstitial": true,
+    "minRewardedPlacements": 3,
+    "plannedRewardedPlacements": 4,
+    "targetRewardedOptInRate": 0.4,
+    "targetD1RetentionPct": 32,
+    "targetD7RetentionPct": 14,
+    "supportedAspectRatioRange": "9:32 to 32:9 (verified at 9:16, 1:1, 16:9, 21:9)",
+    "requiredLocalizations": [
+      "en",
+      "es",
+      "pt",
+      "fr",
+      "de",
+      "ja",
+      "ko"
+    ]
+  },
+  "handoffToStage2": {
+    "nextAgent": "game-deconstructor",
+    "focusArchetypesForCleanRoomTeardown": [
+      "Hypercasual Merge-Evolution chains (instant 2-item drag/tap evolution, visible Codex silhouette pull, tactile squash-and-stretch discovery pops)",
+      "Cozy Tycoon / Order-Fulfillment loops (icon-only customer orders, passive real-time resource drops, visible world/landmark upgrade satisfaction without IAP energy gates)",
+      "Spatial Hex-Board Chain-Reaction puzzles (drifting multiplier tiles, 6-neighbor adjacency ripples, 3-way chain-merge rewards, anti-deadlock hint & compost flows)",
+      "High-converting ads-only rewarded loops (Zeigarnik mystery crates, 2x shipment payouts, 60s rush overdrive bursts, voluntary tidy lifelines)"
+    ],
+    "mandatoryStage2Outputs": [
+      "originalityAudit.clonesExistingIp === false with explicit separation from Merge Dragons, Merge Mansion, Travel Town, 2048, and Suika",
+      "At least 2-3 concrete structural mechanical twists (Drifting Sunbeam Multiplier Hexes, Hex-Adjacency Cross-Pollination / 3-Way Chain-Blooms, Living Ascending Spire Landmark)",
+      "Zero-reading 0-5s interactive FTUE choreography culminating in first Tier-2 evolution & Nectar harvest",
+      "Dual-input plan covering mobile drag-merge + tap-tap merge and desktop mouse drag/click + keyboard navigation across 9:32 to 32:9",
+      "6-Wing novelty cadence introducing a distinct new mechanic every 1-2 wings + explicit Tier-10 completion & Endless Sky-Garden Prestige loop"
+    ]
+  }
+}

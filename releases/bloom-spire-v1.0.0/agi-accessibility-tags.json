@@ -1,0 +1,15 @@
+{
+  "schemaVersion": 1,
+  "wcagContrastTarget": "AA",
+  "verifiedTags": [
+    "Playable Without Sound",
+    "Clear Text",
+    "Color Alternatives",
+    "High Contrast Visuals",
+    "Reduced Motion",
+    "Pause Anytime",
+    "Full Keyboard Support",
+    "Touch and Mouse Friendly"
+  ],
+  "notes": "Only select tags in the Developer Portal that match verified features to comply with YouTube Metadata policies."
+}

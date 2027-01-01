@@ -1,0 +1,29 @@
+{
+  "slug": "bloom-spire",
+  "title": "Bloom Spire",
+  "version": "1.0.0",
+  "packagedAt": "2027-01-01T18:32:46.173Z",
+  "releaseDir": "releases/bloom-spire-v1.0.0",
+  "bundleZip": "releases/bloom-spire-v1.0.0/bloom-spire-v1.0.0-bundle.zip",
+  "zipBytes": 360230,
+  "uncompressedBytes": 1560469,
+  "thumbnails": [
+    {
+      "file": "thumbnails/thumb-16x9.png",
+      "bytes": 585479
+    },
+    {
+      "file": "thumbnails/thumb-1x1.png",
+      "bytes": 461840
+    },
+    {
+      "file": "thumbnails/thumb-4x5.png",
+      "bytes": 424117
+    },
+    {
+      "file": "thumbnails/thumb-9x16.png",
+      "bytes": 610660
+    }
+  ],
+  "certificationStatus": "PASS"
+}

@@ -1,0 +1,195 @@
+{
+  "schemaVersion": "1.0.0",
+  "slug": "bloom-spire",
+  "title": "Bloom Spire",
+  "genre": "Simulation",
+  "subGenre": "Cozy Hex-Board Botanical Merge-Evolution Tycoon",
+  "elevatorPitch": "Merge sunlit blossoms on a glowing hexagonal tray, catch drifting golden sunbeams, and grow your floating Bloom Spire across 6 sunlit wings.",
+  "storeDescription": "Cultivate a sunlit floating conservatory in Bloom Spire, a soothing hexagonal merge-evolution and cozy botanical tycoon game. Tap the recharging Brass Sun-Sprinkler to sprout Dewdrops and drag or tap to merge across 10 radiant botanical tiers—from Dewdrop and Twin Sprout to Lantern Lotus, Sunburst Bonsai, and the Solar World-Tree. Time merges inside drifting Golden Sunbeams for 2x and 4x Solar Blooms, trigger 6-neighbor Cross-Pollination ripples and 3-Way Chain-Bloom cascades, harvest Nectar Drops, upgrade five permanent Conservatory Bench pillars, fulfill icon-only Shipments to build six soaring Glasshouse Wings, and ascend into Endless Sky-Garden Prestige.",
+  "coreLoop": {
+    "board": {
+      "type": "radius-2 hexagonal honeycomb (19 tiles)",
+      "axialCoords": [
+        [0, 0],
+        [1, 0], [1, -1], [0, -1], [-1, 0], [-1, 1], [0, 1],
+        [2, 0], [2, -1], [2, -2], [1, -2], [0, -2], [-1, -1],
+        [-2, 0], [-2, 1], [-2, 2], [-1, 2], [0, 2], [1, 1]
+      ],
+      "snapRadiusRatio": 0.62,
+      "minTapTargetPx": 48,
+      "safeTopInsetPx": 56
+    },
+    "sprinkler": {
+      "baseMaxCharges": 8,
+      "baseRechargeSec": 2.2,
+      "minRechargeSec": 0.85,
+      "solarBloomRechargeBonus": 0.35,
+      "nectarHarvestRechargeBonus": 0.12
+    },
+    "sunbeam": {
+      "dwellSec": 13.5,
+      "telegraphSec": 2.5,
+      "normalMultiplier": 2,
+      "twinOverlapMultiplier": 4,
+      "wingUnlockTwin": 5,
+      "rushDurationSec": 60
+    },
+    "crossPollination": {
+      "neighborRippleNectarReadyBoost": 0.5,
+      "maxPollenCharges": 3,
+      "pollenHarvestBonusPerCharge": 0.25,
+      "threeWayChainSpawnEcho": true,
+      "chainComboWindowSec": 3.5,
+      "maxChainMultiplier": 5
+    },
+    "compostFreeValve": {
+      "alwaysAvailable": true,
+      "nectarYieldFactor": 0.75,
+      "neverRequiresAd": true
+    }
+  },
+  "botanicalTiers": [
+    { "tier": 1, "id": "dewdrop", "name": "Dewdrop", "nectarValue": 4, "harvestCycleSec": 14, "scoreValue": 10, "colorHex": "#32C5C9" },
+    { "tier": 2, "id": "twin_sprout", "name": "Twin Sprout", "nectarValue": 10, "harvestCycleSec": 12, "scoreValue": 30, "colorHex": "#2D9E64" },
+    { "tier": 3, "id": "clover_cup", "name": "Clover Cup", "nectarValue": 24, "harvestCycleSec": 11, "scoreValue": 75, "colorHex": "#52B788" },
+    { "tier": 4, "id": "marigold_bud", "name": "Marigold Bud", "nectarValue": 55, "harvestCycleSec": 10, "scoreValue": 180, "colorHex": "#F4A226" },
+    { "tier": 5, "id": "terracotta_fern", "name": "Terracotta Fern", "nectarValue": 120, "harvestCycleSec": 9, "scoreValue": 420, "colorHex": "#268B59" },
+    { "tier": 6, "id": "lantern_lotus", "name": "Lantern Lotus", "nectarValue": 260, "harvestCycleSec": 8.5, "scoreValue": 950, "colorHex": "#E85D75" },
+    { "tier": 7, "id": "sunburst_bonsai", "name": "Sunburst Bonsai", "nectarValue": 560, "harvestCycleSec": 8, "scoreValue": 2100, "colorHex": "#D97736" },
+    { "tier": 8, "id": "amber_orchid", "name": "Amber Orchid", "nectarValue": 1200, "harvestCycleSec": 7.5, "scoreValue": 4600, "colorHex": "#B54896" },
+    { "tier": 9, "id": "crystal_grove", "name": "Crystal Grove", "nectarValue": 2600, "harvestCycleSec": 7, "scoreValue": 10000, "colorHex": "#24A8C4" },
+    { "tier": 10, "id": "solar_world_tree", "name": "Solar World-Tree", "nectarValue": 6000, "harvestCycleSec": 6, "scoreValue": 25000, "colorHex": "#F6B926" }
+  ],
+  "progressionWings": [
+    { "wing": 1, "name": "Sunlit Seedbed", "radianceRequired": 120, "mechanicUnlock": "Golden Sunbeam 2x Solar Blooms & Starter Shipments", "orderTierRange": [2, 3], "tokenBonus": 40 },
+    { "wing": 2, "name": "Pollen Gallery", "radianceRequired": 380, "mechanicUnlock": "6-Neighbor Cross-Pollination Ripples & 3-Way Chain-Bloom Echoes", "orderTierRange": [3, 5], "tokenBonus": 85 },
+    { "wing": 3, "name": "Dewdrop Atrium", "radianceRequired": 920, "mechanicUnlock": "Auto-Harvester Conservatory Bees sweep ripe Nectar automatically", "orderTierRange": [4, 6], "tokenBonus": 150 },
+    { "wing": 4, "name": "Marigold Veranda", "radianceRequired": 2100, "mechanicUnlock": "Floating Conservatory Gift Baskets & Bonus 2-Bloom Combo Orders", "orderTierRange": [5, 7], "tokenBonus": 260 },
+    { "wing": 5, "name": "Prismatic Rotunda", "radianceRequired": 4600, "mechanicUnlock": "Twin Counter-Drifting Sunbeams with 4x Prismatic Overlap Hexes", "orderTierRange": [6, 8], "tokenBonus": 420 },
+    { "wing": 6, "name": "Solar Crown Dome", "radianceRequired": 9500, "mechanicUnlock": "Tier-10 Solar World-Tree Completion Ceremony -> Endless Sky-Garden Prestige", "orderTierRange": [7, 10], "tokenBonus": 750 }
+  ],
+  "completionAndPrestige": {
+    "triggerCondition": "Complete Wing 6 (9,500 Spire Radiance) OR cultivate a Tier-10 Solar World-Tree",
+    "explicitCompletionModal": true,
+    "endlessMode": "Endless Sky-Garden Prestige (Ascension I, II, III...): preserves upgrades & Codex, grants permanent +35% Token & Radiance multiplier per Ascension, and uses incremental bankedPlaytimeSec & bankedTokens tracking so Prestige continuation never double-credits progress."
+  },
+  "metaUpgrades": [
+    { "id": "sprinklerSpeed", "name": "Brass Nozzle", "maxLevel": 8, "costs": [35, 75, 140, 240, 400, 640, 980, 1450], "effect": "Faster Sun-Sprinkler recharge & +1 max charge every 2 levels" },
+    { "id": "sunbeamBrilliance", "name": "Sunbeam Lens", "maxLevel": 6, "costs": [45, 95, 180, 320, 540, 880], "effect": "+20% Solar Bloom bonus Nectar & Spire Radiance per level" },
+    { "id": "pollenRipple", "name": "Pollen Harmony", "maxLevel": 6, "costs": [50, 110, 210, 360, 600, 960], "effect": "+15% neighbor Cross-Pollination yield & auto-bee sweep speed" },
+    { "id": "nectarHarvest", "name": "Gilded Pots", "maxLevel": 8, "costs": [40, 85, 160, 280, 460, 740, 1120, 1650], "effect": "+22% Nectar & Shipment Sun-Token value per level" },
+    { "id": "seedlingTier", "name": "Heirloom Seeds", "maxLevel": 4, "costs": [90, 220, 480, 950], "effect": "Chance to sprout Tier 2, Tier 3, or Tier 4 blooms directly from Sprinkler" }
+  ],
+  "saveSchema": {
+    "version": 1,
+    "estimatedBytes": 780,
+    "maxSafeBytes": 60000,
+    "fields": {
+      "version": 1,
+      "bestScore": 0,
+      "sunTokens": 0,
+      "nectar": 0,
+      "spireRadiance": 0,
+      "currentWing": 1,
+      "campaignCompleted": false,
+      "prestigeLevel": 0,
+      "shipmentsCompleted": 0,
+      "highestTierUnlocked": 1,
+      "board": "array of 19 integer tiers (0=empty, 1..10)",
+      "upgrades": "{ sprinklerSpeed, sunbeamBrilliance, pollenRipple, nectarHarvest, seedlingTier }",
+      "dailyStreak": "{ count, lastClaimDayUtc, day1Awarded }",
+      "settings": "{ reducedMotion, highContrast }",
+      "stats": "{ totalMerges, totalSolarBlooms, totalPlaytimeSec, bankedPlaytimeSec }"
+    }
+  },
+  "monetization": {
+    "interstitialPolicy": {
+      "naturalTransitionsOnly": true,
+      "cooldownSec": 105,
+      "skipFirstRun": true,
+      "postIncrementGuard": "shipmentsCompleted <= 1 && sessionShipmentsCompleted <= 1",
+      "postRewardedGraceSec": 45
+    },
+    "rewardedPlacements": [
+      {
+        "rewardId": "double_shipment_tokens_v1",
+        "label": "2x Sun-Tokens (Ad)",
+        "trigger": "Conservatory Shipment complete card",
+        "reward": "Doubles Sun-Token & Radiance payout of the completed shipment",
+        "unblockedAlternative": "Collect (1x) free button of equal size with zero delay"
+      },
+      {
+        "rewardId": "sunburst_rush_boost_v1",
+        "label": "60s Sunburst Rush (Ad)",
+        "trigger": "Optional golden Sunburst icon button in HUD (unlocked after Shipment #1)",
+        "reward": "60 seconds of 3-hex Golden Sunbeam cluster + 2x Sprinkler recharge + 2x Nectar",
+        "unblockedAlternative": "Normal continuously recharging Sprinkler & drifting Sunbeams always free"
+      },
+      {
+        "rewardId": "mystery_bloom_crate_v1",
+        "label": "Mystery Bloom Gift (Ad)",
+        "trigger": "Optional floating Ribboned Basket button on board edge (Wing 2+)",
+        "reward": "Spawns a free bloom at max(2, highestTierUnlocked - 2) directly onto an open hex",
+        "unblockedAlternative": "Dismiss / ignore freely; Sprinkler & merges unlock all 10 tiers with zero ads"
+      },
+      {
+        "rewardId": "garden_tidy_boost_v1",
+        "label": "Tidy & Pair (Ad)",
+        "trigger": "Optional helper button when board has <= 2 open hexes",
+        "reward": "Auto-merges up to 3 matching pairs into open space and grants +25% Nectar burst",
+        "unblockedAlternative": "Free Compost mode lets players harvest any single tile for Nectar anytime"
+      }
+    ]
+  },
+  "accessibility": {
+    "wcagContrast": "AA",
+    "playableWithoutSound": true,
+    "agiTags": [
+      "Playable Without Sound",
+      "Clear Text",
+      "Color Alternatives",
+      "High Contrast Visuals",
+      "Reduced Motion",
+      "Pause Anytime",
+      "Full Keyboard Support",
+      "Touch and Mouse Friendly"
+    ]
+  },
+  "storeLocalizations": {
+    "en": {
+      "title": "Bloom Spire",
+      "shortDescription": "Merge sunlit blooms on a hex tray, catch golden sunbeams, and grow your floating Spire.",
+      "description": "Cultivate a sunlit floating glasshouse in Bloom Spire, a tactile hexagonal merge-evolution and cozy botanical tycoon game. Tap the recharging Brass Sun-Sprinkler to sprout Dewdrops, merge across 10 radiant botanical tiers up to the Solar World-Tree, time merges inside drifting Golden Sunbeams for 2x and 4x Solar Blooms, trigger 6-neighbor Cross-Pollination ripples and 3-Way Chain-Blooms, fulfill icon-only Conservatory Shipments across 6 rising Wings, and ascend into Endless Sky-Garden Prestige."
+    },
+    "es": {
+      "title": "Bloom Spire",
+      "shortDescription": "Fusiona flores en un tablero hexagonal, atrapa rayos dorados y eleva tu invernadero.",
+      "description": "Cultiva un invernadero flotante iluminado por el sol en Bloom Spire, un relajante juego hexagonal de fusión y evolución botánica. Toca el aspersor solar recargable para brotar gotas de rocío, evoluciona 10 especies hasta el Árbol Solar, fusiona dentro de rayos dorados para Floraciones Solares x2 y x4, activa polinizaciones en cadena y construye 6 alas de cristal hasta el Prestigio Infinito."
+    },
+    "pt": {
+      "title": "Bloom Spire",
+      "shortDescription": "Combine flores em um tabuleiro hexagonal, pegue raios dourados e erga sua estufa.",
+      "description": "Cultive uma estufa flutuante ensolarada em Bloom Spire, um jogo tátil de fusão hexagonal e evolução botânica. Toque no regador solar contínuo, evolua 10 níveis botânicos até a Árvore Solar, combine dentro de raios dourados para Florações Solares 2x e 4x, ative polinizações em cadeia e construa 6 alas luminosas até o Prestígio Infinito."
+    },
+    "fr": {
+      "title": "Bloom Spire",
+      "shortDescription": "Fusionnez des fleurs hexagonales, captez les rayons dorés et élevez votre verrière.",
+      "description": "Cultivez une serre flottante ensoleillée dans Bloom Spire, un jeu apaisant de fusion hexagonale et d'évolution botanique. Activez l'arrosoir solaire, faites évoluer 10 paliers floraux jusqu'à l'Arbre Solaire, fusionnez dans les rayons dorés pour des Floraisons Solaires x2 et x4, déclenchez la pollinisation croisée et bâtissez 6 ailes jusqu'au Prestige Infini."
+    },
+    "de": {
+      "title": "Bloom Spire",
+      "shortDescription": "Verschmelze Sonnenblüten auf Sechsecken, nutze Sonnenstrahlen und baue den Turm.",
+      "description": "Pflege ein schwebendes Gewächshaus in Bloom Spire, einem entspannenden Sechseck-Merge- und Botanik-Aufbauspiel. Nutze den stetigen Sonnensprenger, entwickle 10 Pflanzenstufen bis zum Sonnen-Weltenbaum, kombiniere in wandernden Sonnenstrahlen für 2x- und 4x-Sonnenblüten, löse Bestäubungsketten aus und errichte 6 gläserne Flügel bis ins Endlos-Prestige."
+    },
+    "ja": {
+      "title": "Bloom Spire",
+      "shortDescription": "六角トレイで花を合体させ、光の筋で2倍開花しながら空中温室を育てよう。",
+      "description": "陽だまりの空中温室を育てる六角マージ＆ボタニカル育成ゲーム。自動で潤う太陽スプリンクラーから雫を生み出し、10段階の植物を太陽世界樹まで進化させましょう。移動する黄金の陽光マスで2倍・4倍ソーラーブルームを発動し、隣接6マスの受粉連鎖で6つの温室ウィングとエンドレス・プレステージへ挑めます。"
+    },
+    "ko": {
+      "title": "Bloom Spire",
+      "shortDescription": "육각 보드에서 꽃을 합치고 황금 햇살 보너스로 공중 온실 첨탑을 키워보세요.",
+      "description": "햇살 가득한 공중 유리 온실을 가꾸는 육각 머지·식물 진화 타이쿤 게임입니다. 자동 충전되는 태양 스프링클러로 이슬을 피워 10단계 식물과 태양 세계수까지 진화시키세요. 이동하는 황금 햇살 칸에서 2배·4배 솔라 블룸을 터뜨리고 6방향 수분 연쇄로 6개 온실 윙과 무한 프레스티지에 도전하세요."
+    }
+  }
+}

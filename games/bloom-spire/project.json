@@ -1,0 +1,85 @@
+{
+  "slug": "bloom-spire",
+  "title": "Bloom Spire",
+  "version": "1.0.0",
+  "createdAt": "2027-01-01T14:52:01.328Z",
+  "currentStage": "released",
+  "completedStages": [
+    "research",
+    "teardown",
+    "design",
+    "build",
+    "certify",
+    "optimize",
+    "package",
+    "learn"
+  ],
+  "kpis": {
+    "targetAvgPlaytimeMin": 10,
+    "maxInitialBundleMiB": 5,
+    "targetRewardedOptInRate": 0.35
+  },
+  "history": [
+    {
+      "ts": "2027-01-01T14:52:01.328Z",
+      "event": "PROJECT_CREATED",
+      "stage": "research"
+    },
+    {
+      "ts": "2027-01-01T14:53:11.925Z",
+      "event": "STAGE_COMPLETED",
+      "stage": "research",
+      "nextStage": "teardown",
+      "note": "Artifact verified: artifacts/01-market-brief.json"
+    },
+    {
+      "ts": "2027-01-01T14:56:13.441Z",
+      "event": "STAGE_COMPLETED",
+      "stage": "teardown",
+      "nextStage": "design",
+      "note": "Artifact verified: artifacts/02-teardown-blueprint.json"
+    },
+    {
+      "ts": "2027-01-01T18:25:13.696Z",
+      "event": "STAGE_COMPLETED",
+      "stage": "design",
+      "nextStage": "build",
+      "note": "Artifact verified: artifacts/03-gdd-monetization.json"
+    },
+    {
+      "ts": "2027-01-01T18:30:34.490Z",
+      "event": "STAGE_COMPLETED",
+      "stage": "build",
+      "nextStage": "certify",
+      "note": "Artifact verified: dist/index.html"
+    },
+    {
+      "ts": "2027-01-01T18:31:35.045Z",
+      "event": "STAGE_COMPLETED",
+      "stage": "certify",
+      "nextStage": "optimize",
+      "note": "Certified PASS (27/27 checks)"
+    },
+    {
+      "ts": "2027-01-01T18:32:45.680Z",
+      "event": "STAGE_COMPLETED",
+      "stage": "optimize",
+      "nextStage": "package",
+      "note": "Artifact verified: artifacts/06-optimization-plan.json"
+    },
+    {
+      "ts": "2027-01-01T18:32:46.491Z",
+      "event": "STAGE_COMPLETED",
+      "stage": "package",
+      "nextStage": "learn",
+      "note": "Artifact verified: artifacts/07-release-manifest.json"
+    },
+    {
+      "ts": "2027-01-01T18:33:15.222Z",
+      "event": "STAGE_COMPLETED",
+      "stage": "learn",
+      "nextStage": "released",
+      "note": "Artifact verified: artifacts/08-retrospective.json"
+    }
+  ]
+}

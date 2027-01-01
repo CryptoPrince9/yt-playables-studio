@@ -1,0 +1,464 @@
+{
+  "schemaVersion": "1.0.0",
+  "slug": "bloom-spire",
+  "title": "Bloom Spire",
+  "stage": "teardown",
+  "ownerAgent": "game-deconstructor",
+  "generatedAt": "2027-01-01T14:54:00Z",
+  "sourceBrief": "games/bloom-spire/artifacts/01-market-brief.json",
+  "ftueSeconds": 3,
+  "originalityAudit": {
+    "clonesExistingIp": false,
+    "originalTitle": "Bloom Spire",
+    "originalTheme": "Sunlit Floating Botanical Conservatory — an airy, storybook-crisp glasshouse sanctuary suspended above warm morning clouds where players cultivate radiant radial blooms on a handcrafted terracotta-and-brass hexagonal tray, catching drifting golden sunbeams and feeding a living miniature Glasshouse Spire that ascends tier-by-tier into the sky.",
+    "visualDirection": {
+      "style": "Crisp procedural Canvas/vector botanical craft (zero AI-slop bitmaps, zero noisy mobile-port PNG clutter). Every terracotta hex planter rim, crystal dewdrop, multi-layered floral petal, fluttering pollen mote, translucent sunbeam cone, and filigree glasshouse dome arch is procedurally drawn at native device DPI for razor-sharp visuals under a <3 MiB initial bundle.",
+      "paletteAndAccessibility": "WCAG AA+ sunlit daylight conservatory palette deliberately counter-programming Studio Game #1's dark obsidian space aesthetic: Warm Limestone Cream (#FAF3E4) and Sunlit Sky Turquoise (#BFEAE8 -> #5BB8C4) framing rich Recessed Terracotta Hex Wells (#C97B53 / #8F4F32 with cream highlight rims), Vibrant Emerald Foliage (#2D9E64), Marigold Sunbeam Gold (#F6B926), Coral-Rose Blossoms (#E85D75), and Deep Conservatory Slate (#1F2E2E) for crisp HUD legibility. Every botanical tier combines an unmistakable silhouette + distinct color accent + subtle tier-pip badge so colorblind and muted players never confuse adjacent tiers.",
+      "botanicalTierSilhouettes": [
+        "Tier 1 — Dewdrop: Translucent turquoise crystal droplet with bright specular crescent (1 pip)",
+        "Tier 2 — Twin Sprout: Perky emerald twin-leaf seedling with curved stem arch (2 pips)",
+        "Tier 3 — Clover Cup: Tri-lobed shamrock rosette holding a tiny pearl bead (3 pips)",
+        "Tier 4 — Marigold Bud: Warm golden-orange ruffled radial marigold blossom (4 pips)",
+        "Tier 5 — Terracotta Fern: Lush fanned chartreuse-and-jade fern fronds in a gilded rim (5 pips)",
+        "Tier 6 — Lantern Lotus: Floating coral-rose & cream multi-petal lotus with glowing stamen lantern (6 pips)",
+        "Tier 7 — Sunburst Bonsai: Sculpted twisted copper-bark miniature tree with golden blossom canopy (7 pips)",
+        "Tier 8 — Amber Orchid: Dramatic 5-pointed star-winged royal magenta & amber royal orchid (8 pips)",
+        "Tier 9 — Crystal Grove: Faceted turquoise-and-gold glasshouse crystal cluster sprouting luminous vines (9 pips)",
+        "Tier 10 — Solar World-Tree: Radiant crowned golden-emerald canopy tree encircled by orbiting pollen rings (Crown badge)"
+      ],
+      "logoFreeThumbnailSilhouette": "A sunlit terracotta hexagonal terrarium brimming with jewel-like emerald, coral, and golden blooms, a glowing diagonal Golden Sunbeam spotlighting two luminous flowers poised to merge, and a gleaming turquoise-and-gold miniature Glasshouse Spire rising into sunlit clouds behind it — instantly readable in 0.5s with zero text across 16:9, 1:1, 9:16, and 4:5 YouTube Playables cards."
+    },
+    "mechanicalTwists": [
+      "Drifting Golden Sunbeam Multiplier Hexes: Unlike static, position-agnostic merge grids where merging on any square yields the exact same output, a warm volumetric Golden Sunbeam glides smoothly across the hexagonal conservatory tray on a relaxed 12–16s cycle (telegraphed 2.5s before drifting). Merging matching specimens inside a Sunbeam triggers a 'Solar Bloom' — granting 2x Nectar burst (4x inside Wing 5 Twin-Sunbeam overlaps), surging the brass Sun-Sprinkler recharge by +35%, and erupting in golden pollen sparkles — injecting joyful spatial anticipation with zero stress or failure states.",
+      "Hex-Adjacency Cross-Pollination & 3-Way Chain-Blooms: Built on a 6-neighbor hexagonal tray rather than a generic 4-edge square grid, every merge radiates a Golden Pollen Ripple across all 6 surrounding hexes that immediately charges neighboring plants with Pollen Dew (+25% bonus harvest yield and accelerated Nectar bloom). Merging two identical Tier-N blooms directly adjacent to a third Tier-N bloom unleashes a 3-Way Chain-Bloom Cascade that evolves into Tier-(N+1) PLUS spawns a bonus Tier-N Sprout Echo (or auto-chains into an adjacent Tier-(N+1) for escalating marimba combo multipliers).",
+      "Live Ascending Glasshouse Spire Landmark (6 Wings + Endless Sky-Garden Prestige): Every planted specimen actively breathes and yields Living Nectar Drops on the board (creating real cozy tycoon tension between shipping high-tier blooms for Sun-Tokens vs. keeping them planted beside merge hubs as Nectar engines), while fulfilled icon-only Conservatory Shipments physically construct and illuminate a live, real-time procedural Glasshouse Spire directly in the play viewport across 6 mechanic-evolving Wings, culminating in the Tier-10 Solar World-Tree Completion Ceremony and seamless Endless Sky-Garden Prestige."
+    ],
+    "twistMechanicsBreakdown": [
+      {
+        "id": "twist_drifting_sunbeam_hexes",
+        "name": "Drifting Golden Sunbeam Multiplier Hexes",
+        "differentiator": "Transforms static drag-anywhere merging into a cozy spatial timing dance where positioning merges inside drifting pools of sunlight yields tactile bursts and faster sprinkler cadence.",
+        "coreRules": {
+          "driftCadenceSec": "12-16s dwell per hex (slower in Wing 1, tunable with Sunbeam Width upgrades); 2.5s warm amber rim-shimmer telegraphs the next adjacent hex destination before drifting.",
+          "solarBloomReward": "Merging inside an illuminated hex triggers a Solar Bloom: 2x instant Nectar burst, +35% brass Sun-Sprinkler recharge pulse, and +1 bonus Spire radiance point.",
+          "wing5TwinSunbeam": "Wing 5 unlocks a second counter-drifting Sunbeam; overlapping beams create a dazzling Prismatic Overlap Hex delivering a 4x Super-Solar Bloom.",
+          "rushInteraction": "Activating the optional 60s Sunburst Rush expands sunbeams into a 3-hex Golden Cluster for non-stop Solar Blooms."
+        },
+        "skillCeiling": "Casual players enjoy delightful accidental 2x pops; engaged players stage matching pairs directly ahead of the telegraphed Sunbeam path to chain multiple Solar Blooms inside one drift window."
+      },
+      {
+        "id": "twist_hex_cross_pollination_chains",
+        "name": "Hex-Adjacency Cross-Pollination & 3-Way Chain-Blooms",
+        "differentiator": "Leverages true 6-neighbor hexagonal geometry so board topology matters — every merge fertilizes its six neighbors and rewards clustering triplets with explosive cascading blooms.",
+        "coreRules": {
+          "pollenRipple": "Every merge expands a warm golden-emerald hexagonal ring across all 6 adjacent tiles, granting each neighboring specimen +1 Pollen Dew Charge (up to 3 orbiting dew orbs) that immediately completes its passive Nectar bubble and adds +25% harvest value.",
+          "threeWayChainBloom": "Introduced visually at Wing 2: merging a Tier-N specimen onto a matching Tier-N tile adjacent to a third Tier-N tile fuses the triplet in a sweeping 3-Way Chain-Bloom — producing Tier-(N+1) + a free Tier-N Sprout Echo on the third hex (50% efficiency gain) and incrementing the Harmonic Combo streak (`x2 -> x3 -> x4 -> x5`).",
+          "autoCascadeBonus": "If a newly evolved Tier-(N+1) blooms inside a Golden Sunbeam next to another Tier-(N+1), a soft magnetic glimmer invites an instant follow-up chain merge within 3.0s for ascending pentatonic marimba chords and bonus Sun-Tokens."
+        },
+        "ftueSafety": "Wing 1 focuses cleanly on 2-item merges + the Golden Sunbeam; Wing 2 introduces Cross-Pollination ripples & 3-Way Chain-Blooms with a single glowing triplet visual cue after core drag/tap merge is already muscle memory."
+      },
+      {
+        "id": "twist_live_ascending_bloom_spire",
+        "name": "Live Ascending Glasshouse Spire Landmark (6 Wings + Endless Sky-Garden Prestige)",
+        "differentiator": "Unifies tactile puzzle merging and cozy landmark tycoon progression inside one living canvas — players watch their Spire grow floor-by-floor in real time and balance board space between Nectar producers and Order fulfillment.",
+        "coreRules": {
+          "livingBoardEconomy": "Tier 2+ specimens periodically sprout harvestable Nectar Drops right on the hex tray (tappable individually, swipe-collectible, or swept automatically by Wing 3 Auto-Harvester Bees), fueling Spire Radiance and Greenhouse Upgrades.",
+          "liveSpireArchitecture": "Six visually distinct Conservatory Wings physically stack onto the live procedural Spire (Terracotta Base -> Sunlit Seedbed Arch -> Pollen Gallery Dome -> Dewdrop Fountain Atrium -> Marigold Veranda -> Prismatic Rotunda -> Solar Crown Spire), shifting background lighting, drifting petals, and skylight glow.",
+          "campaignCompletionAndPrestige": "Cultivating the Tier-10 Solar World-Tree in Wing 6 triggers an explicit celebratory Conservatory Completion Ceremony (satisfying YouTube Playables completion rules) and opens Endless Sky-Garden Prestige (Ascension I, II, III...) with permanent gilded Spire badges, multiplied Sun-Token ceilings, and strictly incremental playtime/currency accounting."
+        },
+        "metaPersistence": "Cloud-saved via ytgame.game.saveData() (<4 KiB compact JSON) storing hex board state, Codex discoveries, active Wing, 5 permanent Conservatory Bench upgrades, daily streak state, and Prestige tier, plus global Conservatory Mastery Score synced via ytgame.engagement.sendScore()."
+      }
+    ],
+    "cleanRoomComplianceChecks": [
+      "Zero copied source code, art assets, audio files, level tables, character dialogues, or UI layouts from any existing merge or tycoon title.",
+      "Explicit structural separation from Merge Dragons / Merge Mansion / Travel Town: uses a radial hexagonal tray instead of rectangular square/estate grids, strips away all IAP energy walls and character-dialog story walls, introduces Drifting Sunbeam Multiplier Hexes, and renders a live real-time procedural ascending Spire.",
+      "Explicit structural separation from 2048 and Suika / Watermelon fruit-drop clones: freeform hex drag-merge & tap-tap-merge + active brass Sun-Sprinkler + icon-only Conservatory Shipments + living passive Nectar harvesting (zero gravity-drop physics containers and zero whole-board directional sliding).",
+      "100% original IP ('Bloom Spire'), original 10-tier botanical evolution ladder, original procedural Canvas vector aesthetics, and 100% synthesized Web Audio API soundscapes."
+    ]
+  },
+  "referenceArchetypes": [
+    {
+      "id": "arch_cozy_merge_evolution",
+      "archetype": "Cozy Merge-Evolution & Order-Fulfillment Sims",
+      "genreCategory": "Hypercasual Simulation / Merge",
+      "whyItWinsOnPlayables": "Consistently delivers the longest average session durations (12–18+ min) and broadest 18–54+ Tier-1 demographic appeal because visible item evolution, shadowed collection books, and bite-sized customer orders generate a soothing, zero-punishment flow state.",
+      "sevenDimensionTeardown": {
+        "ftue0to15s": "Drops the player onto a clean board with two glowing identical starter items and a subtle animated finger/arc cue; within 3 seconds the player merges them into Tier 2, sees an unmistakable pop celebration, and immediately spots a matching 1-item starter order bubble waiting above the board.",
+        "coreInputVerb": "Single-finger drag-and-drop onto an identical item plus tap-to-spawn from a central generator button. Effortless with one thumb on mobile portrait or mouse click-drag on desktop.",
+        "kinestheticJuice": "Bouncy squash-and-stretch lift on pickup, magnetic snap pull when hovering near a matching tile, brief 30ms impact swell, starburst petal particles, ascending wooden marimba/bell notes, and a sparkling 'NEW!' Codex discovery ribbon.",
+        "escalationCadence": "Unlocks higher evolution tiers and new order slot complexities every 2–3 minutes while gradually expanding active board cells and generator output tiers.",
+        "nearMissAndLossPsychology": "No harsh death screen; tension comes from 'almost finished!' Order proximity (2 of 3 items ready) and shadowed Codex curiosity ('just 1 more merge to reveal Tier 6!'), creating relentless positive pull without frustration.",
+        "metaProgressionSink": "Dual currency loop: active Orders award milestone Tokens spent on permanent Generator Grade, Starting Tier, and Value upgrades, plus a visual Botanical Discovery Codex and world restoration milestones.",
+        "rewardedAdPsychology": "Sky-high opt-in conversion (~35–45%) on Mystery High-Tier Crates right when a player is 1 merge away from an Order or new Codex tier, plus 2x Order Haul doublers right before entering the upgrade shop."
+      },
+      "structuralWeaknessToTranscend": "Mobile-port merge titles rely on predatory IAP energy bars that halt play at minute 3, bloat screens with unreadable story chat boxes, and use static square grids with zero spatial decision depth. Bloom Spire eliminates energy walls entirely, replaces story text with pure visual iconography, and upgrades the static grid with Drifting Golden Sunbeams and 6-neighbor Cross-Pollination."
+    },
+    {
+      "id": "arch_hex_spatial_chain_puzzle",
+      "archetype": "Tactile Hex-Grid Spatial Chain-Reaction Puzzles",
+      "genreCategory": "At-a-Glance Spatial Merge Puzzle",
+      "whyItWinsOnPlayables": "Hexagonal radial trays look sculptural and inviting in YouTube scroll thumbnails, scale symmetrically from 9:16 portrait to 21:9 desktop without awkward leftover strips, and turn ordinary matches into exhilarating multi-neighbor chain reactions.",
+      "sevenDimensionTeardown": {
+        "ftue0to15s": "Presents a compact 19-hex honeycombed centerpiece with high-contrast recessed sockets; hovering or tapping a piece illuminates every valid matching hex simultaneously so spatial rules click in under 3 seconds without a single word of tutorial text.",
+        "coreInputVerb": "Dual-accessible drag-merge AND tap-to-select -> tap-to-merge, backed by generous hex-center snap radii so sloppy thumb swipes never misplace tiles.",
+        "kinestheticJuice": "Outward hexagonal ripple shockwaves pulsing across all 6 adjacent tiles, parabolic hop trajectories on tap-tap merges, harmonic pitch ladders (`C5 -> D5 -> E5 -> G5 -> A5 -> C6`) on 3-way chain cascades, and subtle micro-camera breathing on big fusions.",
+        "escalationCadence": "Introduces special hex modifiers sequentially across stages: glowing multiplier hexes, neighbor-charging adjacency ripples, 3-way triplet fusions, wildcard prismatic tokens, and overlapping twin-multiplier intersections.",
+        "nearMissAndLossPsychology": "Spatial board-filling creates gentle tactical tension ('only 3 open hexes left — if I chain these Marigolds in the Sunbeam, I clear 2 tiles AND finish the Shipment!'). Pure hex puzzles fail when full boards trigger abrupt game-over wipes.",
+        "metaProgressionSink": "Usually weak in pure puzzle games (only raw high-score chasing), which caps retention around minute 4–5 unless paired with a tycoon growth horizon.",
+        "rewardedAdPsychology": "Optional board-organizer / matching-pair helper converts strongly when board occupancy exceeds 85%, provided players ALWAYS retain a free individual tile harvest/compost escape valve."
+      },
+      "structuralWeaknessToTranscend": "Abstract hex merge puzzles feel sterile after 4 minutes and punish crowded boards with frustrating Game Over resets. Bloom Spire wraps tactile hex chain-blooms inside a warm living conservatory where players can ALWAYS freely compost any tile for Nectar and never lose their Spire."
+    },
+    {
+      "id": "arch_active_idle_landmark_tycoon",
+      "archetype": "Active-Idle Cozy Landmark & Conservatory Tycoons",
+      "genreCategory": "Hypercasual Simulation / Cozy Tycoon",
+      "whyItWinsOnPlayables": "Delivers unbeatable 12–15+ minute dwell times and strong D1/D7 cloud-save return habits because watching a personal miniature architectural wonder grow floor-by-floor gives every tap tangible emotional permanence.",
+      "sevenDimensionTeardown": {
+        "ftue0to15s": "Shows the miniature landmark immediately on Frame 1 with a visible glowing progress ring; completing the very first tiny action fires golden particles straight into the monument and illuminates its first architectural detail inside 10 seconds.",
+        "coreInputVerb": "Tap/swipe to sweep floating harvest bubbles + one-tap milestone upgrades that visibly alter the live scene.",
+        "kinestheticJuice": "Curved Bezier currency arcs streaming from plants into the HUD and Spire, celebratory chime fans when a new floor rises with scaffolding-to-glass shimmer, and gentle ambient life (bobbing bees, drifting sunlit dust motes, swaying leaves).",
+        "escalationCadence": "Structured into 6 visually distinct architectural Wings/Biomes every 2–3 minutes; each Wing upgrades the skyline palette, unlocks a fresh automation perk (e.g., Auto-Harvester Bees, Dew Fountains), and advances toward a grand capstone wonder.",
+        "nearMissAndLossPsychology": "Zero failure anxiety; momentum comes from watching the Spire Wing Ring hit 85–95% ('one more Shipment unlocks Wing 3 Dewdrop Atrium & Auto-Bees!'), making quitting right before a new Wing almost impossible.",
+        "metaProgressionSink": "Multi-pillar Upgrade Bench (Generator Speed, Starting Sprout Tier, Sunbeam Width, Auto-Harvester Bees, Shipment Value) tuned so Shipment #1 ALWAYS unlocks Upgrade #1, fueling rapid early dopamine into long-horizon Prestige.",
+        "rewardedAdPsychology": "60-second Joy Overdrive boosts ('Sunburst Rush: 2x Nectar + Instant Sprinkler + Wide Sunbeams') achieve elite voluntary opt-in because cozy players love triggering a glorious visual spectacle on demand."
+      },
+      "structuralWeaknessToTranscend": "Pure idle clickers bore players in the crucial first 15 seconds due to passive waiting and flat tap-number loops. Bloom Spire fuses the live ascending Glasshouse Spire directly with high-tactility Hex Chain-Merging so second 1 through minute 15 feel simultaneously active and deeply relaxing."
+    },
+    {
+      "id": "arch_ads_only_cozy_rewarded_loop",
+      "archetype": "Playables-Native Ads-Only Rewarded Economy Loops",
+      "genreCategory": "Platform-Native Free-to-Play Monetization Architecture",
+      "whyItWinsOnPlayables": "YouTube Playables pays 55% net AdSense revenue across pre-roll, natural-transition interstitial, and strictly opt-in rewarded ads with zero IAP; aligning the game economy natively around continuous flow + high-value voluntary joy multipliers yields 6–7x more compliant ad impressions per session than shallow hypercasual toys.",
+      "sevenDimensionTeardown": {
+        "ftue0to15s": "Zero ad popups, zero consent clutter, and zero energy bars in the first 90+ seconds; the player receives an uninterrupted first Conservatory Shipment and first Upgrade Bench purchase before any interstitial is even eligible.",
+        "coreInputVerb": "Clear dual-button choice modals whenever a rewarded opportunity appears: a luminous golden opt-in Reward Button paired side-by-side with an equally clear, zero-delay free Collect / Continue button.",
+        "kinestheticJuice": "Rewarded payouts feel celebratory and abundant — bursting double coins with golden arc trails, unwrapping an animated ribboned Mystery Bloom Crate, or bathing the entire hex tray in golden Sunburst Rush rays.",
+        "escalationCadence": "Introduces rewarded placements progressively as their context becomes relevant: Shipment #1 introduces optional 2x Shipment Tokens; Wing 2+ introduces optional Zeigarnik Floating Gift Baskets & 60s Sunburst Rush; >=85% board fill surfaces optional Garden Tidy & Pair.",
+        "nearMissAndLossPsychology": "Leverages pure positive desire rather than frustration coercion: players opt in because doubling a big Shipment immediately affords Auto-Harvester Bees, or a Mystery Basket completes a Tier-6 Lantern Lotus right now.",
+        "metaProgressionSink": "Every rewarded boost feeds directly into permanent Conservatory upgrades, Codex completion, and faster Spire ascension — never into disposable dead-end timers.",
+        "rewardedAdPsychology": "Respects a post-rewarded interstitial grace buffer (45s) and strictly skips Shipment #1 interstitials (using the studio post-increment `<= 1` guard) so players associate ads with generous voluntary boosts rather than nagging interruptions."
+      },
+      "structuralWeaknessToTranscend": "Ported mobile merge apps slap rewarded ads onto artificial IAP energy locks or forced board-full revives, violating YouTube Playables §2.1 non-gating rules and driving uninstalls/bounces. Bloom Spire guarantees 100% of Wings 1–6 and Tier-10 Solar World-Tree are smoothly completable with zero ads while making voluntary rewarded moments irresistibly rewarding."
+    }
+  ],
+  "extractedWinningPatterns": [
+    {
+      "pattern": "Zero-Energy-Wall Continuous Brass Sun-Sprinkler",
+      "sourceArchetype": "arch_cozy_merge_evolution",
+      "bloomSpireApplication": "Replace mobile-IAP energy timers with a tactile brass Sun-Sprinkler holding 8 rapid charges that auto-replenish every 2.2s (upgradable to 0.9s) and instantly gain +35% charge on every Solar Bloom merge or Nectar harvest — ensuring uninterrupted 12–15+ minute sessions."
+    },
+    {
+      "pattern": "Dual-Verb Tactile Accessibility (Drag-Merge + Tap-Tap-Merge)",
+      "sourceArchetype": "arch_hex_spatial_chain_puzzle",
+      "bloomSpireApplication": "Support effortless one-finger drag-and-drop with 58% hex-radius magnetic snap AND zero-fatigue tap-to-select -> tap-to-merge parabolic hops, plus full desktop mouse hover highlights and complete keyboard hex-cursor navigation."
+    },
+    {
+      "pattern": "Sub-5-Second Interactive First Evolution & Visual-Only Order Loop",
+      "sourceArchetype": "arch_cozy_merge_evolution",
+      "bloomSpireApplication": "Boot straight onto the sunlit hex tray with two glowing Dewdrops inside a warm Golden Sunbeam and a soft pulsing merge arc (zero text paragraphs). First drag/tap by second 3 evolves a Tier-2 Twin Sprout, pops a Nectar drop, unlocks Codex #2, and fills Starter Order #1 immediately."
+    },
+    {
+      "pattern": "6-Neighbor Hex Cross-Pollination & 3-Way Chain-Bloom Dopamine",
+      "sourceArchetype": "arch_hex_spatial_chain_puzzle",
+      "bloomSpireApplication": "Make board placement meaningfully playful: every merge ripples golden pollen across 6 neighboring hexes to supercharge Nectar harvests, while merging near a third matching bloom unleashes a 3-Way Chain-Bloom Cascade + Sprout Echo."
+    },
+    {
+      "pattern": "Live Architectural Landmark Growth Visible During Core Play",
+      "sourceArchetype": "arch_active_idle_landmark_tycoon",
+      "bloomSpireApplication": "Render the live ascending procedural Bloom Spire directly in the viewport (scenic right/left panel on 16:9/21:9 desktop; panoramic sunlit crown backdrop above the hex tray on 9:16 portrait) so every Order Shipment physically illuminates and grows the player's glasshouse."
+    },
+    {
+      "pattern": "Guaranteed Shipment #1 Upgrade Affordability & Deferred Day-1 Welcome Bonus",
+      "sourceArchetype": "arch_active_idle_landmark_tycoon",
+      "bloomSpireApplication": "Apply studio skill yt-playables-monetization-qa-guards: zero cloud saves on fresh boot (`shipmentsCompleted === 0`); award Day-1 Welcome Sun-Tokens atomically upon completing Shipment #1 alongside base payout so the player immediately affords Conservatory Upgrade #1 around second 75–90."
+    },
+    {
+      "pattern": "Zero-Deadlock Free Compost Valve + Strictly Opt-In Value Multipliers",
+      "sourceArchetype": "arch_ads_only_cozy_rewarded_loop",
+      "bloomSpireApplication": "Players can ALWAYS harvest/compost any individual tile for instant Nectar with zero ad requirement, and idle matching pairs shimmer softly after 4s. All 4 rewarded placements (`double_shipment_tokens_v1`, `mystery_bloom_crate_v1`, `sunburst_rush_boost_v1`, `garden_tidy_boost_v1`) sit beside equally prominent free options, while interstitials fire ONLY at natural Shipment/Wing transitions after Shipment #1 (`shipmentsCompleted <= 1` post-increment guard) with >=105s cooldown."
+    }
+  ],
+  "antiPatternsToAvoid": [
+    {
+      "antiPattern": "Mobile-IAP Energy Bars, Cooldown Lockouts & Forced Wait Timers",
+      "whyItFails": "Energy walls were invented to sell IAP gems; on ads-only YouTube Playables they actively destroy session duration, slash ad impressions, and trigger instant player exit.",
+      "hardRule": "Zero energy paywalls ever. Brass Sun-Sprinkler regenerates continuously in 0.9–2.2s and accelerates through active Solar Blooms and Nectar harvests."
+    },
+    {
+      "antiPattern": "Story Dialogue Walls, Multi-Step Tutorial Modals & Heavy Text",
+      "whyItFails": "YouTube Playables scroll-feed users bounce inside 3–5 seconds when blocked by characters talking or instruction paragraphs; dense text also breaks narrow 390px localized DE/FR/ES layouts.",
+      "hardRule": "Zero narrative dialogue boxes and zero tutorial sentences. Teach via live sunlit merge arcs, matching-hex target halos, and icon-only Order silhouettes with crisp 1–2 word localized chips (`en/es/pt/fr/de/ja/ko`)."
+    },
+    {
+      "antiPattern": "Board-Full Game Over Resets or Ad-Gated Unjamming",
+      "whyItFails": "Wiping a cozy player's garden violates cozy trust, while requiring a rewarded ad to clear a jammed board violates YouTube Playables Monetization Certification §2.1.",
+      "hardRule": "Every single tile can ALWAYS be freely Composted/Harvested for instant Nectar via 1 tap/drag/key; highlight valid merges after 4s of hesitation; offer Garden Tidy & Pair strictly as an optional convenience boost."
+    },
+    {
+      "antiPattern": "Early Interstitial Spam & Off-by-One First-Run Guards",
+      "whyItFails": "Interrupting a player mid-drag or immediately after Shipment #1 craters D0 dwell time; checking `shipmentsCompleted < 1` after incrementing silently fires an interstitial on Shipment #1.",
+      "hardRule": "Enforce yt-playables-monetization-qa-guards: trigger interstitials ONLY at natural post-Shipment / Wing transition cards, guard Shipment #1 with post-increment `shipmentsCompleted <= 1`, enforce >=90s (target 105s) cooldown, and apply a 45s post-rewarded grace buffer."
+    },
+    {
+      "antiPattern": "AI-Slop Blurry Bitmaps, Cluttered 7x9 Micro-Sprites & Color-Only Tier Coding",
+      "whyItFails": "Blurry AI sprites fail Playables visual craft standards and inflate bundle size; tiny lookalike icons fail colorblind accessibility and 390px portrait legibility.",
+      "hardRule": "Render all 10 botanical tiers procedurally with razor-crisp unique silhouettes, subtle tier pip markers, warm WCAG AA contrast, and full muted readability (<3 MiB initial bundle)."
+    },
+    {
+      "antiPattern": "Desktop Black Bars, Orientation Locks, Swallowed Escape Keys & Phaser Visibility Leaks",
+      "whyItFails": "Direct MUST-fail triggers in YouTube Playables SDK certification (`responsive-all-aspects-no-black-bars`, `no-orientation-lock`, `escape-key-unblocked`, `PAGE_VISIBILITY_API_USED`).",
+      "hardRule": "Apply yt-playables-responsive-phaser, yt-playables-hidden-iframe-boot, and phaser-yt-visibility-isolation from Day 1: full-bleed Scale.RESIZE across 9:32–32:9, safeTop >= 56px, zero Escape `preventDefault()`, and pause/mute routed strictly through `ytgame.system`."
+    },
+    {
+      "antiPattern": "390px Localized Header Overflow, Toast-Over-Pause Bleed & Prestige Double-Crediting",
+      "whyItFails": "Proven real-world Game #1 QA traps: long DE/FR headers collide with 5-digit currency text on 390px portrait modals, floating toasts bleed above `onPause` scrims, and Prestige continuation double-counts playtime/tokens.",
+      "hardRule": "Clamp right-aligned currency labels BEFORE clamping localized left modal titles; enforce strict depth ordering `modal (80) < toast (85) < pauseScrim (90)` with toast hiding on pause; use incremental `bankedPlaytimeSec` & `bankedTokens` deltas on Endless Sky-Garden Prestige continuation."
+    }
+  ],
+  "ftueChoreography0to15s": {
+    "targetFtueSeconds": 3,
+    "zeroTextRule": "Zero tutorial paragraphs or modal popups. Maximum 1–2 word micro-cues ('MERGE!', 'SOLAR x2!', 'NEW!') paired with animated sunlit arcs that dissolve automatically the moment the player performs the verb once.",
+    "timeline": [
+      {
+        "windowSec": "0.0 - 0.8",
+        "phase": "Sunlit Live Conservatory Entry",
+        "visualAndAudio": "Calls ytgame.game.firstFrameReady() immediately (hidden-iframe-safe boot). Opens onto a sunlit, gently breathing 19-hex terracotta Conservatory Tray beneath the fledgling Bloom Spire with floating morning pollen motes and a single centered high-contrast PLAY button (safeTop >= 56px).",
+        "playerAction": "One tap, click, or Space/Enter dissolves the Play button directly into live gameplay on the exact same canvas (0ms reload hitch)."
+      },
+      {
+        "windowSec": "0.8 - 2.0",
+        "phase": "Visual Merge Telegraph Inside Golden Sunbeam",
+        "visualAndAudio": "Two glistening Tier-1 Dewdrops sit on adjacent center hexes — one bathed in the warm Golden Sunbeam cone. A gentle golden curved dotted arc pulses between them, inviting either a drag-merge or tap-tap-merge (zero text walls).",
+        "playerAction": "Player drags Dewdrop A onto Dewdrop B (or taps A then B, or presses Space -> Arrow -> Space)."
+      },
+      {
+        "windowSec": "2.0 - 3.5",
+        "phase": "First Solar Bloom Evolution (<3.5s Hook)",
+        "visualAndAudio": "Juicy squash-and-stretch fusion, warm marimba-harp fifth chord (C5 -> G5), volumetric Sunbeam flare, floating '+2x SOLAR!' pop, evolution into a perky Tier-2 Twin Sprout, instant golden Nectar droplet bounce, and a sparkling Codex Tier-2 Discovery shimmer.",
+        "playerAction": "Player experiences tactile delight, discovers Golden Sunbeam bonus, and unlocks their first evolution in under 3.5 seconds."
+      },
+      {
+        "windowSec": "3.5 - 7.5",
+        "phase": "Brass Sun-Sprinkler & First Order Fulfillment",
+        "visualAndAudio": "The Brass Sun-Sprinkler button pulses softly below the tray (1 tap pops out 2 fresh Dewdrops with crisp watering-chime pops), while Starter Order Bubble #1 above the tray glows green showing a single Tier-2 Twin Sprout silhouette with a pulsing checkmark.",
+        "playerAction": "Player taps the Sprinkler to spawn fresh Dewdrops and taps the glowing Order #1 bubble to ship their Twin Sprout — launching a celebratory golden seed-lantern arc straight into the live Bloom Spire!"
+      },
+      {
+        "windowSec": "7.5 - 15.0",
+        "phase": "Spire Illumination & Flow Lock-In",
+        "visualAndAudio": "The Bloom Spire's first glasshouse arch lights up with warm turquoise-and-gold shimmer, awarding Sun-Tokens while a Tier-3 Clover Cup Order appears above the tray and the Golden Sunbeam gracefully telegraphs its first drift to an adjacent hex.",
+        "playerAction": "Full core loop (Sprinkle -> Merge in Sunbeam -> Harvest Nectar -> Fulfill Conservatory Order -> Grow Spire) is completely internalized with zero reading; player smoothly rides toward Shipment #1 and Conservatory Upgrade #1."
+      }
+    ]
+  },
+  "dualInputPlan": {
+    "designPhilosophy": "True 100% parity across mobile one-thumb touch, desktop mouse, and desktop keyboard. Every single action supports BOTH fluid direct manipulation (drag-merge) AND effortless discrete tapping/clicking/keying (tap-tap-merge) so no player ever experiences drag fatigue or cramped hitboxes.",
+    "mobileTouch": {
+      "primaryMergeVerbs": [
+        "Drag-to-Merge: Touch-drag any specimen smoothly (elevated +14px with soft shadow + finger offset so the thumb never hides the bloom). All identical matching tiles on the hex tray illuminate with soft emerald-gold landing rings; releasing within 58% hex radius magnetically snaps and merges.",
+        "Tap-Tap-Merge (One-Thumb Ergonomics): Tap Specimen A to select (warm halo + pulsing match rings on valid partners), then tap matching Specimen B -> Specimen A hops in a snappy 160ms parabolic arc into B and merges!"
+      ],
+      "secondaryActions": [
+        "Tap Brass Sun-Sprinkler Dock (>= 56x56 CSS px, bottom-center thumb zone) -> spawns fresh sprout onto nearest open hex (smartly favoring open hexes adjacent to matching tiers).",
+        "Tap or Drag-Sweep across glowing Nectar bubbles on planted blooms -> magnetic golden collection arcs into the Nectar gauge.",
+        "Tap ready Conservatory Order Bubble -> instantly dispatches matching specimen(s) into the Bloom Spire with celebratory confetti arc.",
+        "Free Compost Valve: Drag unwanted tile to the Sunlit Compost Bin OR select tile and tap Compost icon -> instant Nectar conversion (1-tap confirmation guard on Tier 5+ rare blooms)."
+      ],
+      "ergonomics": "All interactive buttons >= 48x48 CSS px; core actions anchored cleanly in the comfortable lower 65% thumb reach in 9:16 portrait; HUD pinned strictly below safeTop >= 56px with generous corner insets clear of YouTube Playables host buttons.",
+      "orientationPolicy": "Zero orientation locks; dynamically reflows live between portrait (9:16) and landscape (16:9) without interrupting mid-drag state or resetting board progress."
+    },
+    "desktopMouse": {
+      "primaryMergeVerbs": [
+        "Left-Click Drag-and-Drop onto matching specimen with crisp 58% hex magnetic snap and real-time neighbor Cross-Pollination preview.",
+        "Click-Select + Click-Merge (identical effortless parabolic hop for trackpad and relaxed second-monitor desktop play)."
+      ],
+      "desktopErgonomicEnhancements": [
+        "Rich Hover Affordances: Hovering any specimen softly outlines all matching-tier partners on the tray and previews the 6 Cross-Pollination hexes; hovering a Conservatory Order highlights the matching specimen(s) on the tray.",
+        "Quick-Sweep Harvest: Moving cursor across Nectar bubbles while holding Left-Click (or clicking Harvest All button) sweeps all ready droplets effortlessly.",
+        "Optional Right-Click on a specimen: Harvests ready Nectar immediately (or selects for Compost if empty), never invoking unwanted browser context menus inside the canvas."
+      ],
+      "pointerRules": "Zero pointer lock; clean custom hover highlights on Upgrade Bench, Codex, and dual-choice Rewarded modals."
+    },
+    "desktopKeyboard": {
+      "bindings": {
+        "hexCursorMove": ["ArrowUp", "ArrowDown", "ArrowLeft", "ArrowRight", "KeyW", "KeyA", "KeyS", "KeyD"],
+        "selectOrMergeAtCursor": ["Space", "Enter"],
+        "triggerSunSprinkler": ["KeyE", "KeyQ"],
+        "harvestAllReadyNectar": ["KeyH"],
+        "dispatchReadyOrderSlots": ["Digit1", "Digit2", "Digit3"],
+        "compostSelectedTile": ["KeyX", "Backspace"],
+        "toggleUpgradeBench": ["KeyU"],
+        "toggleBotanicalCodex": ["KeyC"],
+        "pauseToggle": ["KeyP"],
+        "hostEscapeRule": "NEVER call event.preventDefault() on Escape; allow Escape to dismiss local overlays gracefully or bubble cleanly to the YouTube Playables host container."
+      },
+      "accessibilityNotes": "Zero rapid-mashing requirements and zero multi-key chords; full 6-Wing Campaign Completion and Tier-10 Solar World-Tree discovery are 100% achievable via keyboard alone, mouse alone, or touch alone."
+    },
+    "responsiveViewportContract": {
+      "supportedRange": "9:32 to 32:9 (verified explicitly at 390x844 portrait, 640x640 square, 1280x720 desktop 16:9, and 1680x720 ultrawide 21:9)",
+      "layoutByAspect": {
+        "portraitAspectLt0_95": "Vertical conservatory stack below safeTop >= 56px: Compact Panoramic Spire Crown & Wing Progress Ribbon (top) -> 3 Icon-Only Conservatory Order Bubbles -> Centered Hexagonal Conservatory Tray (maximizing hex size for one-thumb taps) -> Bottom Brass Sun-Sprinkler + Compost + Bench/Codex Dock.",
+        "squareAspect0_95to1_25": "Balanced centerpiece layout: Compact Spire Preview & Orders pinned top-left/top-right above a generously scaled centered Hex Tray, with Brass Sun-Sprinkler & Conservatory Tools docked cleanly along bottom edge.",
+        "landscapeAndUltrawideAspectGt1_25": "Full-bleed sunlit conservatory panorama with zero black bars: Left scenic zone houses the tall Live Ascending Bloom Spire Landmark & Wing Atmosphere; Center zone showcases the large tactile Hexagonal Conservatory Tray; Right zone cleanly stacks Conservatory Order Cards, Brass Sun-Sprinkler, and Bench/Codex quick panels."
+      },
+      "hudSafetyAndI18nRules": "Top HUD strictly below safeTop >= 56px and inset from top corners. Every modal header enforces currency-first width clamping (`maxCurrencyW = max(96, availHeaderW * 0.46)`) before clamping localized titles (`en/es/pt/fr/de/ja/ko`) so 5-digit balances never overlap on 390px screens."
+    }
+  },
+  "kinestheticJuiceSpec": {
+    "tactileMergeFeedback": {
+      "pickupLiftPx": 14,
+      "pickupSquashScale": "1.0 -> 1.14x with soft elliptical drop shadow and gentle 4-degree sway",
+      "mergeImpactSquash": "28ms crisp impact squeeze (1.22x wide, 0.80x tall) rebounding via spring easing into the newly evolved botanical silhouette",
+      "hitStopMs": {
+        "standardMergeMs": 0,
+        "solarBloomSunbeamMs": 28,
+        "threeWayChainBloomMs": 42,
+        "newCodexTierDiscoveryMs": 65
+      },
+      "pollenAndPetalParticles": "Radial burst of tier-tinted botanical petals + shimmering golden pollen motes on every merge; Cross-Pollination projects a luminous 6-sided golden honeycomb wave across all adjacent hexes."
+    },
+    "cameraAndLandmarkFeedback": {
+      "chainBloomMicroPulse": "Gentle 1.5–2.5px cozy elastic camera bounce (never harsh violent screen-shake) on 3-Way Chain-Blooms and Tier 6+ discoveries.",
+      "orderDispatchArc": "Fulfilled botanical leaps off its hex into an illuminated seed-lantern ribbon that curves directly into the live Bloom Spire, triggering a warm turquoise-and-gold glass chime wave up the tower facade.",
+      "ambientConservatoryLife": "Drifting diagonal sunlit dust motes, softly breathing leaves, circling miniature Golden Auto-Harvester Bees (Wing 3+), and gentle cloud parallax behind the Spire glass arches."
+    },
+    "proceduralWebAudioSynth": {
+      "comboMarimbaScale": "Warm wooden marimba + glass celesta pentatonic scale ascending across 10 pitch steps (C5 -> D5 -> E5 -> G5 -> A5 -> C6 -> D6 -> E6 -> G6 -> A6) during Chain-Blooms and rapid consecutive merges.",
+      "sprinklerAudio": "Sparkling triple water-droplet plink + warm brass valve puff.",
+      "solarBloomAudio": "Shimmering sunlit harp fifth/ninth glissando layered over a gentle warm bass bloom.",
+      "nectarCollectAudio": "Soft crystal-dew pop pitched up +1 semitone per rapid swipe-collected drop.",
+      "wingAscensionAudio": "Lush sunlit major-7th conservatory chord swell synchronized to the new Glasshouse Wing rising on the Spire.",
+      "audioCompliance": "100% Web Audio API procedural synthesis unlocked on first gesture, strictly synced to ytgame.system.isAudioEnabled() and onAudioEnabledChange (via phaser-yt-visibility-isolation); zero external audio files."
+    },
+    "mutedPlayReadability": [
+      "Every Solar Bloom, Cross-Pollination charge, and 3-Way Chain-Bloom projects crisp floating numeric/icon tags (`+2x SOLAR`, `x3 CHAIN!`, `+15 NECTAR`) plus unmistakable radial pollen rings.",
+      "Ready Conservatory Orders bounce gently with a high-contrast emerald check badge and connect via subtle dotted shimmer lines to matching specimens on the tray.",
+      "Drifting Golden Sunbeams clearly telegraph their next hex destination 2.5s prior via a sweeping sunlit border ring.",
+      "Botanical Codex discoveries display an unmissable radiating sunlit silhouette card burst playable 100% muted."
+    ]
+  },
+  "escalationAndNoveltyBlueprint": {
+    "sessionTargetMinutes": "12–15+ minutes average continuous flow punctuated by celebratory 90–150s Conservatory Shipments and 2–3 minute Wing ascensions",
+    "noveltyRule": "Every single one of the 6 Conservatory Wings introduces a visually unmistakable, zero-text gameplay twist AND physically constructs a new sunlit glasshouse tier onto the live Bloom Spire — culminating in an explicit Tier-10 Solar World-Tree Completion Ceremony that seamlessly opens Endless Sky-Garden Prestige.",
+    "wingCadence": [
+      {
+        "wing": 1,
+        "wingName": "Sunlit Seedbed",
+        "targetMinuteWindow": "0.0 - 2.5 min",
+        "targetCodexTiers": "Tier 1 Dewdrop -> Tier 4 Marigold Bud",
+        "newMechanic": "Core Hex Drag/Tap-Tap Merge, continuous Brass Sun-Sprinkler, Drifting Golden Sunbeam Multiplier Hex (2x Solar Bloom + +35% Sprinkler recharge), Living Nectar Drops, and icon-only Conservatory Shipments.",
+        "spireVisualUpgrade": "Terracotta conservatory terrace & warm sunlit glass entrance arches illuminate.",
+        "pacingGoal": "Sub-3.5s first evolution; Shipment #1 completes around 60–90s (zero interstitial, grants deferred Day-1 Welcome Sun-Tokens) and immediately affords Conservatory Upgrade #1."
+      },
+      {
+        "wing": 2,
+        "wingName": "Pollen Gallery",
+        "targetMinuteWindow": "2.5 - 5.0 min",
+        "targetCodexTiers": "Tier 5 Terracotta Fern -> Tier 6 Lantern Lotus",
+        "newMechanic": "Hex-Adjacency Cross-Pollination Ripples (every merge charges all 6 surrounding neighbors for instant boosted Nectar) & 3-Way Chain-Bloom Cascades (merging near a 3rd identical bloom spawns Tier-(N+1) + bonus Tier-N Sprout Echo!).",
+        "spireVisualUpgrade": "Second Spire story rises with arched botanical ribs and drifting golden pollen curtains; Hex Tray expands cleanly from 19 to 23 active planters.",
+        "pacingGoal": "Elevates puzzle joy from simple pairs to spatial cluster choreography; introduces optional Zeigarnik Mystery Bloom Crate when 1 merge away from Tier 6 Lantern Lotus."
+      },
+      {
+        "wing": 3,
+        "wingName": "Dewdrop Atrium",
+        "targetMinuteWindow": "5.0 - 7.5 min",
+        "targetCodexTiers": "Tier 6 Lantern Lotus -> Tier 7 Sunburst Bonsai",
+        "newMechanic": "Passive Dew Fountains (corner conservatory spouts that gently mist an adjacent empty hex with a free sprout every 14s) & Auto-Harvester Bees (adorable golden bees that zip across pollinated flowers sweeping Nectar automatically).",
+        "spireVisualUpgrade": "Turquoise crystal atrium dome & sparkling waterfall cascade light up on the Spire.",
+        "pacingGoal": "Delivers peak cozy-tycoon automation joy — the garden now feels vibrantly alive around minute 6, locking in 10+ minute session retention."
+      },
+      {
+        "wing": 4,
+        "wingName": "Marigold Veranda",
+        "targetMinuteWindow": "7.5 - 10.0 min",
+        "targetCodexTiers": "Tier 7 Sunburst Bonsai -> Tier 8 Amber Orchid",
+        "newMechanic": "Optional Timed Golden Rush Orders (gilded caravan order slot awarding +75% Sun-Tokens & a free Sunburst Spark if shipped within 50s — gracefully reverts to a standard permanent order with zero penalty if missed).",
+        "spireVisualUpgrade": "Warm marigold-stained-glass sky-bridge & fluttering lantern banners adorn the Spire; Hex Tray expands to full 27-hex Master Conservatory footprint.",
+        "pacingGoal": "Adds delicious voluntary urgency and high-intent moment for the 60s Sunburst Rush rewarded boost without breaking cozy safety."
+      },
+      {
+        "wing": 5,
+        "wingName": "Prismatic Rotunda",
+        "targetMinuteWindow": "10.0 - 12.5 min",
+        "targetCodexTiers": "Tier 8 Amber Orchid -> Tier 9 Crystal Grove",
+        "newMechanic": "Twin Counter-Drifting Golden Sunbeams (overlapping beams forge a 4x Prismatic Super-Solar Hex!) & rare Prismatic Dew Wildcards (earned every 3rd Chain-Bloom or Shipment milestone; merges cleanly with ANY Tier 1–8 bloom!).",
+        "spireVisualUpgrade": "Faceted prismatic skylight rotunda refracting warm rainbow caustics across the conservatory sky.",
+        "pacingGoal": "Explosive late-session power fantasy with huge chain combos and rapid surge toward the grand botanical apex."
+      },
+      {
+        "wing": 6,
+        "wingName": "Solar Crown Dome",
+        "targetMinuteWindow": "12.5 - 15.0+ min",
+        "targetCodexTiers": "Tier 9 Crystal Grove -> Tier 10 Solar World-Tree",
+        "newMechanic": "Apex Conservatory Finale: cultivating the first Tier-10 Solar World-Tree crowns the Glasshouse Spire in sunlit emerald-and-gold radiance, triggering an explicit celebratory Conservatory Completion Ceremony with full stats, Master Botanist Crest, and seamless entry into Endless Sky-Garden Prestige (Ascension I, II, III... with permanent Sun-Token multipliers, gilded Spire halos, and incremental delta accounting).",
+        "spireVisualUpgrade": "The living Solar World-Tree bursts through the crowning glass dome above sunlit clouds.",
+        "pacingGoal": "Cleanly satisfies YouTube Playables content-completion certification around minute 12–15 while creating an infinite cozy prestige & leaderboard loop for multi-day returners."
+      }
+    ]
+  },
+  "nearMissAndMonetizationPsychology": {
+    "nearMissAndZeigarnikTensionDrivers": [
+      "One-Merge-Away Order Glow: Conservatory Order bubbles softly shimmer whenever the player's board contains 1 merge away from completion — creating crisp micro-goal pull every 15–30 seconds.",
+      "Shadowed Codex Silhouette Curiosity: Showing the luminous outline of the very next undiscovered botanical tier (e.g., 'Tier 6 Lantern Lotus — 1 Merge Away!') keeps players flowing continuously toward minute 15.",
+      "Sunbeam Drift Timing Window: The 2.5s warm rim telegraph before the Golden Sunbeam glides to an adjacent hex creates an engaging 'slide it in right now for 2x Solar Bloom!' micro-thrill with zero punishment if missed.",
+      "Non-Punitive Golden Rush Countdown (Wing 4+): Sparkling bonus-multiplier orders add lively sprint excitement while safely converting into regular orders upon timeout (zero loss frustration).",
+      "Guaranteed Zero-Soft-Lock Confidence: Free individual tile Compost + 4-second gentle match-pair shimmer ensure board crowding feels like a solvable puzzle moment rather than an unfair wall."
+    ],
+    "zeroEnergyWallPlayablesPacing": {
+      "philosophy": "Maximize ad-funded dwell time (12–15+ min) by never stalling active hands. Brass Sun-Sprinkler refills naturally every 2.2s (upgradable to 0.9s), Solar Blooms refund +35% sprinkler charge, and Wing 3 Dew Fountains + Auto-Harvester Bees keep the board richly active.",
+      "shipmentCadenceSec": "Every 90–150s of cozy play culminates in a celebratory 3-Order Conservatory Shipment Dispatch — establishing the exact natural transition rhythm for upgrades, cloud saves, and compliant interstitial pacing."
+    },
+    "interstitialGuardrails": {
+      "naturalTransitionsOnly": true,
+      "triggerMoment": "Strictly on post-Shipment / Wing Milestone transition dismiss (NEVER mid-drag, NEVER mid-merge, NEVER during active Rush).",
+      "skipFirstRun": true,
+      "firstShipmentPostIncrementGuard": "Follows yt-playables-monetization-qa-guards: evaluate `save.shipmentsCompleted <= 1` and `sessionShipmentsCompleted <= 1` AFTER incrementing on Shipment completion so Shipment #1 NEVER fires an interstitial.",
+      "cooldownSecMin": 90,
+      "cooldownSecRecommended": 105,
+      "postRewardedGraceSec": 45,
+      "deferredDay1WelcomeBonus": "Fresh profiles (`shipmentsCompleted === 0`) execute 0 cloud saves on boot; Day-1 Welcome Sun-Tokens award atomically upon Shipment #1 completion to guarantee immediate Conservatory Upgrade #1 affordability."
+    },
+    "rewardedAdMoments": [
+      {
+        "placementKey": "double_shipment_tokens",
+        "suggestedRewardId": "double_shipment_tokens_v1",
+        "triggerCondition": "Post-Shipment / Wing Milestone Celebration Card whenever earned Sun-Tokens >= 35 (dynamically highlighted with a subtle badge when 2x immediately affords an Upgrade Bench perk).",
+        "emotionalHook": "High-intent immediate gratification — doubles a completed Conservatory Shipment haul right before upgrading the Brass Sun-Sprinkler or Auto-Harvester Bees.",
+        "unblockedAlternative": "Equally prominent, zero-delay free 'Collect' button awarding 100% of earned base Sun-Tokens immediately."
+      },
+      {
+        "placementKey": "mystery_bloom_crate",
+        "suggestedRewardId": "mystery_bloom_crate_v1",
+        "triggerCondition": "Optional Floating Conservatory Gift Basket drifting gently in the upper conservatory corner (appears at most once per 180s in Wing 2+ when the player is 1–2 merges away from a new Codex Tier or active Order).",
+        "emotionalHook": "Peak Zeigarnik curiosity — unwraps a high-tier matching botanical specimen (matching maxDiscoveredTier - 2, capped cleanly for balance) to spark an instant Chain-Bloom or Codex reveal; standard milestone crates remain freely earnable every Wing.",
+        "unblockedAlternative": "Completely dismissible / ignorable floating basket with clear 'No Thanks' close button inside preview modal; zero gameplay pause or block."
+      },
+      {
+        "placementKey": "sunburst_rush_boost",
+        "suggestedRewardId": "sunburst_rush_boost_v1",
+        "triggerCondition": "Optional glowing golden Sunburst button beside the Brass Sun-Sprinkler (unlocked after Shipment #1, 180s cooldown between uses).",
+        "emotionalHook": "Pure cozy spectacle & acceleration — unleashes a 60-second Sunburst Rush granting 2x Nectar output, instant Sprinkler full-charge + 2x recharge speed, and a wide 3-hex Golden Sunbeam Cluster across the tray.",
+        "unblockedAlternative": "Standard zero-ad continuous play with naturally recharging Brass Sun-Sprinkler and Drifting Golden Sunbeam always active."
+      },
+      {
+        "placementKey": "garden_tidy_boost",
+        "suggestedRewardId": "garden_tidy_boost_v1",
+        "triggerCondition": "Optional subtle Conservatory Helper badge surfaced ONLY when >=85% of hex tiles are occupied (max once per 150s).",
+        "emotionalHook": "Delightful spatial relief — neatly clusters matching specimens side-by-side in a sweeping animation AND drops a bonus matching pair onto freed space.",
+        "unblockedAlternative": "Players can ALWAYS freely Harvest/Compost any individual tile for immediate Nectar with zero ad requirement, plus clear 'Keep Playing' dismissal."
+      }
+    ]
+  },
+  "handoffToStage3": {
+    "nextAgent": "game-architect",
+    "keySpecificationsToFormalize": [
+      "Formalize exact 10-tier Botanical Evolution value tables (Nectar/sec passive rates, Compost Nectar values, Order Sun-Token payouts, and 3-Way Chain-Bloom Sprout Echo rules).",
+      "Specify exact mathematical cost & benefit curves for the 5 permanent Conservatory Upgrade Bench pillars (Brass Sprinkler Speed, Starting Sprout Tier, Sunbeam Radiance & Width, Auto-Harvester Bees, Shipment Value) ensuring Shipment #1 + deferred Day-1 Welcome Tokens guarantee immediate Upgrade #1 purchase.",
+      "Formalize Hex Tray coordinate topology (axial `(q, r)` expansion: Wing 1 = 19 hexes, Wing 2–3 = 23 hexes, Wing 4–6 = 27 hexes), Drifting Sunbeam pathfinding, Wing 5 Twin-Sunbeam Overlap math, and Prismatic Dew Wildcard drop cadence.",
+      "Design compact versioned cloud-save schema (< 4 KiB serialized, strictly < 10 KiB cap) persisting hex board specimens, Codex flags, active Wing, 5 upgrades, daily streak, and Endless Sky-Garden Prestige tier with strictly incremental delta accounting (`bankedPlaytimeSec` / `bankedTokens`), plus `ytgame.engagement.sendScore()` Conservatory Mastery Score.",
+      "Lock compliant ad economy (`interstitialPolicy`: `naturalTransitionsOnly=true`, `cooldownSec=105`, `skipFirstRun=true` via post-increment `<= 1`, `postRewardedGraceSec=45`; all 4 deterministic non-PII `rewardId` placements with explicit equal-weight free alternatives) and complete ESA AGI accessibility + 7-locale (`en/es/pt/fr/de/ja/ko`) metadata."
+    ]
+  }
+}
