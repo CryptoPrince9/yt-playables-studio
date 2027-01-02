@@ -157,3 +157,13 @@ All 6 games are **`ACTIVE` / `VISIBLE` / `PASSED (Bridge 2.5.4)`** on Playgama w
   - Reddit: https://www.reddit.com/r/playgamabridge/submit?url=https%3A%2F%2Fplaygama.ai%2Fplay%2Fsekiwldayllnpj&title=I+made+a+game+called+Drift+Canyon+with+AI+and+fine-tuned+it+myself
   - Facebook: https://www.facebook.com/sharer/sharer.php?u=https%3A%2F%2Fplaygama.ai%2Fplay%2Fsekiwldayllnpj
   - LinkedIn: https://www.linkedin.com/sharing/share-offsite/?url=https%3A%2F%2Fplaygama.ai%2Fplay%2Fsekiwldayllnpj
+
+
+---
+
+## Live Foundplay Listings (Instant Play Enabled, Monetizing via Playgama URLs)
+
+- **Solstice Links:** https://foundplay.io/games/solstice-links (`live`, Instant Play enabled)
+- **Ricochet Forge:** https://foundplay.io/games/ricochet-forge (`live`, Instant Play enabled)
+- **Drift Canyon:** https://foundplay.io/games/drift-canyon (`live`, Instant Play enabled)
+- **Aegis Bastion, Bloom Spire, Prism Orbit:** Scheduled automatically for tomorrow (`2027-01-03 07:45 UTC`) once Foundplay's 3-games/day new-account cap resets.
