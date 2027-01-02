@@ -124,3 +124,36 @@ Hold off on building Wave 2 until we observe real player & monetization signals 
 1. **Approval signal:** At least 1–2 games live on Playgama partner portals (or CrazyGames / Poki / YouTube Playables).
 2. **Retention signal:** Average playtime >= 5–8 min and D1 return > 15% on top-performing genre(s).
 3. **Revenue signal:** Positive ad eCPM / rewarded fill rate confirming which genre (Mini-Golf, Brick-Breaker, Drift Racing, Tower Defense, Cozy Merge, or Orbital Arcade) earns the highest revenue per 1,000 plays — then double down on that winning genre for Wave 2!
+
+
+---
+
+## Live Playgama Qualification Registry (Published Jan 2, 2027)
+
+All 6 games are **`ACTIVE` / `VISIBLE` / `PASSED (Bridge 2.5.4)`** on Playgama with automatic catalog review handover enabled once qualification targets are reached:
+
+| # | Game | Playgama App ID | Live Playgama Qualification URL | QA Tool Link |
+|---|---|---|---|---|
+| 1 | **Prism Orbit** | `cmye1sne74c4q160hi7rjzc94` | https://playgama.ai/play/d6iyp5yhragxbu | https://developer.playgama.com/qa-tool/cmye1thjq4c6al60hlau49tfm |
+| 2 | **Bloom Spire** | `cmye1sni372dnnx0h3syak3v9` | https://playgama.ai/play/aq3gnrc5x4543w | https://developer.playgama.com/qa-tool/cmye1thns72f5nx0htkhsc8h6 |
+| 3 | **Drift Canyon** | `cmye1snrz4c4sl60h0xzmmoj2` | https://playgama.ai/play/sekiwldayllnpj | https://developer.playgama.com/qa-tool/cmye1thy04c6fl60hb67isx8f |
+| 4 | **Aegis Bastion** | `cmye1so0872dpnx0hdue817wa` | https://playgama.ai/play/mnwh442axgfy2a | https://developer.playgama.com/qa-tool/cmye1ti7l72f8nx0hps8y3ar0 |
+| 5 | **Ricochet Forge** | `cmye1so9y4c4ul60hetv3wrx9` | https://playgama.ai/play/d74jsmcrt42yzx | https://developer.playgama.com/qa-tool/cmye1tihj72fdnx0hwdwm2vey |
+| 6 | **Solstice Links** | `cmye1soih4c4wl60hdffeh37o` | https://playgama.ai/play/tj4kwujodpp2mm | https://developer.playgama.com/qa-tool/cmye1tirn72fgnx0h7pcpplvr |
+
+### 1-Click Share Links to Claim 3 Free Playgama DSP Traffic Campaigns (Top 3 Priority Genres)
+- **Solstice Links** (`https://playgama.ai/play/tj4kwujodpp2mm`):
+  - X: https://x.com/intent/post?text=I+made+a+game+called+Solstice+Links+with+AI+and+fine-tuned+it+myself.+Play+it+free+on+%40PlaygamaCom%3A+https%3A%2F%2Fplaygama.ai%2Fplay%2Ftj4kwujodpp2mm%0A%23playgama+%23gamedev
+  - Reddit: https://www.reddit.com/r/playgamabridge/submit?url=https%3A%2F%2Fplaygama.ai%2Fplay%2Ftj4kwujodpp2mm&title=I+made+a+game+called+Solstice+Links+with+AI+and+fine-tuned+it+myself
+  - Facebook: https://www.facebook.com/sharer/sharer.php?u=https%3A%2F%2Fplaygama.ai%2Fplay%2Ftj4kwujodpp2mm
+  - LinkedIn: https://www.linkedin.com/sharing/share-offsite/?url=https%3A%2F%2Fplaygama.ai%2Fplay%2Ftj4kwujodpp2mm
+- **Ricochet Forge** (`https://playgama.ai/play/d74jsmcrt42yzx`):
+  - X: https://x.com/intent/post?text=I+made+a+game+called+Ricochet+Forge+with+AI+and+fine-tuned+it+myself.+Play+it+free+on+%40PlaygamaCom%3A+https%3A%2F%2Fplaygama.ai%2Fplay%2Fd74jsmcrt42yzx%0A%23playgama+%23gamedev
+  - Reddit: https://www.reddit.com/r/playgamabridge/submit?url=https%3A%2F%2Fplaygama.ai%2Fplay%2Fd74jsmcrt42yzx&title=I+made+a+game+called+Ricochet+Forge+with+AI+and+fine-tuned+it+myself
+  - Facebook: https://www.facebook.com/sharer/sharer.php?u=https%3A%2F%2Fplaygama.ai%2Fplay%2Fd74jsmcrt42yzx
+  - LinkedIn: https://www.linkedin.com/sharing/share-offsite/?url=https%3A%2F%2Fplaygama.ai%2Fplay%2Fd74jsmcrt42yzx
+- **Drift Canyon** (`https://playgama.ai/play/sekiwldayllnpj`):
+  - X: https://x.com/intent/post?text=I+made+a+game+called+Drift+Canyon+with+AI+and+fine-tuned+it+myself.+Play+it+free+on+%40PlaygamaCom%3A+https%3A%2F%2Fplaygama.ai%2Fplay%2Fsekiwldayllnpj%0A%23playgama+%23gamedev
+  - Reddit: https://www.reddit.com/r/playgamabridge/submit?url=https%3A%2F%2Fplaygama.ai%2Fplay%2Fsekiwldayllnpj&title=I+made+a+game+called+Drift+Canyon+with+AI+and+fine-tuned+it+myself
+  - Facebook: https://www.facebook.com/sharer/sharer.php?u=https%3A%2F%2Fplaygama.ai%2Fplay%2Fsekiwldayllnpj
+  - LinkedIn: https://www.linkedin.com/sharing/share-offsite/?url=https%3A%2F%2Fplaygama.ai%2Fplay%2Fsekiwldayllnpj
