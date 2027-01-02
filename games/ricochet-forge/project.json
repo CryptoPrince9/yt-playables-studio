@@ -1,0 +1,20 @@
+{
+  "slug": "ricochet-forge",
+  "title": "Ricochet Forge",
+  "version": "1.0.0",
+  "createdAt": "2027-01-02T05:33:02.894Z",
+  "currentStage": "research",
+  "completedStages": [],
+  "kpis": {
+    "targetAvgPlaytimeMin": 10,
+    "maxInitialBundleMiB": 5,
+    "targetRewardedOptInRate": 0.35
+  },
+  "history": [
+    {
+      "ts": "2027-01-02T05:33:02.896Z",
+      "event": "PROJECT_CREATED",
+      "stage": "research"
+    }
+  ]
+}

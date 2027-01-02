@@ -1,0 +1,78 @@
+{
+  "schemaVersion": 1,
+  "slug": "ricochet-forge",
+  "title": "Ricochet Forge",
+  "version": "1.0.0",
+  "genre": "Action",
+  "subGenre": "Roguelite Brick-Breaker",
+  "elevatorPitch": "Aim molten orb volleys, trigger Chain Lightning & Bomb Octagons, draft roguelite Forge Relics every 3 waves, and shatter 12 Foundry Floors plus Endless Furnace Prestige!",
+  "howToPlay": "Drag anywhere (or aim with Left/Right and press Space/Enter) to launch a stream of glowing Forge Orbs. Break numbered Runic Bricks before they reach the danger line! Hit Cyan Split Prisms for bonus orbs, Ember Bomb Octagons for cross-blasts, and collect +1 Orb Rings. Draft a powerful Forge Relic every 3 waves, fire Anvil Overdrive (Space) at 100% heat to crack the entire bottom row, and spend Ember Ingots in the Forge on 5 permanent upgrades.",
+  "coreLoop": {
+    "summary": "Drag-aim & fire multi-orb volleys -> ricochet off Runic Bricks, Split Prisms & Bomb Octagons -> draft roguelite Relics every 3 waves -> unleash Anvil Overdrive -> clear 12 Foundry Floors & 3 Boss Cores -> upgrade 5 Forge tracks -> push Endless Furnace Prestige.",
+    "controls": {
+      "touchMouse": "Drag anywhere in the Forge Chamber to preview trajectory and release to fire; tap OVERDRIVE or RECALL buttons.",
+      "keyboard": "Left/Right adjust aim angle, Space/Enter fires volley (or triggers Overdrive during volley), R recalls orbs early. Escape is NEVER captured."
+    }
+  },
+  "monetization": {
+    "preRoll": true,
+    "interstitialPolicy": {
+      "skipFirstRun": true,
+      "naturalTransitionsOnly": true,
+      "youtubeCooldownMs": 90000,
+      "playgamaManagedInterval": true
+    },
+    "rewardedPlacements": [
+      { "rewardId": "forge_anvil_revive", "label": "Anvil Revive (Clear Bottom 2 Rows)" },
+      { "rewardId": "forge_ingots_2x", "label": "2x Ember Ingots" },
+      { "rewardId": "forge_ingot_crate", "label": "Forge Crate (+95 Ingots)" }
+    ]
+  },
+  "accessibility": {
+    "agiTags": [
+      "Playable Without Sound",
+      "Clear Text",
+      "High Contrast Visuals",
+      "Basic Input Remapping / Multi-Input (Touch, Mouse, Keyboard)",
+      "Pause Anytime (via Platform Pause)",
+      "Reduced Motion Option"
+    ]
+  },
+  "storeLocalizations": {
+    "en": {
+      "title": "Ricochet Forge",
+      "shortDescription": "Aim molten orb volleys, draft roguelite Forge Relics, and shatter Runic Bricks in explosive arcade action!",
+      "description": "Step into the obsidian foundry in Ricochet Forge, a fast roguelite brick-breaker built for instant play. Drag to aim precision orb volleys that ricochet off numbered Runic Bricks, Ember Bomb Octagons, and Violet Split Prisms. Every 3 waves, draft 1 of 3 powerful Forge Relics—Chain Lightning, Molten Piercer, Twin Split, or Blast Wave—to build insane bounce combos. Charge Anvil Overdrive to crack the bottom threat row, defeat 3 Boss Anvil Cores across 12 floors, upgrade 5 permanent Forge tracks, and dominate Endless Furnace Prestige."
+    },
+    "es": {
+      "title": "Ricochet Forge",
+      "shortDescription": "Lanza ráfagas de orbes, elige Reliquias roguelite y destruye ladrillos rúnicos en combos explosivos.",
+      "description": "Domina la forja en Ricochet Forge. Apunta y dispara ráfagas de orbes candentes contra ladrillos rúnicos, octágonos bomba y prismas divisores. Elige reliquias cada 3 oleadas, activa Sobrecarga del Yunque y conquista 12 pisos y el modo Horno Infinito."
+    },
+    "pt": {
+      "title": "Ricochet Forge",
+      "shortDescription": "Dispare rajadas de orbes, escolha Relíquias roguelite e estilhace blocos rúnicos em combos explosivos!",
+      "description": "Entre na forja vulcânica em Ricochet Forge. Mire e lance rajadas de orbes contra blocos rúnicos, bombas octogonais e prismas. Escolha relíquias a cada 3 ondas, ative a Sobrecarga da Bigorna e conquiste 12 andares e a Fornalha Infinita."
+    },
+    "fr": {
+      "title": "Ricochet Forge",
+      "shortDescription": "Tirez des salves d'orbes, choisissez des Reliques roguelite et brisez les briques runiques !",
+      "description": "Entrez dans la forge d'obsidienne avec Ricochet Forge. Visez et lancez vos salves d'orbes sur les briques runiques, bombes octogonales et prismes. Choisissez une Relique toutes les 3 vagues et conquérez 12 étages et le Fourneau Infini."
+    },
+    "de": {
+      "title": "Ricochet Forge",
+      "shortDescription": "Feuere glühende Kugel-Salven, wähle Roguelite-Relikte und zerschmettere Runensteine!",
+      "description": "Betritt die Schmiede in Ricochet Forge. Ziele und entfessle Kugelsalven gegen Runensteine, Bomben-Oktagone und Prismen. Wähle alle 3 Wellen ein Schmiederelikt und bezwinge 12 Etagen sowie den Endlos-Ofen."
+    },
+    "ja": {
+      "title": "Ricochet Forge",
+      "shortDescription": "灼熱オーブを連射し、ローグライト遺物を集めてルーンブロックを粉砕する爽快アクション！",
+      "description": "黒曜石の鍛冶場で灼熱オーブを放つローグライト・ブロック崩し！3ウェーブごとに遺物を選び、チェインライトニングや爆弾ブロックで連鎖コンボを決めよう。全12階層とエンドレス炉を制覇せよ！"
+    },
+    "ko": {
+      "title": "Ricochet Forge",
+      "shortDescription": "작열하는 오브를 연사하고 로그라이트 유물을 조합해 룬 블록을 부수는 아케이드 액션!",
+      "description": "흑요석 대장간에서 펼쳐지는 로그라이트 벽돌깨기 Ricochet Forge! 3웨이브마다 유물을 선택하고 번개 연쇄와 폭탄 블록으로 폭발적인 콤보를 완성하세요. 12개 층과 무한 용광로에 도전하세요."
+    }
+  }
+}

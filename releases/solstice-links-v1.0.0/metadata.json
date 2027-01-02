@@ -1,0 +1,63 @@
+{
+  "schemaVersion": 1,
+  "slug": "solstice-links",
+  "version": "1.0.0",
+  "defaultLanguage": "en",
+  "genre": "Sports",
+  "subGenre": "Arcade Mini-Golf",
+  "monetizationSettings": {
+    "preRollAds": true,
+    "interstitialAds": true,
+    "rewardedAds": true,
+    "rewardIds": [
+      "links_mulligan_undo",
+      "links_purse_2x",
+      "links_pro_bag_bonus"
+    ],
+    "inAppPurchases": false,
+    "thirdPartyAdSdks": false
+  },
+  "localizations": {
+    "en": {
+      "title": "Solstice Links",
+      "shortDescription": "Bank trick shots through wind streams and warp portals across 18 floating sky-island mini-golf courses!",
+      "description": "Tee off above the clouds in Solstice Links, a crisp one-finger sky-island mini-golf game built for instant play. Pull back to aim with a live bounce preview, bank off marble walls, ricochet off Golden Bumper Gems, glide across Azure Wind Streams, and teleport through Solstice Warp Portals. Chain Hole-in-One streaks across 18 handcrafted holes, unlock 5 permanent Clubhouse Bag upgrades (Power Driver, Aim Sight, Cup Magnet, Sand Wedge, Coin Purse), and compete in Endless Pro Tour Prestige."
+    },
+    "es": {
+      "title": "Solstice Links",
+      "shortDescription": "Haz tiros con efecto, cruza portales y emboca hoyos en uno en 18 campos flotantes de minigolf.",
+      "description": "Juega minigolf entre las nubes en Solstice Links. Arrastra para apuntar, rebota en muros de mármol, usa corrientes de viento y portales del solsticio, mejora tu bolsa de palos y domina los 18 hoyos y el Tour Infinito."
+    },
+    "pt": {
+      "title": "Solstice Links",
+      "shortDescription": "Faça tacadas incríveis, passe por portais e acerte Hole-in-One em 18 ilhas flutuantes de minigolfe!",
+      "description": "Jogue minigolfe nas nuvens em Solstice Links. Puxe para mirar com prévia de rebote, use correntes de vento e portais do solstício, evolua 5 equipamentos no Clube e domine 18 buracos e o Tour Pro Infinito."
+    },
+    "fr": {
+      "title": "Solstice Links",
+      "shortDescription": "Réussissez des coups spectaculaires à travers vents et portails sur 18 parcours de minigolf aériens !",
+      "description": "Jouez au minigolf dans les nuages avec Solstice Links. Tirez pour viser avec rebond en direct, utilisez courants d'air et portails, améliorez vos clubs et conquérez 18 trous plus le Pro Tour Infini."
+    },
+    "de": {
+      "title": "Solstice Links",
+      "shortDescription": "Meistere Trickshots durch Windströme und Portale auf 18 schwebenden Himmels-Minigolfbahnen!",
+      "description": "Schlag über den Wolken ab in Solstice Links! Ziehen zum Zielen mit Abprall-Vorschau, nutze Windströme, Bumper-Juwelen und Portale, verbessere dein Club-Bag und bezwinge 18 Löcher sowie die Endlos-Pro-Tour."
+    },
+    "ja": {
+      "title": "Solstice Links",
+      "shortDescription": "風流やワープポータルを駆使し、天空の島18コースでホールインワンを狙う爽快ミニゴルフ！",
+      "description": "青空に浮かぶ18コースを攻略するミニゴルフゲーム！引っ張って狙い、大理石の壁反射・バンパー・ワープポータルで華麗なトリックショットを決めよう。クラブ強化とエンドレス・プロツアー搭載！"
+    },
+    "ko": {
+      "title": "Solstice Links",
+      "shortDescription": "바람길과 워프 포털을 활용해 하늘섬 18개 미니골프 코스에서 홀인원에 도전하세요!",
+      "description": "구름 위 18개 코스에서 즐기는 미니골프 Solstice Links! 당겨서 조준하고 대리석 벽 반사, 범퍼, 솔스티스 포털로 짜릿한 트릭샷을 성공시키세요. 클럽하우스 업그레이드와 무한 프로 투어 지원!"
+    }
+  },
+  "complianceAssertions": {
+    "noLogosOrBrandingInThumbnailsOrText": true,
+    "noExternalLinksOrSharingPrompts": true,
+    "advertiserFriendlyContent": true,
+    "originalIpAndAssets": true
+  }
+}

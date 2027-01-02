@@ -1,0 +1,16 @@
+{
+  "schemaVersion": 1,
+  "gameSlug": "solstice-links",
+  "cleanRoomCompliance": true,
+  "referencePatternsAnalyzed": [
+    "One-finger slingshot pullback mini-golf with live wall-bounce preview",
+    "Trick-shot environmental hazards (bumpers, wind tunnels, portals, moving gates)",
+    "Hole-in-one streak combo multiplier + progressive clubhouse equipment upgrades"
+  ],
+  "painPointsSolved": [
+    "Frustrating water-hazard restarts -> Instant crisp splash + automatic ball reset to last tee with optional Mulligan undo.",
+    "Awkward portrait vs landscape course cropping -> Normalized 18-hole floating sky-island course frame that scales cleanly across 9:16, 1:1, 16:9, and 21:9 with crisp marble walls and zero black bars.",
+    "Slow ball roll at end of putt -> Crisp velocity stop threshold + Cup Lip Magnet assist so near-misses feel thrilling and rewarding."
+  ],
+  "originalityVerification": "100% original procedural Phaser 3 floating sky-island golf courses, custom circle-segment & bumper reflection solver, procedural Web Audio putt/cup-rattle/chime SFX, zero external assets."
+}

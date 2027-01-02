@@ -1,0 +1,29 @@
+{
+  "slug": "solstice-links",
+  "title": "Solstice Links",
+  "version": "1.0.0",
+  "packagedAt": "2027-01-02T05:46:58.656Z",
+  "releaseDir": "releases/solstice-links-v1.0.0",
+  "bundleZip": "releases/solstice-links-v1.0.0/solstice-links-v1.0.0-bundle.zip",
+  "zipBytes": 357574,
+  "uncompressedBytes": 1550451,
+  "thumbnails": [
+    {
+      "file": "thumbnails/thumb-16x9.png",
+      "bytes": 579874
+    },
+    {
+      "file": "thumbnails/thumb-1x1.png",
+      "bytes": 376284
+    },
+    {
+      "file": "thumbnails/thumb-4x5.png",
+      "bytes": 385235
+    },
+    {
+      "file": "thumbnails/thumb-9x16.png",
+      "bytes": 602718
+    }
+  ],
+  "certificationStatus": "PASS"
+}

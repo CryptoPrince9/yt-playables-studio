@@ -1,0 +1,37 @@
+{
+  "advertisement": {
+    "minimumDelayBetweenInterstitial": 60,
+    "interstitial": {
+      "disable": false,
+      "placementFallback": "stage_transition",
+      "placements": [
+        {
+          "id": "stage_transition"
+        },
+        {
+          "id": "run_end"
+        }
+      ]
+    },
+    "rewarded": {
+      "disable": false,
+      "placements": [
+        {
+          "id": "forge_anvil_revive"
+        },
+        {
+          "id": "forge_ingots_2x"
+        },
+        {
+          "id": "forge_ingot_crate"
+        }
+      ]
+    }
+  },
+  "leaderboards": [
+    {
+      "id": "main",
+      "isMain": true
+    }
+  ]
+}

@@ -1,0 +1,183 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <style>
+      html, body {
+        margin: 0;
+        padding: 0;
+        width: 100%;
+        height: 100%;
+        overflow: hidden;
+        background: #1463a8;
+      }
+      svg {
+        display: block;
+        width: 100vw;
+        height: 100vh;
+      }
+    </style>
+  </head>
+  <body>
+    <svg viewBox="0 0 1200 1200" preserveAspectRatio="xMidYMid slice" xmlns="http://www.w3.org/2000/svg">
+      <defs>
+        <linearGradient id="skyGrad" x1="0" y1="0" x2="0" y2="1">
+          <stop offset="0%" stop-color="#0d5296" />
+          <stop offset="48%" stop-color="#2c9be3" />
+          <stop offset="82%" stop-color="#7cd4fb" />
+          <stop offset="100%" stop-color="#b4ebff" />
+        </linearGradient>
+        <radialGradient id="sunGlow" cx="0.78" cy="0.18" r="0.34">
+          <stop offset="0%" stop-color="#fff8d6" stop-opacity="1" />
+          <stop offset="32%" stop-color="#ffd56b" stop-opacity="0.72" />
+          <stop offset="100%" stop-color="#ffd56b" stop-opacity="0" />
+        </radialGradient>
+        <linearGradient id="turfGrad" x1="0" y1="0" x2="1" y2="1">
+          <stop offset="0%" stop-color="#38bd74" />
+          <stop offset="100%" stop-color="#1d8550" />
+        </linearGradient>
+        <linearGradient id="cliffGrad" x1="0" y1="0" x2="0" y2="1">
+          <stop offset="0%" stop-color="#d89d6b" />
+          <stop offset="60%" stop-color="#a86a42" />
+          <stop offset="100%" stop-color="#6e4028" />
+        </linearGradient>
+        <linearGradient id="marbleTop" x1="0" y1="0" x2="0" y2="1">
+          <stop offset="0%" stop-color="#ffffff" />
+          <stop offset="100%" stop-color="#e5dcc8" />
+        </linearGradient>
+        <radialGradient id="portalA" cx="0.5" cy="0.5" r="0.5">
+          <stop offset="0%" stop-color="#ffffff" />
+          <stop offset="38%" stop-color="#60efff" />
+          <stop offset="78%" stop-color="#a855f7" />
+          <stop offset="100%" stop-color="#6b21a8" stop-opacity="0" />
+        </radialGradient>
+        <radialGradient id="goldCoin" cx="0.35" cy="0.3" r="0.7">
+          <stop offset="0%" stop-color="#fff7ba" />
+          <stop offset="55%" stop-color="#ffbe2e" />
+          <stop offset="100%" stop-color="#d97706" />
+        </radialGradient>
+        <radialGradient id="golfBall" cx="0.35" cy="0.32" r="0.68">
+          <stop offset="0%" stop-color="#ffffff" />
+          <stop offset="70%" stop-color="#eef5fb" />
+          <stop offset="100%" stop-color="#b9cbe0" />
+        </radialGradient>
+        <filter id="softShadow" x="-20%" y="-20%" width="140%" height="140%">
+          <feDropShadow dx="0" dy="18" stdDeviation="16" flood-color="#0a2e52" flood-opacity="0.38" />
+        </filter>
+      </defs>
+
+      <!-- Sunlit Sky & Glow -->
+      <rect width="1200" height="1200" fill="url(#skyGrad)" />
+      <rect width="1200" height="1200" fill="url(#sunGlow)" />
+      <circle cx="940" cy="210" r="64" fill="#fff9db" opacity="0.95" />
+
+      <!-- Fluffy Mediterranean Clouds -->
+      <g fill="#ffffff" opacity="0.86">
+        <ellipse cx="220" cy="230" rx="125" ry="44" />
+        <ellipse cx="285" cy="210" rx="85" ry="38" />
+        <ellipse cx="165" cy="242" rx="70" ry="30" />
+
+        <ellipse cx="975" cy="390" rx="140" ry="42" />
+        <ellipse cx="1040" cy="368" rx="82" ry="34" />
+
+        <ellipse cx="190" cy="940" rx="160" ry="46" opacity="0.72" />
+        <ellipse cx="1010" cy="960" rx="170" ry="48" opacity="0.74" />
+      </g>
+
+      <!-- Distant Mini Floating Islands -->
+      <g opacity="0.75">
+        <polygon points="105,460 225,460 190,525 140,515" fill="#9c6a49" />
+        <ellipse cx="165" cy="460" rx="64" ry="18" fill="#3bb671" />
+        <polygon points="975,540 1110,540 1070,615 1010,600" fill="#9c6a49" />
+        <ellipse cx="1042" cy="540" rx="72" ry="20" fill="#34ab68" />
+      </g>
+
+      <!-- Hero Floating Sky-Island Fairway (Isometric Diamond Slab framed in 16:9 safe zone) -->
+      <g transform="translate(0, 46) scale(0.92)" transform-origin="600 600" filter="url(#softShadow)">
+        <!-- Terracotta / Limestone Underside Cliff -->
+        <polygon points="190,600 600,880 1010,600 940,775 760,945 600,1045 435,940 265,770" fill="url(#cliffGrad)" />
+        <polygon points="600,880 1010,600 940,775 760,945 600,1045" fill="#5e3420" opacity="0.32" />
+
+        <!-- Ivory Marble Rim -->
+        <polygon points="600,275 1030,570 600,865 170,570" fill="url(#marbleTop)" stroke="#fffdf6" stroke-width="10" stroke-linejoin="round" />
+
+        <!-- Emerald Fairway Turf -->
+        <polygon points="600,310 980,570 600,830 220,570" fill="url(#turfGrad)" />
+
+        <!-- Alternating Mowed Turf Stripes (clipped to fairway diamond) -->
+        <clipPath id="fairwayClip">
+          <polygon points="600,310 980,570 600,830 220,570" />
+        </clipPath>
+        <g clip-path="url(#fairwayClip)">
+          <rect x="180" y="340" width="840" height="58" fill="#43cf82" opacity="0.28" />
+          <rect x="180" y="456" width="840" height="58" fill="#43cf82" opacity="0.28" />
+          <rect x="180" y="572" width="840" height="58" fill="#43cf82" opacity="0.28" />
+          <rect x="180" y="688" width="840" height="58" fill="#43cf82" opacity="0.28" />
+          <!-- Oasis Sand Bunker -->
+          <ellipse cx="385" cy="585" rx="84" ry="42" fill="#f3d88d" stroke="#d9b35d" stroke-width="6" />
+        </g>
+
+      <!-- Ivory Marble Center Obstacle Wall -->
+      <g>
+        <polygon points="510,515 690,515 715,552 485,552" fill="#c7bea8" />
+        <polygon points="510,485 690,485 690,520 510,520" fill="#ffffff" stroke="#e2d9c5" stroke-width="4" />
+        <rect x="510" y="518" width="180" height="24" fill="#ded4be" />
+      </g>
+
+      <!-- Golden Octagonal Bumper Gem -->
+      <g transform="translate(765,575)">
+        <ellipse cx="0" cy="14" rx="48" ry="26" fill="#0d4f2e" opacity="0.35" />
+        <ellipse cx="0" cy="0" rx="44" ry="24" fill="#ff9f1c" stroke="#fff6cc" stroke-width="6" />
+        <ellipse cx="0" cy="-6" rx="26" ry="13" fill="#ffe066" />
+      </g>
+
+      <!-- Solstice Warp Portal Vortex -->
+      <g transform="translate(450,475)">
+        <ellipse cx="0" cy="0" rx="56" ry="30" fill="url(#portalA)" />
+        <ellipse cx="0" cy="0" rx="42" ry="21" fill="none" stroke="#e0f9ff" stroke-width="5" stroke-dasharray="18 10" />
+      </g>
+
+      <!-- Sun Coins Trail -->
+      <g>
+        <ellipse cx="570" cy="686" rx="22" ry="13" fill="url(#goldCoin)" stroke="#fff7c2" stroke-width="4" />
+        <ellipse cx="662" cy="632" rx="22" ry="13" fill="url(#goldCoin)" stroke="#fff7c2" stroke-width="4" />
+        <ellipse cx="695" cy="480" rx="22" ry="13" fill="url(#goldCoin)" stroke="#fff7c2" stroke-width="4" />
+      </g>
+
+      <!-- Dotted Aim & Bank-Shot Trajectory Arc -->
+      <path
+        d="M 510 718 Q 655 645 755 568 Q 705 462 605 415"
+        fill="none"
+        stroke="#fffef0"
+        stroke-width="11"
+        stroke-linecap="round"
+        stroke-dasharray="2 26"
+        opacity="0.95"
+      />
+
+      <!-- The Cup & Fluttering Coral Flag (compact height inside 16:9 safe band) -->
+      <g transform="translate(600,418)">
+        <ellipse cx="0" cy="4" rx="34" ry="17" fill="#0d2e1e" stroke="#e8fff2" stroke-width="4" />
+        <!-- Magnetic Golden Halo -->
+        <ellipse cx="0" cy="4" rx="56" ry="28" fill="none" stroke="#ffe270" stroke-width="4" stroke-dasharray="12 10" opacity="0.85" />
+        <!-- Flagstick -->
+        <line x1="0" y1="6" x2="0" y2="-142" stroke="#fffef8" stroke-width="10" stroke-linecap="round" />
+        <circle cx="0" cy="-145" r="9" fill="#ffd447" />
+        <!-- Coral Pennant -->
+        <path d="M 4 -140 Q 68 -126 128 -106 Q 64 -88 4 -68 Z" fill="#ff5a47" stroke="#fff2eb" stroke-width="5" stroke-linejoin="round" />
+      </g>
+
+      <!-- Hero Dimpled Golf Ball cleanly on emerald turf -->
+      <g transform="translate(502,718)">
+        <ellipse cx="4" cy="24" rx="30" ry="14" fill="#0b3b24" opacity="0.45" />
+        <circle cx="0" cy="0" r="31" fill="url(#golfBall)" stroke="#ffffff" stroke-width="4" />
+        <circle cx="-9" cy="-9" r="4" fill="#d3e1ef" />
+        <circle cx="4" cy="-13" r="3.5" fill="#d3e1ef" />
+        <circle cx="11" cy="-1" r="4" fill="#d3e1ef" />
+        <circle cx="-3" cy="6" r="4" fill="#d3e1ef" />
+        <circle cx="-14" cy="5" r="3.5" fill="#d3e1ef" />
+      </g>
+      </g>
+    </svg>
+  </body>
+</html>

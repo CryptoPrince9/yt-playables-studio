@@ -1,0 +1,20 @@
+{
+  "slug": "solstice-links",
+  "title": "Solstice Links",
+  "version": "1.0.0",
+  "createdAt": "2027-01-02T05:33:02.993Z",
+  "currentStage": "research",
+  "completedStages": [],
+  "kpis": {
+    "targetAvgPlaytimeMin": 10,
+    "maxInitialBundleMiB": 5,
+    "targetRewardedOptInRate": 0.35
+  },
+  "history": [
+    {
+      "ts": "2027-01-02T05:33:02.993Z",
+      "event": "PROJECT_CREATED",
+      "stage": "research"
+    }
+  ]
+}

@@ -1,0 +1,23 @@
+{
+  "schemaVersion": 1,
+  "gameTitle": "Ricochet Forge",
+  "targetAudience": "Everyone / General Audience",
+  "disclosures": {
+    "violence": "Cartoon/abstract fantasy only; no realistic violence, blood, or gore",
+    "fearOrHorror": "None",
+    "sexualityOrNudity": "None",
+    "profanityOrCrudeHumor": "None",
+    "substances": "None",
+    "gamblingOrRealMoneyRewards": "None (strictly prohibited by YouTube Playables)",
+    "userInteractionOrChat": "None (single-player offline sandbox)",
+    "sharesUserLocation": "No",
+    "inAppPurchases": "No",
+    "inGameAdvertising": "Yes — YouTube Playables built-in ad system only (pre-roll, interstitial, strictly opt-in rewarded)"
+  },
+  "expectedRatings": {
+    "ESRB": "E (Everyone)",
+    "PEGI": "PEGI 3",
+    "USK": "USK 0",
+    "Generic": "3+"
+  }
+}

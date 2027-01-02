@@ -1,0 +1,29 @@
+{
+  "slug": "ricochet-forge",
+  "title": "Ricochet Forge",
+  "version": "1.0.0",
+  "packagedAt": "2027-01-02T05:45:04.733Z",
+  "releaseDir": "releases/ricochet-forge-v1.0.0",
+  "bundleZip": "releases/ricochet-forge-v1.0.0/ricochet-forge-v1.0.0-bundle.zip",
+  "zipBytes": 356435,
+  "uncompressedBytes": 1545457,
+  "thumbnails": [
+    {
+      "file": "thumbnails/thumb-16x9.png",
+      "bytes": 541925
+    },
+    {
+      "file": "thumbnails/thumb-1x1.png",
+      "bytes": 263605
+    },
+    {
+      "file": "thumbnails/thumb-4x5.png",
+      "bytes": 290345
+    },
+    {
+      "file": "thumbnails/thumb-9x16.png",
+      "bytes": 407975
+    }
+  ],
+  "certificationStatus": "PASS"
+}

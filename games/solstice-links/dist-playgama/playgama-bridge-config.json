@@ -1,0 +1,37 @@
+{
+  "advertisement": {
+    "minimumDelayBetweenInterstitial": 60,
+    "interstitial": {
+      "disable": false,
+      "placementFallback": "stage_transition",
+      "placements": [
+        {
+          "id": "stage_transition"
+        },
+        {
+          "id": "run_end"
+        }
+      ]
+    },
+    "rewarded": {
+      "disable": false,
+      "placements": [
+        {
+          "id": "links_mulligan_undo"
+        },
+        {
+          "id": "links_purse_2x"
+        },
+        {
+          "id": "links_pro_bag_bonus"
+        }
+      ]
+    }
+  },
+  "leaderboards": [
+    {
+      "id": "main",
+      "isMain": true
+    }
+  ]
+}

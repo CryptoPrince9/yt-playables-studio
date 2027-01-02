@@ -1,0 +1,16 @@
+{
+  "schemaVersion": 1,
+  "gameSlug": "ricochet-forge",
+  "cleanRoomCompliance": true,
+  "referencePatternsAnalyzed": [
+    "One-finger drag-to-aim multi-ball brick breaker volley",
+    "Mid-run roguelite relic draft cards to prevent mid-session monotony",
+    "Active panic-button board clear ability to eliminate cheap instant losses"
+  ],
+  "painPointsSolved": [
+    "Slow tedious orb wait times -> Solved with automatic 2.2x fast-forward ramp after 4 seconds + instant RECALL button.",
+    "Repetitive late waves -> Solved with 3-choice Relic Forge Drafts every 3 waves (Split Prism, Chain Arc, Piercer, Blast Radius, Volley +3) plus special Rune Blocks (Bomb Octagon, Split Diamond, Laser Prism).",
+    "Narrow portrait vs wide desktop clipping -> Solved with a centered, dynamically scaled Forge Chamber surrounded by glowing volcanic foundry architecture that fills 100% of 9:16, 1:1, 16:9, and 21:9 with zero black bars."
+  ],
+  "originalityVerification": "100% procedural Phaser 3 geometry, custom swept collision physics, procedural Web Audio anvil/chime/plasma SFX, zero third-party assets."
+}
