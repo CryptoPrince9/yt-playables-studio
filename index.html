@@ -3,21 +3,24 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>YT Playables Studio — 4-Game Certified Portfolio</title>
+  <title>YT Playables Studio — 6-Game Certified Portfolio</title>
   <style>
-    body { margin: 0; font-family: system-ui, -apple-system, sans-serif; background: #09101d; color: #f4f7ff; padding: 36px 20px; }
-    header { max-width: 1220px; margin: 0 auto 28px; }
-    header h1 { margin: 0 0 8px; font-size: 32px; }
-    header p { margin: 0; color: #9fb3d8; max-width: 820px; line-height: 1.5; }
-    .grid { max-width: 1220px; margin: 0 auto; display: grid; grid-template-columns: repeat(auto-fit, minmax(290px, 1fr)); gap: 22px; }
-    .card { background: #101b33; border: 1px solid #2b4475; border-radius: 18px; overflow: hidden; display: flex; flex-direction: column; box-shadow: 0 20px 52px rgba(0,0,0,.45); }
-    .hero { width: 100%; display: block; aspect-ratio: 16/9; object-fit: cover; }
-    .body { padding: 20px 22px 22px; display: flex; flex-direction: column; flex: 1; }
+    * { box-sizing: border-box; }
+    body { margin: 0; font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif; background: radial-gradient(circle at top, #132145 0%, #070b18 65%); color: #f4f7ff; min-height: 100vh; padding: 36px 20px 64px; }
+    header { max-width: 1120px; margin: 0 auto 36px; text-align: center; }
+    header h1 { margin: 0 0 12px; font-size: clamp(26px, 4.4vw, 42px); letter-spacing: .02em; }
+    header p { margin: 0 auto; max-width: 760px; color: #a7b8d8; line-height: 1.6; font-size: 16px; }
+    .grid { max-width: 1120px; margin: 0 auto; display: grid; grid-template-columns: repeat(auto-fit, minmax(310px, 1fr)); gap: 24px; }
+    .card { background: rgba(15, 25, 52, .88); border: 1px solid #284076; border-radius: 18px; overflow: hidden; display: flex; flex-direction: column; box-shadow: 0 18px 42px rgba(0,0,0,.38); }
+    .hero { width: 100%; aspect-ratio: 16/9; object-fit: cover; display: block; background: #0c142a; }
+    .body { padding: 20px; display: flex; flex-direction: column; flex: 1; }
     .tag { display: inline-block; font-size: 12px; font-weight: 700; padding: 4px 10px; border-radius: 999px; margin-bottom: 10px; width: fit-content; }
     .tag-arcade { background: rgba(44,246,255,.15); color: #2cf6ff; }
     .tag-sim { background: rgba(246,185,38,.18); color: #ffd45a; }
     .tag-race { background: rgba(255,94,43,.2); color: #ff8b66; }
     .tag-td { background: rgba(126,242,190,.18); color: #7ef2be; }
+    .tag-forge { background: rgba(255,155,66,.2); color: #ffb969; }
+    .tag-golf { background: rgba(94,242,157,.18); color: #7ef9b4; }
     h2 { margin: 0 0 8px; font-size: 23px; }
     p { margin: 0 0 18px; color: #a7b8d8; line-height: 1.5; flex: 1; font-size: 14px; }
     .actions { display: flex; flex-wrap: wrap; gap: 10px; }
@@ -26,13 +29,15 @@
     .primary-warm { background: #f6b926; color: #1f2e2e; }
     .primary-race { background: #ff5e2b; color: #fff6ea; }
     .primary-td { background: #f5c542; color: #10192b; }
+    .primary-forge { background: #ff8a3d; color: #160c1f; }
+    .primary-golf { background: #34c77b; color: #062516; }
     .secondary { background: #18274d; color: #f4f7ff; border: 1px solid #35548f; }
   </style>
 </head>
 <body>
   <header>
-    <h1>YT Playables Studio — 4-Game Certified Portfolio</h1>
-    <p>4 original instant-play HTML5 games spanning Arcade-Action, Cozy Merge Puzzle, Obstacle Drift Racing, and Tactical Tower Defense — 100% open-source, verified against Google's YouTube Playables SDK v1 and packaged with dedicated Playgama Bridge v2 multi-platform archives.</p>
+    <h1>YT Playables Studio — 6-Game Certified Portfolio</h1>
+    <p>6 original instant-play HTML5 games across Arcade-Action, Cozy Merge Sim, Obstacle Drift Racing, Tactical Tower Defense, Roguelite Brick-Breaker, and Sky-Island Mini-Golf — 100% open-source, verified against Google's YouTube Playables SDK v1 and packaged with dedicated Playgama Bridge v2 multi-platform archives.</p>
   </header>
   <main class="grid">
     <article class="card">
@@ -40,7 +45,7 @@
       <div class="body">
         <span class="tag tag-arcade">ARCADE-ACTION · v1.0.0</span>
         <h2>Prism Orbit</h2>
-        <p>Dual-ring orbital slingshot arcade-evolution across 12 sectors, 2 bosses, 5 Prism Forge upgrades, and Endless Prestige. 6/6 MUST in Google Test Suite (0.39s load, 368 KiB YT / 483 KiB Playgama).</p>
+        <p>Dual-ring orbital slingshot arcade-evolution across 12 sectors, 2 bosses, 5 Prism Forge upgrades, and Endless Prestige. 6/6 MUST in Google Test Suite (0.39s load, 369 KiB YT / 483 KiB Playgama).</p>
         <div class="actions">
           <a class="btn primary" href="./prism-orbit/">Play Live</a>
           <a class="btn secondary" href="https://github.com/CryptoPrince9/yt-playables-studio/releases/tag/prism-orbit-v1.0.0">Release Kit</a>
@@ -76,10 +81,34 @@
       <div class="body">
         <span class="tag tag-td">STRATEGY / TOWER DEFENSE · v1.0.0</span>
         <h2>Aegis Bastion</h2>
-        <p>Alpine sky-citadel tower defense with cross-elemental Resonance Conduits, active Aegis Pulse shockwaves, 10 siege chapters with giant bosses, 5 Citadel Armory upgrades, and Endless Siege Prestige (352 KiB YT / 467 KiB Playgama).</p>
+        <p>Alpine sky-citadel tower defense with cross-elemental Resonance Conduits, active Aegis Pulse shockwaves, 10 siege chapters with giant bosses, 5 Citadel Armory upgrades, and Endless Siege Prestige. 6/6 MUST in Google Test Suite (0.75s load, 353 KiB YT / 467 KiB Playgama).</p>
         <div class="actions">
           <a class="btn primary-td" href="./aegis-bastion/">Play Live</a>
           <a class="btn secondary" href="https://github.com/CryptoPrince9/yt-playables-studio/releases/tag/aegis-bastion-v1.0.0">Release Kit</a>
+        </div>
+      </div>
+    </article>
+    <article class="card">
+      <img class="hero" src="./assets/ricochet-forge-16x9.png" alt="Ricochet Forge key art" />
+      <div class="body">
+        <span class="tag tag-forge">ACTION / ROGUELITE BRICK-BREAKER · v1.0.0</span>
+        <h2>Ricochet Forge</h2>
+        <p>Obsidian foundry roguelite brick-breaker with drag-aim molten orb volleys, Ember Bomb Octagons, Split Prisms, 3-wave Forge Relic drafts, Anvil Overdrive, 12 floors + 3 bosses, and Endless Furnace Prestige (349 KiB YT / 463 KiB Playgama).</p>
+        <div class="actions">
+          <a class="btn primary-forge" href="./ricochet-forge/">Play Live</a>
+          <a class="btn secondary" href="https://github.com/CryptoPrince9/yt-playables-studio/releases/tag/ricochet-forge-v1.0.0">Release Kit</a>
+        </div>
+      </div>
+    </article>
+    <article class="card">
+      <img class="hero" src="./assets/solstice-links-16x9.png" alt="Solstice Links key art" />
+      <div class="body">
+        <span class="tag tag-golf">SPORTS / SKY-ISLAND MINI-GOLF · v1.0.0</span>
+        <h2>Solstice Links</h2>
+        <p>Mediterranean floating sky-island mini-golf with slingshot bounce-preview sight, Golden Bumper Gems, Azure Tradewind streams, Twin Solstice Warp Portals, 18 handcrafted courses, 5 Clubhouse Bag upgrades, and Endless Pro Tour (350 KiB YT / 464 KiB Playgama).</p>
+        <div class="actions">
+          <a class="btn primary-golf" href="./solstice-links/">Play Live</a>
+          <a class="btn secondary" href="https://github.com/CryptoPrince9/yt-playables-studio/releases/tag/solstice-links-v1.0.0">Release Kit</a>
         </div>
       </div>
     </article>
